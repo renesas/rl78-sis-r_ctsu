@@ -35,6 +35,12 @@
 /* Data storage address setting for CTSUWR. Set the lower 8 bits to 00H. */
 #define CTSU_CFG_SMS_CTSUWR_ADDRESS         0xFF800
 
+/* Address setting for SMS trigger bit set variable. Set the lower 8bits to 00H. */
+#define CTSU_CFG_SMS_TRIGGER_BIT_SET        0xFFA00
+
+/* Address setting for SMS trigger bit clear variable. Set the lower 8bits to 00H. */
+#define CTSU_CFG_SMS_TRIGGER_BIT_CLR        0xFFC00
+
 /* Data storage address setting for CTSUWR. Set the lower 8 bits to 00H. */
 #define CTSU_CFG_CTSUWR_ADDRESS             0xFF400
 
@@ -130,10 +136,6 @@
  #define CTSU_CFG_SUMULTI2                   (0x48)
  #endif
 
-#define CTSU_CFG_TEMP_CORRECTION_SUPPORT    (0)
-#define CTSU_CFG_TEMP_CORRECTION_TS         (0)
-#define CTSU_CFG_TEMP_CORRECTION_TIME       (0)
-#define CTSU_CFG_CALIB_RTRIM_SUPPORT        (0)
 #define CTSU_CFG_DIAG_SUPPORT_ENABLE        (0)
 #define CTSU_CFG_SMS_ELEMENT_NUM            (1)
 #endif

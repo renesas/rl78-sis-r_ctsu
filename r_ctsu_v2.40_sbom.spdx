@@ -1,0 +1,29 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+DocumentNamespace: https://www.renesas.com/spdx/r_ctsu_v2.40
+DocumentName: r_ctsu_v2.40_sbom
+SPDXID: SPDXRef-DOCUMENT
+
+## Creation Information
+Creator: Organization: Renesas Electronics Corporation
+Created: 2026-11-25T14:00:00Z
+LicenseListVersion: 3.29
+
+## Relationships
+Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-package-r-ctsu
+
+## Package Information
+PackageName: r_ctsu_v2.40
+SPDXID: SPDXRef-package-r-ctsu
+PackageVersion: v2.40
+PackageFileName: r_ctsu_v2.40.zip
+PackageSupplier: Organization: Renesas Electronics
+PackageOriginator: Organization: Renesas Electronics
+PackageDownloadLocation: https://www.renesas.com/ja/document/scd/rl78-family-ctsu-module-software-integration-system-sample-code?language=ja
+PackageChecksum: SHA256: 34145a02c9f08d6cb708c6e3720f3e7e7530e513cccb116e000218e3548f3645
+PackageHomePage: https://www.renesas.com/ja/software-tool/sis
+PackageLicenseConcluded: BSD-3-Clause
+PackageLicenseDeclared: BSD-3-Clause
+PackageCopyrightText: <text>Renesas Electronics Corporation. All rights reserved.</text>
+PackageDescription: <text>See the documentation included in the package.</text>
+FilesAnalyzed: false

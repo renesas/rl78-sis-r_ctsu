@@ -131,7 +131,6 @@ typedef enum e_ctsu_mode
     CTSU_MODE_MUTUAL_FULL_SCAN = 3,    ///< Mutual capacitance full scan mode
     CTSU_MODE_MUTUAL_CFC_SCAN  = 7,    ///< Mutual capacitance cfc scan mode (CTSU2 Only)
     CTSU_MODE_CURRENT_SCAN     = 9,    ///< Current scan mode (CTSU2 Only)
-    CTSU_MODE_CORRECTION_SCAN  = 17,   ///< Correction scan mode (CTSU2 Only)
     CTSU_MODE_DIAGNOSIS_SCAN   = 33    ///< Diagnosis scan mode
 } ctsu_md_t;
 

@@ -25,6 +25,12 @@
    #include "Config_ADC.h"
   #endif
  #endif
+#elif (BSP_FEATURE_CTSU_VERSION == 1)
+ #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
+  #if defined(BSP_MCU_GROUP_RL78G16)
+   #include "r_smc_entry.h"
+  #endif
+ #endif
 #endif
 #if (CTSU_CFG_SMS_SUPPORT_ENABLE == 1)
 #if (CTSU_CFG_NUM_SELF_ELEMENTS != 0)
@@ -40,48 +46,48 @@
  **********************************************************************************************************************/
 
 /** "CTSU" in ASCII, used to determine if device is open. */
-#define CTSU_OPEN                            (0x43545355U)
+#define CTSU_OPEN                              (0x43545355U)
 
 /* Macro definitions for register setting */
-#define CTSU_PON_OFF                         (0)    // CTSU hardware macro power off
-#define CTSU_PON_ON                          (1)    // CTSU hardware macro power on
-#define CTSU_CSW_OFF                         (0)    // Capacitance switch turned off
-#define CTSU_CSW_ON                          (1)    // Capacitance switch turned on
+#define CTSU_PON_OFF                           (0)    // CTSU hardware macro power off
+#define CTSU_PON_ON                            (1)    // CTSU hardware macro power on
+#define CTSU_CSW_OFF                           (0)    // Capacitance switch turned off
+#define CTSU_CSW_ON                            (1)    // Capacitance switch turned on
 
-#define CTSU_CR1_MODIFY_BIT                  (0xC8) // MD1, MD0, ATUNE1
-#define CTSU_SOVF                            (0x20) // Overflow bit
-#define CTSU_CORRECTION_AVERAGE              (32)
-#define CTSU_SHIFT_AMOUNT                    (15)
+#define CTSU_CR1_MODIFY_BIT                    (0xC8) // MD1, MD0, ATUNE1
+#define CTSU_SOVF                              (0x20) // Overflow bit
+#define CTSU_CORRECTION_AVERAGE                (32)
+#define CTSU_SHIFT_AMOUNT                      (15)
 
-#define CTSU_PCLKB_FREQ_MHZ                  (1000000)
-#define CTSU_PCLKB_FREQ_RANGE1               (32)
-#define CTSU_PCLKB_FREQ_RANGE2               (64)
-#define CTSU_PCLKB_FREQ_RANGE3               (128)
-#define CTSU_WAIT_TIME                       (500)
+#define CTSU_PCLKB_FREQ_MHZ                    (1000000)
+#define CTSU_PCLKB_FREQ_RANGE1                 (32)
+#define CTSU_PCLKB_FREQ_RANGE2                 (64)
+#define CTSU_PCLKB_FREQ_RANGE3                 (128)
+#define CTSU_WAIT_TIME                         (500)
 
 /* Macro definitions for initial offset tuning */
-#define CTSU_TUNING_MAX                      (0x03FF)
-#define CTSU_TUNING_MIN                      (0x0000)
-#define CTSU_TUNING_VALUE_SELF               (15360)
-#define CTSU_TUNING_VALUE_MUTUAL             (10240)
+#define CTSU_TUNING_MAX                        (0x03FF)
+#define CTSU_TUNING_MIN                        (0x0000)
+#define CTSU_TUNING_VALUE_SELF                 (15360)
+#define CTSU_TUNING_VALUE_MUTUAL               (10240)
 
-#define CTSU_CFG_DECIMAL_POINT               (16)
-#define CTSU_CFG_DECIMAL_POINT_MASK          (0x0000FFFF)
+#define CTSU_CFG_DECIMAL_POINT                 (16)
+#define CTSU_CFG_DECIMAL_POINT_MASK            (0x0000FFFF)
 
 #if (BSP_FEATURE_CTSU_VERSION == 2)
- #define CTSU_SST_RECOMMEND                  (0x1F) // The recommend value of SST
- #define CTSU_SST_RECOMMEND_CURRENT          (0x3F) // The recommend value of SST with current
- #define CTSU_SNUM_RECOMMEND                 (0x07) // The value of SNUM should be fixed
- #define CTSU_SNUM_MAX                       (0xFF) // The maximum value of SNUM
- #define CTSU_ICOMP0                         (0x80) // ICOMP0 bit
- #define CTSU_ICOMP1                         (0x40) // ICOMP1 bit
- #define CTSU_ICOMPRST                       (0x20) // ICOMPRST bit
- #define CTSU_CR0_MODIFY_BIT                 (0xC0) // TXVSEL
- #define CTSU_CR2_MODIFY_BIT                 (0x33) // POSEL, ATUNE2, MD2
- #define CTSU_SUADJ_MAX                      (0xFF) // The maximum value of SUADJx
- #define CTSU_SUADJ_SSCNT_ADJ                (0x20) // The value of Adjusting SCADJx by SSCNT
- #define CTSU_MUTUAL_BUF_SIZE                (CTSU_CFG_NUM_SUMULTI * 2)
- #define CTSU_SUMULTI_BASE                   (0x3F) // SUCLK base value (32MHz)
+ #define CTSU_SST_RECOMMEND                    (0x1F) // The recommend value of SST
+ #define CTSU_SST_RECOMMEND_CURRENT            (0x3F) // The recommend value of SST with current
+ #define CTSU_SNUM_RECOMMEND                   (0x07) // The value of SNUM should be fixed
+ #define CTSU_SNUM_MAX                         (0xFF) // The maximum value of SNUM
+ #define CTSU_ICOMP0                           (0x80) // ICOMP0 bit
+ #define CTSU_ICOMP1                           (0x40) // ICOMP1 bit
+ #define CTSU_ICOMPRST                         (0x20) // ICOMPRST bit
+ #define CTSU_CR0_MODIFY_BIT                   (0xC0) // TXVSEL
+ #define CTSU_CR2_MODIFY_BIT                   (0x33) // POSEL, ATUNE2, MD2
+ #define CTSU_SUADJ_MAX                        (0xFF) // The maximum value of SUADJx
+ #define CTSU_SUADJ_SSCNT_ADJ                  (0x20) // The value of Adjusting SCADJx by SSCNT
+ #define CTSU_MUTUAL_BUF_SIZE                  (CTSU_CFG_NUM_SUMULTI * 2)
+ #define CTSU_SUMULTI_BASE                     (0x3F) // SUCLK base value (32MHz)
 
  #if (CTSU_CFG_DTC_SUPPORT_ENABLE == 1)
   #if BSP_MCU_GROUP_RL78L23
@@ -93,50 +99,28 @@
 
 /* Macro definitions for correction */
  #if (CTSU_CFG_LOW_VOLTAGE_MODE == 0)
-  #define CTSU_CORRECTION_STD_VAL            (19200) // 20UC standard value
-  #define CTSU_CORRECTION_STD_UNIT           (1920)  // 2UC value
-  #define CTSU_CORRECTION_STD_EXREG          (14400) // External registance standard value
-  #define CTSU_CORRECTION_OFFSET_UNIT        (120)   // (7680 / 64)
+  #define CTSU_CORRECTION_STD_VAL              (19200) // 20UC standard value
+  #define CTSU_CORRECTION_STD_UNIT             (1920)  // 2UC value
+  #define CTSU_CORRECTION_OFFSET_UNIT          (120)   // Base unit for converting offset to a measurement value
  #else
-  #define CTSU_CORRECTION_STD_VAL            (15360) // 20UC standard value * 0.8
-  #define CTSU_CORRECTION_STD_UNIT           (1536)  // 2UC value * 0.8
-  #define CTSU_CORRECTION_STD_EXREG          (11520) // External registance standard value
-  #define CTSU_CORRECTION_OFFSET_UNIT        (96)    // (7680 / 64) * 0.8
+  #define CTSU_CORRECTION_STD_VAL              (15360) // 20UC standard value * 0.8
+  #define CTSU_CORRECTION_STD_UNIT             (1536)  // 2UC value * 0.8
+  #define CTSU_CORRECTION_OFFSET_UNIT          (96)    // Base unit for converting offset to a measurement value * 0.8
  #endif
- #define CTSU_CORRECTION_SUMULTI             (0x20)  // SUMULTI step
- #define CTSU_CORRECTION_TRIMB_MAX           (0xFF)
- #define CTSU_CORRECTION_TRIMB_SIGN_BIT      (0x80)
- #define CTSU_CORRECTION_RTRIM_THRESHOLD1    (0xA0)
- #define CTSU_CORRECTION_RTRIM_THRESHOLD2    (0x50)
- #define CTSU_CORRECTION_TRIMB_THRESHOLD1    (0xC0)
- #define CTSU_CORRECTION_TRIMB_THRESHOLD2    (0x3F)
- #define CTSU_CORRECTION_BIT16               (0x10000)
- #define CTSU_CORRECTION_BIT10               (0x0400)
- #define CTSU_CORRECTION_BIT9                (0x0200)
- #define CTSU_CORRECTION_BIT8                (0x0100)
- #define CTSU_CORRECTION_BIT7                (0x0080)
- #define CTSU_CORRECTION_BIT6_0              (0x007F)
- #define CTSU_CORRECTION_DIV_PRECISION       (12)
-
- #if (CTSU_CFG_CALIB_RTRIM_SUPPORT == 1)
-  #if (CTSU_CFG_LOW_VOLTAGE_MODE == 0)
-   #if BSP_MCU_GROUP_RL78G22
-    #define CTSU_CALIB_REF                   ((1536000 * 10) / CTSU_CFG_VCC_MV) // 1.5V Reference value (1024 * 1500 * 10)
-   #else
-    #define CTSU_CALIB_REF                   ((6144000 * 10) / CTSU_CFG_VCC_MV) // 1.5V Reference value (4096 * 1500 * 10)
-   #endif
-  #else
-   #define CTSU_CALIB_REF                    ((4915200 * 10) / CTSU_CFG_VCC_MV) // 1.2V Reference value (4096 * 1200 * 10)
-  #endif
-  #define CTSU_CALIB_AVERAGE_TIME            (64)                               // ADC average time
-  #if BSP_MCU_GROUP_RL78G22
-   #define CTSU_CALIB_THRESHOLD              ((0x400 * 4) / CTSU_CFG_VCC_MV)   // RTRIM calib threshold (1024 * 4)
-  #else
-   #define CTSU_CALIB_THRESHOLD              ((0x1000 * 4) / CTSU_CFG_VCC_MV)   // RTRIM calib threshold (4096 * 4)
-  #endif
-  #define CTSU_CALIB_CTSUSO                  (0x3C0)                            // 150uA offset
-  #define CTSU_CALIB_ADSSTRL                 (0x3F)                             // Sampling time
- #endif
+ #define CTSU_CORRECTION_SUMULTI               (0x20)  // SUMULTI step
+ #define CTSU_CORRECTION_TRIMB_MAX             (0xFF)
+ #define CTSU_CORRECTION_TRIMB_SIGN_BIT        (0x80)
+ #define CTSU_CORRECTION_RTRIM_THRESHOLD1      (0xA0)
+ #define CTSU_CORRECTION_RTRIM_THRESHOLD2      (0x50)
+ #define CTSU_CORRECTION_TRIMB_THRESHOLD1      (0xC0)
+ #define CTSU_CORRECTION_TRIMB_THRESHOLD2      (0x3F)
+ #define CTSU_CORRECTION_BIT16                 (0x10000)
+ #define CTSU_CORRECTION_BIT10                 (0x0400)
+ #define CTSU_CORRECTION_BIT9                  (0x0200)
+ #define CTSU_CORRECTION_BIT8                  (0x0100)
+ #define CTSU_CORRECTION_BIT7                  (0x0080)
+ #define CTSU_CORRECTION_BIT6_0                (0x007F)
+ #define CTSU_CORRECTION_DIV_PRECISION         (12)
 #endif
 
 #if (CTSU_CFG_SMS_SUPPORT_ENABLE == 1)
@@ -166,125 +150,108 @@
 
 #endif
 #if (BSP_FEATURE_CTSU_VERSION == 1)
- #define CTSU_TXVSEL                         (0x80) // TXVSEL bit
- #define CTSU_SST_RECOMMEND                  (0x10) // The value of SST should be fixed to 00010000b
- #define CTSU_SNUM_MAX                       (0x3F) // The maximum value of SNUM
- #define CTSU_SDPA_MAX                       (0x1F) // The maximum value of SDPA
- #define CTSU_PRRATIO_RECOMMEND              (3)    // Recommended setting value
- #define CTSU_PRMODE_62_PULSES               (2)    // 62 pulses (recommended setting value)
- #define CTSU_SOFF_ON                        (0)    // High-pass noise reduction function turned on
- #define CTSU_SSMOD                          (0)    // The value of SSMOD should be fixed to 00b
- #define CTSU_SSCNT                          (3)    // The value of SSCNT should be fixed to 11b
- #define CTSU_RICOA_RECOMMEND                (0x0F) // Recommended setting value
- #define CTSU_ICOG_100                       (0)    // ICOG = 100%
- #define CTSU_ICOG_66                        (1)    // ICOG = 66%
- #define CTSU_ICOG_50                        (2)    // ICOG = 50%
- #define CTSU_ICOG_40                        (3)    // ICOG = 40%
- #define CTSU_MUTUAL_BUF_SIZE                (1)
+ #define CTSU_TXVSEL                           (0x80) // TXVSEL bit
+ #define CTSU_SST_RECOMMEND                    (0x10) // The value of SST should be fixed to 00010000b
+ #define CTSU_SNUM_MAX                         (0x3F) // The maximum value of SNUM
+ #define CTSU_SDPA_MAX                         (0x1F) // The maximum value of SDPA
+ #define CTSU_PRRATIO_RECOMMEND                (3)    // Recommended setting value
+ #define CTSU_PRMODE_62_PULSES                 (2)    // 62 pulses (recommended setting value)
+ #define CTSU_SOFF_ON                          (0)    // High-pass noise reduction function turned on
+ #define CTSU_SSMOD                            (0)    // The value of SSMOD should be fixed to 00b
+ #define CTSU_SSCNT                            (3)    // The value of SSCNT should be fixed to 11b
+ #define CTSU_RICOA_RECOMMEND                  (0x0F) // Recommended setting value
+ #define CTSU_ICOG_100                         (0)    // ICOG = 100%
+ #define CTSU_ICOG_66                          (1)    // ICOG = 66%
+ #define CTSU_ICOG_50                          (2)    // ICOG = 50%
+ #define CTSU_ICOG_40                          (3)    // ICOG = 40%
+ #define CTSU_MUTUAL_BUF_SIZE                  (1)
 
 /* Macro definitions for correction */
- #if (CTSU_CFG_MCU_PROCESS_MF3 == 1)
+ #if (BSP_FEATURE_CTSU_CORRECTION_TYPE == 1)
   #if (CTSU_CFG_LOW_VOLTAGE_MODE == 0)
-   #define CTSU_CORRECTION_1ST_STD_VAL       (40960UL)       // ICOG = 66%
-   #define CTSU_CORRECTION_2ND_STD_VAL       (24824)         // ICOG = 40%, (x = 40960 * 40 / 66)
+   #define CTSU_CORRECTION_1ST_STD_VAL         (40960UL)       // ICOG = 66%
+   #define CTSU_CORRECTION_2ND_STD_VAL         (24824)         // ICOG = 40%, (x = 40960 * 40 / 66)
   #else
-   #define CTSU_CORRECTION_1ST_STD_VAL       (32768UL)       // ICOG = 66%
-   #define CTSU_CORRECTION_2ND_STD_VAL       (19859)         // ICOG = 40%, (x = 40960 * 40 / 66)
+   #define CTSU_CORRECTION_1ST_STD_VAL         (32768UL)       // ICOG = 66%
+   #define CTSU_CORRECTION_2ND_STD_VAL         (19859)         // ICOG = 40%, (x = 40960 * 40 / 66)
   #endif
-  #define CTSU_WAFER_PARAMETER               (0.96523525)
-  #define CTSU_ICOG_RECOMMEND                (CTSU_ICOG_66)  // Recommended setting value
+  #define CTSU_WAFER_PARAMETER                 (0.96523525)
+  #define CTSU_ICOG_RECOMMEND                  (CTSU_ICOG_66)  // Recommended setting value
  #endif
- #if (CTSU_CFG_MCU_PROCESS_40N_PHASE2 == 1)
-  #define CTSU_CORRECTION_1ST_STD_VAL        (27306UL)       // ICOG = 66%, (x = 40960 * 66 / 100)
-  #define CTSU_CORRECTION_2ND_STD_VAL        (16384)         // ICOG = 40%, (x = 40960 * 40 / 100)
-  #define CTSU_WAFER_PARAMETER               (1)
-  #define CTSU_ICOG_RECOMMEND                (CTSU_ICOG_100) // Recommended setting value
+ #if (BSP_FEATURE_CTSU_CORRECTION_TYPE == 2)
+  #define CTSU_CORRECTION_1ST_STD_VAL          (27306UL)       // ICOG = 66%, (x = 40960 * 66 / 100)
+  #define CTSU_CORRECTION_2ND_STD_VAL          (16384)         // ICOG = 40%, (x = 40960 * 40 / 100)
+  #define CTSU_WAFER_PARAMETER                 (1)
+  #define CTSU_ICOG_RECOMMEND                  (CTSU_ICOG_100) // Recommended setting value
  #endif
+
+ #define CTSU_CORRECTION_TRIMMING_OFFSET       (273)           // CCO trimming base offset
+ #define CTSU_CORRECTION_CALCULATION_FACTOR    (9930)          // CCO correction calculation factor
+ #define CTSU_CORRECTION_ROUNDING_OFFSET       (64)            // Fixed-point rounding (before /128)
+#endif
+
+#if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
+ #define CTSU_DIAG_AVERAGE_SHIFT_NUM           (2)             // Number of shifts required to achieve a 4-time average
+ #define CTSU_DIAG_AVERAGE_NUM                 (4)             // Number of samples used for averaging in CTSU diagnosis
+ #define CTSU_DIAG_PERCENT_BASE                (100)           // Reference value for percentage calculation
 #endif
 
 #if (BSP_FEATURE_CTSU_VERSION == 1)
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
 
-  #define CTSU_DIAG_DAC_1UC               (0x10)  // 0x10 for so dac value
-  #define CTSU_DIAG_DAC_2UC               (0x20)  // 0x20 for so dac value
-  #define CTSU_DIAG_DAC_4UC               (0x40)  // 0x40 for so dac value
-  #define CTSU_DIAG_DAC_8UC               (0x80)  // 0x80 for so dac value
-  #define CTSU_DIAG_DAC_16UC              (0x100) // 0x100 for so dac value
+  #define CTSU_DIAG_MEAS_CYCLE                  (263)    // Tcycle
+  #define CTSU_DIAG_FREQ_SCALE                  (100)    // Scale factor of oscillation frequency
 
-  #define CTSU_DIAG_DAC_SO_MAX            (0x3FF) // so dac max
+  #define CTSU_DIAG_DAC_1UC                     (0x10)   // 0x10 for so dac value
+  #define CTSU_DIAG_DAC_2UC                     (0x20)   // 0x20 for so dac value
+  #define CTSU_DIAG_DAC_4UC                     (0x40)   // 0x40 for so dac value
+  #define CTSU_DIAG_DAC_8UC                     (0x80)   // 0x80 for so dac value
+  #define CTSU_DIAG_THEORETICAL_DIFF_VALUE1     (10240)  // Minimum gap value of an upper current source with load resistance1
+  #define CTSU_DIAG_THEORETICAL_DIFF_VALUE2     (5120)   // Minimum gap value of an upper current source with load resistance2
+  #define CTSU_DIAG_THEORETICAL_DIFF_VALUE3     (2560)   // Minimum gap value of an upper current source with load resistance3
+  #define CTSU_DIAG_THEORETICAL_DIFF_VALUE4     (1280)   // Minimum gap value of an upper current source with load resistance4
 
-  #define CTSU_DIAG_TSOC_BIT              (0x80)  // TSOC bit 1
-  #define CTSU_DIAG_CLKSEL1_BIT           (0x40)  // clksel bit 1
-  #define CTSU_DIAG_DAC_INIT_VALUE        (241)   // SO value of dac test
-  #define CTSU_DIAG_DAC_TARGET_VALUE      (15360) // 6UC value dac test target
-  #define CTSU_DIAG_DAC_START_VALUE       (0x100) // so value dac test tuning
-  #define CTSU_DAC_TEST_ATUNE1            (0x08)  // ATUNE1 bit 1
+  #define CTSU_DIAG_LDO_OVER_VOLTAGE_SO_MIN     (0x000)  // SO setting for Normal voltage setting
+  #define CTSU_DIAG_LDO_OVER_VOLTAGE_SO_MAX     (0x3FF)  // SO setting for Over voltage setting
 
-  #define CTSU_DIAG_DAC_INIT_0            (0x0)    // so dac Lower current source0 init
-  #define CTSU_DIAG_DAC_INIT_1            (0x100)  // so dac Lower current source1 init
-  #define CTSU_DIAG_DAC_INIT_2            (0x200)  // so dac Lower current source2 init
-  #define CTSU_DIAG_DAC_INIT_3            (0x300)  // so dac Lower current source3 init
+  #define CTSU_DIAG_OVER_VOLTAGE_TEST_NUM       (2)      // Number of diagnostic tests for over voltage
+  #define CTSU_DIAG_CCO_HIGH_TEST_NUM           (1)      // Number of diagnostic tests for cco high
+  #define CTSU_DIAG_CCO_LOW_TEST_NUM            (1)      // Number of diagnostic tests for cco low
+  #define CTSU_DIAG_SSCG_TEST_NUM               (1)      // Number of diagnostic tests for sscg
+  #define CTSU_DIAG_DAC_TEST_NUM                (9)      // Number of diagnostic tests for dac
 
-  #define CTSU_LDO_RESISTOR_MASK          (0x0700U)
-  #define CTSU_LDO_RESISTOR_1             (0x0100U)
-  #define CTSU_LDO_RESISTOR_2             (0x0200U)
-  #define CTSU_LDO_RESISTOR_3             (0x0400U)
+  #if (BSP_FEATURE_CTSU_CORRECTION_TYPE == 1)
+   #define CTSU_DIAG_CCO_MAX_FREQ_HIGH_X100     (10933L) // Upper threshold of CCO maximum-frequency diagnosis [x100 MHz]
+   #define CTSU_DIAG_CCO_MAX_FREQ_LOW_X100      (5066L)  // Lower threshold of CCO maximum-frequency diagnosis [x100 MHz]
 
-  #if (CTSU_CFG_LOW_VOLTAGE_MODE == 0)
-   #define CTSU_CFG_DIAG_CCO_HIGH_MAX     (54888)
-   #define CTSU_CFG_DIAG_CCO_HIGH_MIN     (29062)
-   #define CTSU_CFG_DIAG_CCO_LOW_MAX      (3269)
-   #define CTSU_CFG_DIAG_CCO_LOW_MIN      (705)
-   #define CTSU_CFG_DIAG_SSCG_MAX         (21813)
-   #define CTSU_CFG_DIAG_SSCG_MIN         (11782)
-   #define CTSU_CFG_DIAG_DAC1_MAX         (20422)
-   #define CTSU_CFG_DIAG_DAC2_MAX         (21532)
-   #define CTSU_CFG_DIAG_DAC3_MAX         (23015)
-   #define CTSU_CFG_DIAG_DAC4_MAX         (25923)
-   #define CTSU_CFG_DIAG_DAC5_MAX         (32016)
-   #define CTSU_CFG_DIAG_DAC6_MAX         (45795)
-   #define CTSU_CFG_DIAG_DAC1_MIN         (12492)
-   #define CTSU_CFG_DIAG_DAC2_MIN         (14053)
-   #define CTSU_CFG_DIAG_DAC3_MIN         (15322)
-   #define CTSU_CFG_DIAG_DAC4_MIN         (18070)
-   #define CTSU_CFG_DIAG_DAC5_MIN         (23262)
-   #define CTSU_CFG_DIAG_DAC6_MIN         (33446)
-   #define CTSU_DIAG_TSCAP_RANGE_LOW      (1096)
-   #define CTSU_DIAG_TSCAP_RANGE_HIGH     (1305)
-   #define CTSU_DIAG_TSCAP_MES_VOLTAGE    (5500)
-  #else
-   #define CTSU_CFG_DIAG_CCO_HIGH_MAX     (43910)
-   #define CTSU_CFG_DIAG_CCO_HIGH_MIN     (23249)
-   #define CTSU_CFG_DIAG_CCO_LOW_MAX      (2615)
-   #define CTSU_CFG_DIAG_CCO_LOW_MIN      (564)
-   #define CTSU_CFG_DIAG_SSCG_MAX         (21813)
-   #define CTSU_CFG_DIAG_SSCG_MIN         (11782)
-   #define CTSU_CFG_DIAG_DAC1_MAX         (16599)
-   #define CTSU_CFG_DIAG_DAC2_MAX         (17226)
-   #define CTSU_CFG_DIAG_DAC3_MAX         (18412)
-   #define CTSU_CFG_DIAG_DAC4_MAX         (20738)
-   #define CTSU_CFG_DIAG_DAC5_MAX         (25613)
-   #define CTSU_CFG_DIAG_DAC6_MAX         (36636)
-   #define CTSU_CFG_DIAG_DAC1_MIN         (9994)
-   #define CTSU_CFG_DIAG_DAC2_MIN         (11242)
-   #define CTSU_CFG_DIAG_DAC3_MIN         (12258)
-   #define CTSU_CFG_DIAG_DAC4_MIN         (14456)
-   #define CTSU_CFG_DIAG_DAC5_MIN         (18610)
-   #define CTSU_CFG_DIAG_DAC6_MIN         (26757)
-   #define CTSU_DIAG_TSCAP_RANGE_LOW      (2513)
-   #define CTSU_DIAG_TSCAP_RANGE_HIGH     (2991)
-   #define CTSU_DIAG_TSCAP_MES_VOLTAGE    (2400)
+   #define CTSU_DIAG_CCO_MIN_UPPER_VALUE        (5435L)  // Upper threshold of CCO minimum-frequency diagnosis
+   #define CTSU_DIAG_CCO_MIN_LOWER_VALUE        (48L)    // Lower threshold of CCO minimum-frequency diagnosis
+
+   #define CTSU_DIAG_SSCG_UPPER_VALUE           (27180L) // Upper threshold of SSCG diagnosis
+   #define CTSU_DIAG_SSCG_LOWER_VALUE           (11118L) // Lower threshold of SSCG diagnosis
   #endif
-  #define CTSU_CFG_DIAG_DAC1_TYP          (1085)
-  #define CTSU_CFG_DIAG_DAC2_TYP          (1085)
-  #define CTSU_CFG_DIAG_DAC3_TYP          (1085)
-  #define CTSU_CFG_DIAG_DAC4_TYP          (949)
-  #define CTSU_CFG_DIAG_DAC5_TYP          (814)
-  #define CTSU_CFG_DIAG_DAC6_TYP          (678)
-  #define CTSU_CFG_DIAG_DAC7_TYP          (407)
-  #define CTSU_CFG_DIAG_DAC8_TYP          (1152)
-  #define CTSU_CFG_DIAG_DAC_HDIFF         (114)
-  #define CTSU_CFG_DIAG_DAC_LDIFF         (91)
+
+/* Output voltage diagnosis macro */
+  #define ADC_CHANNEL_VOLT                      (0x0D)
+  #define ADC_CHANNEL_TSCAP_VOLT                (0x0B)
+  #define CTSU_DIAG_TSCAP_VREF_TYP_MV           (1600L) /* TSCAP voltage theoretical value [mV] (NM mode) */
+  #define CTSU_DIAG_INTERNAL_VREF_TYP_MV        (815L)  /* Internal reference voltage theoretical value [mV] */
+
+  #define CTSU_DIAG_DAC_INIT_0                  (0x0)   // so dac Lower current source0 init
+  #define CTSU_DIAG_DAC_INIT_1                  (0x100) // so dac Lower current source1 init
+  #define CTSU_DIAG_DAC_INIT_2                  (0x200) // so dac Lower current source2 init
+  #define CTSU_DIAG_DAC_INIT_3                  (0x300) // so dac Lower current source3 init
+
+/* Threshold of each woTS DAC test (20% of the theoretical gap value) */
+  #define CTSU_DIAG_DAC_WOTS_THRESHOLD_TEST1    (4096U) // Theoretical gap 20480
+  #define CTSU_DIAG_DAC_WOTS_THRESHOLD_TEST3    (2048U) // Theoretical gap 10240
+  #define CTSU_DIAG_DAC_WOTS_THRESHOLD_TEST4    (1024U) // Theoretical gap  5120
+  #define CTSU_DIAG_DAC_WOTS_THRESHOLD_TEST5    (512U)  // Theoretical gap  2560
+  #define CTSU_DIAG_DAC_WOTS_THRESHOLD_TEST6    (256U)  // Theoretical gap  1280
+  #define CTSU_DIAG_DAC_WOTS_THRESHOLD_TEST7    (256U)  // Theoretical gap  1280
+  #define CTSU_DIAG_DAC_WOTS_THRESHOLD_TEST8    (240U)  // Theoretical gap  1200
+  #define CTSU_DIAG_DAC_WOTS_SNUM               (0x00)  // The value of SNUM should be fixed
+
  #endif
 #endif
 
@@ -298,42 +265,60 @@
    #define CTSU_DIAG_ADC_MEASUREMENT_ERROR                       (CTSU_DIAG_ADC_OFFSET_ERR_12B + \
                                                                   CTSU_DIAG_ADC_ABS_ACC_ERR_12B)
   #endif
+  #define CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_SELECT           (0x0)                               // Select low  unit of DAC lower current source for diagnosis
+  #define CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_SELECT          (0x100)                             // Select high unit of DAC lower current source for diagnosis
+  #define CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_SELECT           (0x200)                             // Select low  unit of DAC upper current source for diagnosis
+  #define CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_SELECT          (0x300)                             // Select high unit of DAC upper current source for diagnosis
 
-  #define CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_SELECT           (0x0)    /* Select low  unit of DAC lower current source for diagnosis */
-  #define CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_SELECT          (0x100)  /* Select high unit of DAC lower current source for diagnosis */
-  #define CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_SELECT           (0x200)  /* Select low  unit of DAC upper current source for diagnosis */
-  #define CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_SELECT          (0x300)  /* Select high unit of DAC upper current source for diagnosis */
+  #define CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_DATA_MAX         (0x0FF)                             // Max value of low  unit of DAC lower  current source for diagnosis
+  #define CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_DATA_MAX        (0x003)                             // Max value of high unit of DAC lower  current source for diagnosis
+  #define CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_DATA_MAX         (0x0FF)                             // Max value of low  unit of DAC higher current source for diagnosis
+  #define CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_DATA_MAX        (0x0FF)                             // Max value of high unit of DAC higher current source for diagnosis
 
-  #define CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_DATA_MAX         (0x0FF)  /* Max value of low  unit of DAC lower current source for diagnosis */
-  #define CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_DATA_MAX        (0x003)  /* Max value of high unit of DAC lower current source for diagnosis */
+  #define CTSU_DIAG_SUCLK_LOWER_CURRENT_SELECT                  (0x80)                              // Select lower current source for SUCLK gain diagnosis
+  #define CTSU_DIAG_SUCLK_UPPER_CURRENT_SELECT                  (0x0)                               // Select upper current source for SUCLK gain diagnosis
 
-  #define CTSU_DIAG_SUCLK_LOWER_CURRENT_SELECT                  (0x80)   /* Select lower current source for SUCLK gain diagnosis */
-  #define CTSU_DIAG_SUCLK_UPPER_CURRENT_SELECT                  (0x0)    /* Select upper current source for SUCLK gain diagnosis */
-
-  #define CTSU_DIAG_CLOCK_RECOVERY_SST_RECOMMEND                (0x3F)   /* Recommended setting value of SST for clock recovery diagnosis */
-
-  #define CTSU_DIAG_CCODAC_GAIN_1_UNIT                          (0x1F)   /* Turn on 1 unit of CCODAC current source */
-  #define CTSU_DIAG_CCODAC_GAIN_8_UNIT                          (0xFF)   /* Turn on 8 unit of CCODAC current source */
-
-  #define CTSU_DIAG_OUTPUT_VOLTAGE_TEST_NUM                     (8)      /* Number of diagnostic tests for output voltage */
-  #define CTSU_DIAG_OVER_VOLTAGE_TEST_NUM                       (2)      /* Number of diagnostic tests for over voltage */
-  #define CTSU_DIAG_OVER_CURRENT_TEST_NUM                       (2)      /* Number of diagnostic tests for over current */
-  #define CTSU_DIAG_LOAD_RESISTANCE_TEST_NUM                    (5)      /* Number of diagnostic tests for load resistance */
-  #define CTSU_DIAG_CURRENT_SOURCE_TEST_NUM                     (27)     /* Number of diagnostic tests for current source */
-  #define CTSU_DIAG_SENSCLK_TEST_NUM                            (12)     /* Number of diagnostic tests for sensclk */
-  #define CTSU_DIAG_SUCLK_TEST_NUM                              (24)     /* Number of diagnostic tests for suclk */
-
-  #if defined(BSP_MCU_GROUP_RL78F25) || defined(BSP_MCU_GROUP_RL78F22)
-   #define CTSU_DIAG_CLOCK_RECOVERY_TEST_NUM                    (4)      /* Number of diagnostic tests for clock recovery (NM mode) */
-  #elif defined(BSP_MCU_GROUP_RL78G23) || defined(BSP_MCU_GROUP_RL78G22) || defined(BSP_MCU_GROUP_RL78L23)
-   #define CTSU_DIAG_CLOCK_RECOVERY_TEST_NUM                    (3)      /* Number of diagnostic tests for clock recovery */
+  #if (CTSU_CFG_LOW_VOLTAGE_MODE == 0)
+   #define CTSU_DIAG_THEORETICAL_DIFF_VALUE1                    (960U)                              // The minimum gap value of an upper current source with load resistance1
+   #define CTSU_DIAG_THEORETICAL_DIFF_VALUE2                    (1920U)                             // The minimum gap value of an upper current source with load resistance2
+   #define CTSU_DIAG_THEORETICAL_DIFF_VALUE3                    (3840U)                             // The minimum gap value of an upper current source with load resistance3
+   #define CTSU_DIAG_THEORETICAL_DIFF_VALUE4                    (7680U)                             // The minimum gap value of an upper current source with load resistance4
+   #define CTSU_DIAG_THEORETICAL_DIFF_VALUE5                    (960U)                              // The minimum gap value of an lower current source with load resistance5
+  #else
+   #define CTSU_DIAG_THEORETICAL_DIFF_VALUE1                    (768U)                              // The minimum gap value of an upper current source with load resistance1
+   #define CTSU_DIAG_THEORETICAL_DIFF_VALUE2                    (1536U)                             // The minimum gap value of an upper current source with load resistance2
+   #define CTSU_DIAG_THEORETICAL_DIFF_VALUE3                    (3072U)                             // The minimum gap value of an upper current source with load resistance3
+   #define CTSU_DIAG_THEORETICAL_DIFF_VALUE4                    (6144U)                             // The minimum gap value of an upper current source with load resistance4
+   #define CTSU_DIAG_THEORETICAL_DIFF_VALUE5                    (768U)                              // The minimum gap value of an lower current source with load resistance5
   #endif
 
-  #define CTSU_DIAG_AVERAGE_SHIFT_NUM                           (2)      /* Number of shifts required to achieve a 4-time average */
-  #define CTSU_DIAG_AVERAGE_NUM                                 (4)      /* Number of samples used for averaging in CTSU diagnosis */
-  #define CTSU_DIAG_PERCENT_BASE                                (100)    /* Reference value for percentage calculation */
+  #define CTSU_DIAG_CLOCK_RECOVERY_SST_RECOMMEND                (0x3F)                              // Recommended setting value of SST for clock recovery diagnosis
 
-/* Output voltage diagnosis macro */
+
+  #define CTSU_DIAG_CCODAC_GAIN_1_UNIT                          (0x1F)                              // Turn on 1 unit of CCODAC current source
+  #define CTSU_DIAG_CCODAC_GAIN_8_UNIT                          (0xFF)                              // Turn on 8 unit of CCODAC current source
+
+  #define CTSU_DIAG_OUTPUT_VOLTAGE_TEST_NUM                     (8)                                 // Number of diagnostic tests for output voltage
+  #define CTSU_DIAG_OVER_VOLTAGE_TEST_NUM                       (2)                                 // Number of diagnostic tests for over voltage
+  #define CTSU_DIAG_OVER_CURRENT_TEST_NUM                       (2)                                 // Number of diagnostic tests for over current
+  #define CTSU_DIAG_LOAD_RESISTANCE_TEST_NUM                    (5)                                 // Number of diagnostic tests for load resistance
+  #define CTSU_DIAG_CURRENT_SOURCE_TEST_NUM                     (31)                                // Number of diagnostic tests for current source
+  #define CTSU_DIAG_SENSCLK_TEST_NUM                            (12)                                // Number of diagnostic tests for sensclk
+  #define CTSU_DIAG_SUCLK_TEST_NUM                              (24)                                // Number of diagnostic tests for suclk
+
+  #if (CTSU_CFG_LOW_VOLTAGE_MODE == 0)
+   #define CTSU_SUCLK_MAX_MHZ                                   (BSP_FEATURE_CTSU_SUCLK_MAX_MHZ)    // Maximum SUCLK frequency [MHz] (NM mode)
+  #else
+   #define CTSU_SUCLK_MAX_MHZ                                   (BSP_FEATURE_CTSU_SUCLK_LV_MAX_MHZ) // Maximum SUCLK frequency [MHz] (LV mode)
+  #endif
+
+  #if (CTSU_SUCLK_MAX_MHZ > 32)
+   #define CTSU_DIAG_CLOCK_RECOVERY_TEST_NUM                    (4)                                 // Number of diagnostic tests for clock recovery
+  #else
+   #define CTSU_DIAG_CLOCK_RECOVERY_TEST_NUM                    (3)                                 // Number of diagnostic tests for clock recovery
+  #endif
+
+// Output voltage diagnosis macro 
   #if defined(BSP_MCU_GROUP_RL78F25) || defined(BSP_MCU_GROUP_RL78F22)
    #define ADC_CHANNEL_VOLT                                     (ADINTERREFVOLT)
    #define ADC_CHANNEL_TSCAP_VOLT                               (ADCHANNEL29)
@@ -343,38 +328,29 @@
   #endif
 
 /* Over voltage diagnosis macro */
-  #define CTSU_DIAG_OFFSET_CURRENT_80UA                         (0x0200) /* SO[9:0] value for 80uA offset current */
+  #define CTSU_DIAG_OFFSET_CURRENT_80UA                         (0x0200)                            // SO[9:0] value for 80uA offset current
 
 /* Over voltage and Over current diagnosis macro */
-  #define CTSU_DIAG_OFFSET_CURRENT_0UA                          (0x0000) /* SO[9:0] value for 0uA offset current */
+  #define CTSU_DIAG_OFFSET_CURRENT_0UA                          (0x0000)                            // SO[9:0] value for 0uA offset current
 
 /* TSCAP output voltage diagnosis macro */
-  #define CTSU_DIAG_INTERNAL_VREF_TYP_MV                        (1480L)  /* Internal reference voltage theoretical value [mV] */
+  #define CTSU_DIAG_INTERNAL_VREF_TYP_MV                        (1480L) // Internal reference voltage theoretical value [mV]
 
   #if (CTSU_CFG_LOW_VOLTAGE_MODE == 0)
-   #define CTSU_DIAG_TSCAP_VREF_TYP_MV                          (1500L)  /* TSCAP voltage theoretical value [mV] (NM mode) */
+   #define CTSU_DIAG_TSCAP_VREF_TYP_MV                          (1500L) // TSCAP voltage theoretical value [mV] (NM mode)
   #else
-   #define CTSU_DIAG_TSCAP_VREF_TYP_MV                          (1200L)  /* TSCAP voltage theoretical value [mV] (LV mode) */
+   #define CTSU_DIAG_TSCAP_VREF_TYP_MV                          (1200L) // TSCAP voltage theoretical value [mV] (LV mode)
   #endif
 
 /* Load resistance diagnosis macro */
   #if (CTSU_CFG_LOW_VOLTAGE_MODE == 0)
-   #define CTSU_DIAG_LOAD_RESISTANCE_THEORETICAL_COUNT_VALUE    (19200L) /* Theoretical count value of load resistance (NM mode)  */
-   #define CTSU_DIAG_IDLE_CURRENT_THEORETICAL_COUNT_VALUE       (1920L)  /* Theoretical count value of IDLE current (NM mode)  */
+   #define CTSU_DIAG_LOAD_RESISTANCE_THEORETICAL_COUNT_VALUE    (19200L) // Theoretical count value of load resistance (NM mode)
+   #define CTSU_DIAG_IDLE_CURRENT_THEORETICAL_COUNT_VALUE       (1920L)  // Theoretical count value of IDLE current (NM mode)
   #else
-   #define CTSU_DIAG_LOAD_RESISTANCE_THEORETICAL_COUNT_VALUE    (15360L) /* Theoretical count value of load resistance (LV mode) */
-   #define CTSU_DIAG_IDLE_CURRENT_THEORETICAL_COUNT_VALUE       (1536L)  /* Theoretical count value of IDLE current (LV mode) */
+   #define CTSU_DIAG_LOAD_RESISTANCE_THEORETICAL_COUNT_VALUE    (15360L) // Theoretical count value of load resistance (LV mode)
+   #define CTSU_DIAG_IDLE_CURRENT_THEORETICAL_COUNT_VALUE       (1536L)  // Theoretical count value of IDLE current (LV mode)
   #endif
   #define CTSU_DIAG_LOAD_RESISTANCE_VARIATION_SCALE_SHIFT       (9)
-
-/* Current source diagnosis macro */
-  #if (CTSU_CFG_LOW_VOLTAGE_MODE == 0)
-   #define CTSU_DIAG_UPPER_CURRENT_SOURCE_DIFF_VALUE            (7680L)
-   #define CTSU_DIAG_LOWER_CURRENT_SOURCE_DIFF_VALUE            (960L)
-  #else
-   #define CTSU_DIAG_UPPER_CURRENT_SOURCE_DIFF_VALUE            (6144L)
-   #define CTSU_DIAG_LOWER_CURRENT_SOURCE_DIFF_VALUE            (768L)
-  #endif
 
 /* SENSCLK gain and SUCLK gain (DWA) macro */
   #if (CTSU_CFG_LOW_VOLTAGE_MODE == 0)
@@ -436,43 +412,45 @@
 
 /* SUCLK gain (NO_DWA) macro */
   #if (CTSU_CFG_LOW_VOLTAGE_MODE == 0)
-   #define CTSU_DIAG_NO_DWA_SUCLK_GAIN_MAX_VALUE            (3709L) /* Maximum threshold without DWA */
-   #define CTSU_DIAG_NO_DWA_SUCLK_GAIN_MIN_VALUE            (763L)  /* Minimum threshold without DWA */
+   #define CTSU_DIAG_NO_DWA_SUCLK_GAIN_MAX_VALUE            (3709L) // Maximum threshold without DWA
+   #define CTSU_DIAG_NO_DWA_SUCLK_GAIN_MIN_VALUE            (763L)  // Minimum threshold without DWA
   #else
-   #define CTSU_DIAG_NO_DWA_SUCLK_GAIN_MAX_VALUE            (3142L) /* Maximum threshold without DWA */
-   #define CTSU_DIAG_NO_DWA_SUCLK_GAIN_MIN_VALUE            (547L)  /* Minimum threshold without DWA */
+   #define CTSU_DIAG_NO_DWA_SUCLK_GAIN_MAX_VALUE            (3142L) // Maximum threshold without DWA
+   #define CTSU_DIAG_NO_DWA_SUCLK_GAIN_MIN_VALUE            (547L)  // Minimum threshold without DWA
   #endif
 
 /* SUCLK clock recovery macro */
-  #define CTSU_DIAG_CLOCK_RECOVERY_FREQUENCY_32MHZ_SHIFT    (5)     /* Number of shifts required to calculate the frequency ratio for 32 MHz */
-  #define CTSU_DIAG_CLOCK_RECOVERY_TEST1_FREQUENCY_MHZ      (16)    /* Clock recovery TEST1 frequency: 16MHz */
-  #define CTSU_DIAG_CLOCK_RECOVERY_TEST2_FREQUENCY_MHZ      (24)    /* Clock recovery TEST2 frequency: 24MHz */
-  #define CTSU_DIAG_CLOCK_RECOVERY_TEST1_FREQUENCY          (31)    /* Clock recovery TEST1 with SUCLK frequency set to 16MHz */
-  #define CTSU_DIAG_CLOCK_RECOVERY_TEST2_FREQUENCY          (47)    /* Clock recovery TEST2 with SUCLK frequency set to 24MHz */
-  #define CTSU_DIAG_CLOCK_RECOVERY_TEST1_MIN_VALUE          (4092)  /* Minimum threshold for clock recovery TEST1 at 16MHz */
-  #define CTSU_DIAG_CLOCK_RECOVERY_TEST1_MAX_VALUE          (4100)  /* Maximum threshold for clock recovery TEST1 at 16MHz */
-  #define CTSU_DIAG_CLOCK_RECOVERY_TEST2_MIN_VALUE          (6140)  /* Minimum threshold for clock recovery TEST2 at 24MHz */
-  #define CTSU_DIAG_CLOCK_RECOVERY_TEST2_MAX_VALUE          (6148)  /* Maximum threshold for clock recovery TEST2 at 24MHz */
+  #define CTSU_DIAG_CLOCK_RECOVERY_FREQUENCY_32MHZ_SHIFT    (5)     // Number of shifts required to calculate the frequency ratio for 32 MHz
+  #define CTSU_DIAG_CLOCK_RECOVERY_TEST1_FREQUENCY_MHZ      (16)    // Clock recovery TEST1 frequency: 16MHz
+  #define CTSU_DIAG_CLOCK_RECOVERY_TEST2_FREQUENCY_MHZ      (24)    // Clock recovery TEST2 frequency: 24MHz
+  #define CTSU_DIAG_CLOCK_RECOVERY_TEST1_FREQUENCY          (31)    // Clock recovery TEST1 with SUCLK frequency set to 16MHz
+  #define CTSU_DIAG_CLOCK_RECOVERY_TEST2_FREQUENCY          (47)    // Clock recovery TEST2 with SUCLK frequency set to 24MHz
+  #define CTSU_DIAG_CLOCK_RECOVERY_TEST1_MIN_VALUE          (4092)  // Minimum threshold for clock recovery TEST1 at 16MHz
+  #define CTSU_DIAG_CLOCK_RECOVERY_TEST1_MAX_VALUE          (4100)  // Maximum threshold for clock recovery TEST1 at 16MHz
+  #define CTSU_DIAG_CLOCK_RECOVERY_TEST2_MIN_VALUE          (6140)  // Minimum threshold for clock recovery TEST2 at 24MHz
+  #define CTSU_DIAG_CLOCK_RECOVERY_TEST2_MAX_VALUE          (6148)  // Maximum threshold for clock recovery TEST2 at 24MHz
 
-  #if defined(BSP_MCU_GROUP_RL78F25) || defined(BSP_MCU_GROUP_RL78F22)
-   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_FREQUENCY_MHZ     (32)    /* Clock recovery TEST3 frequency: 32MHz */
-   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_FREQUENCY         (63)    /* Clock recovery TEST3 with SUCLK frequency set to 32MHz */
-   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_MIN_VALUE         (8188)  /* Minimum threshold for clock recovery TEST3 at 32MHz */
-   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_MAX_VALUE         (8196)  /* Maximum threshold for clock recovery TEST3 at 32MHz */
-   #define CTSU_DIAG_CLOCK_RECOVERY_TEST4_FREQUENCY_MHZ     (38)    /* Clock recovery TEST4 frequency: 38MHz */
-   #define CTSU_DIAG_CLOCK_RECOVERY_TEST4_FREQUENCY         (75)    /* Clock recovery TEST4 with SUCLK frequency set to 38MHz */
-   #define CTSU_DIAG_CLOCK_RECOVERY_TEST4_MIN_VALUE         (9722)  /* Minimum threshold for clock recovery TEST4 at 38MHz */
-   #define CTSU_DIAG_CLOCK_RECOVERY_TEST4_MAX_VALUE         (9734)  /* Maximum threshold for clock recovery TEST4 at 38MHz */
-  #elif defined(BSP_MCU_GROUP_RL78G23) || defined(BSP_MCU_GROUP_RL78G22) || defined(BSP_MCU_GROUP_RL78L23)
-   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_FREQUENCY_MHZ     (30)    /* Clock recovery TEST3 frequency: 30MHz */
-   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_FREQUENCY         (59)    /* Clock recovery TEST3 with SUCLK frequency set to 30MHz */
-   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_MIN_VALUE         (7676)  /* Minimum threshold for clock recovery TEST3 at 30MHz */
-   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_MAX_VALUE         (7684)  /* Maximum threshold for clock recovery TEST3 at 30MHz */
+  #if (CTSU_SUCLK_MAX_MHZ >= 32)
+   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_FREQUENCY_MHZ     (32)    // Clock recovery TEST3 frequency: 32MHz
+   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_FREQUENCY         (63)    // Clock recovery TEST3 with SUCLK frequency set to 32MHz
+   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_MIN_VALUE         (8188)  // Minimum threshold for clock recovery TEST3 at 32MHz
+   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_MAX_VALUE         (8196)  // Maximum threshold for clock recovery TEST3 at 32MHz
+
+  #elif (CTSU_SUCLK_MAX_MHZ == 30)
+   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_FREQUENCY_MHZ     (30)    // Clock recovery TEST3 frequency: 30MHz
+   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_FREQUENCY         (59)    // Clock recovery TEST3 with SUCLK frequency set to 30MHz
+   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_MIN_VALUE         (7676)  // Minimum threshold for clock recovery TEST3 at 30MHz
+   #define CTSU_DIAG_CLOCK_RECOVERY_TEST3_MAX_VALUE         (7684)  // Maximum threshold for clock recovery TEST3 at 30MHz
   #endif
 
+  #if (CTSU_SUCLK_MAX_MHZ == 38)
+   #define CTSU_DIAG_CLOCK_RECOVERY_TEST4_FREQUENCY_MHZ     (38)    // Clock recovery TEST4 frequency: 38MHz
+   #define CTSU_DIAG_CLOCK_RECOVERY_TEST4_FREQUENCY         (75)    // Clock recovery TEST4 with SUCLK frequency set to 38MHz
+   #define CTSU_DIAG_CLOCK_RECOVERY_TEST4_MIN_VALUE         (9722)  // Minimum threshold for clock recovery TEST4 at 38MHz
+   #define CTSU_DIAG_CLOCK_RECOVERY_TEST4_MAX_VALUE         (9734)  // Maximum threshold for clock recovery TEST4 at 38MHz
+  #endif
  #endif
 #endif
-
 
 #if (CTSU_CFG_NUM_MUTUAL_ELEMENTS != 0)
  #define CTSU_SERIAL_TUNING_ELEMENT              (1) // To avoid reading outside the array in the case of mutual 1 x N configuration
@@ -588,26 +566,6 @@ typedef struct st_ctsu_sms_work
 
 #endif
 
-#if (BSP_FEATURE_CTSU_VERSION == 1)
- #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
-typedef struct st_ctsu_diag_save_reg
-{
-    uint8_t  ctsucr0;
-    uint8_t  ctsucr1;
-    uint8_t  ctsusdprs;
-    uint8_t  ctsusst;
-    uint8_t  ctsuchac0;
-    uint8_t  ctsuchac1;
-    uint8_t  ctsuchac2;
-    uint8_t  ctsuchtrc0;
-    uint8_t  ctsuchtrc1;
-    uint8_t  ctsuchtrc2;
-    uint8_t  ctsudclkc;
-    uint16_t ctsuerrs;
-} ctsu_diag_save_reg_t;
- #endif
-#endif
-
 #if (BSP_FEATURE_CTSU_VERSION == 2)
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
 typedef struct st_ctsu_diag_save_reg
@@ -701,16 +659,6 @@ static uint8_t ctsu_correction_multi(uint16_t * p_pri_mfc,
 static void ctsu_delay(uint16_t delay_us);
 #if (BSP_FEATURE_CTSU_VERSION == 2)
 
- #if (CTSU_CFG_TEMP_CORRECTION_SUPPORT == 1)
-static void      ctsu_correction_scan_start(void);
-static void      ctsu_correction_data_get(ctsu_instance_ctrl_t * const p_instance_ctrl, uint16_t * p_data);
-
-  #if (CTSU_CFG_CALIB_RTRIM_SUPPORT == 1)
-static void      ctsu_correction_calib_rtrim(ctsu_instance_ctrl_t * const p_instance_ctrl, uint16_t * p_data);
-
-  #endif
- #endif
-
  #if (CTSU_CFG_AUTO_CORRECTION_ENABLE == 1)
 static void ctsu_auto_correction_register_set(ctsu_instance_ctrl_t * const p_instance_ctrl);
 
@@ -750,52 +698,25 @@ void ctsu_sms_elc_init(void);
 #if (BSP_FEATURE_CTSU_VERSION == 1)
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
 
-  #if BSP_MCU_GROUP_RL78G16
-  #else
-static void ctsu_diag_dac_initial_tuning(void);
-  #endif
-
-  #if BSP_MCU_GROUP_RL78G16
-static void ctsu_diag_output_voltage_scan_start(void);
-  #endif
-static void ctsu_diag_ldo_over_voltage_scan_start(void);
-static void ctsu_diag_oscillator_high_scan_start(void);
-static void ctsu_diag_oscillator_low_scan_start(void);
-static void ctsu_diag_sscg_scan_start(void);
-  #if BSP_MCU_GROUP_RL78G16
-static void ctsu_diag_dac_woTS_scan_start(void);
-  #else
-static void ctsu_diag_dac_scan_start(ctsu_instance_ctrl_t * const p_instance_ctrl);
-  #endif
-
-  #if BSP_MCU_GROUP_RL78G16
-static void ctsu_diag_output_voltage_data_get(void);
-  #endif
-static void ctsu_diag_ldo_over_voltage_data_get(void);
-static void ctsu_diag_oscillator_high_data_get(void);
-static void ctsu_diag_oscillator_low_data_get(void);
-static void ctsu_diag_sscg_data_get(void);
-  #if BSP_MCU_GROUP_RL78G16
-static void ctsu_diag_dac_woTS_data_get(void);
-  #else
-static void ctsu_diag_dac_data_get(void);
-  #endif
-
-  #if BSP_MCU_GROUP_RL78G16
-static fsp_err_t ctsu_diag_output_voltage_result(void);
-  #endif
-static fsp_err_t ctsu_diag_ldo_over_voltage_result(void);
-static fsp_err_t ctsu_diag_oscillator_high_result(void);
-static fsp_err_t ctsu_diag_oscillator_low_result(void);
-static fsp_err_t ctsu_diag_sscg_result(void);
-  #if BSP_MCU_GROUP_RL78G16
-static fsp_err_t ctsu_diag_dac_woTS_result(void);
-  #else
-static fsp_err_t ctsu_diag_dac_result(void);
-  #endif
-
+static void      ctsu_diag_regi_set(ctsu_instance_ctrl_t * const p_instance_ctrl);
+static void      ctsu_diag_regi_clear(void);
 static void      ctsu_diag_scan_start1(ctsu_instance_ctrl_t * const p_instance_ctrl);
-static fsp_err_t ctsu_diag_data_get1(void);
+static fsp_err_t ctsu_diag_data_get1(ctsu_instance_ctrl_t * const p_instance_ctrl);
+static void      ctsu_diag_ldo_over_voltage_scan_start(ctsu_instance_ctrl_t * const p_instance_ctrl);
+static void      ctsu_diag_ldo_over_voltage_data_get(void);
+static void      ctsu_diag_oscillator_high_scan_start(void);
+static void      ctsu_diag_oscillator_high_data_get(ctsu_instance_ctrl_t * const p_instance_ctrl);
+static void      ctsu_diag_oscillator_low_scan_start(void);
+static void      ctsu_diag_oscillator_low_data_get(ctsu_instance_ctrl_t * const p_instance_ctrl);
+static void      ctsu_diag_sscg_scan_start(void);
+static void      ctsu_diag_sscg_data_get(ctsu_instance_ctrl_t * const p_instance_ctrl);
+
+static uint16_t  ctsu_diag_calc_threshold_output_voltage(bool threshold_type, uint16_t internal_vref_value);
+static void      ctsu_diag_adc_measure_average(uint16_t channel, uint16_t * adc_measured_value);
+static void      ctsu_diag_output_voltage_scan_start(void);
+static fsp_err_t ctsu_diag_adc_open_check(void);
+static void      ctsu_diag_dac_woTS_scan_start(ctsu_instance_ctrl_t * const p_instance_ctrl);
+static void      ctsu_diag_dac_woTS_data_get(ctsu_instance_ctrl_t * const p_instance_ctrl);
 
  #endif
 #endif
@@ -837,12 +758,6 @@ static void      ctsu_diag_scan_start2(ctsu_instance_ctrl_t * const p_instance_c
 static fsp_err_t ctsu_diag_data_get2(ctsu_instance_ctrl_t * const p_instance_ctrl);
 static fsp_err_t ctsu_diag_adc_open_check(void);
 
- #endif
-#endif
-
-#if (BSP_FEATURE_CTSU_VERSION == 2)
- #if (CTSU_CFG_TEMP_CORRECTION_SUPPORT == 1) && (CTSU_CFG_CALIB_RTRIM_SUPPORT == 1)
-static void      ctsu_adc_init(void);
  #endif
 #endif
 
@@ -899,13 +814,13 @@ static ctsu_data_t       g_ctsu_mutual_snd_data[CTSU_CFG_NUM_MUTUAL_ELEMENTS * C
 static ctsu_correction_info_t g_ctsu_correction_info;
 
 #if (CTSU_CFG_SMS_SUPPORT_ENABLE == 1)
+ #if defined(__CCRL__)
  #if BSP_MCU_GROUP_RL78G22
-#pragma address g_ctsu_sms_trigger_bit_clr = 0x0FF900U
+#pragma address g_ctsu_sms_trigger_bit_clr = CTSU_CFG_SMS_TRIGGER_BIT_CLR
 uint8_t __near g_ctsu_sms_trigger_bit_clr;
-#pragma address g_ctsu_sms_trigger_bit_set = 0x0FFA00U
+#pragma address g_ctsu_sms_trigger_bit_set = CTSU_CFG_SMS_TRIGGER_BIT_SET
 uint8_t __near g_ctsu_sms_trigger_bit_set;
  #endif
- #if defined(__CCRL__)
 #pragma address g_ctsu_sms_transfer = CTSU_CFG_SMS_TRANSFER_ADDRESS
   #if (CTSU_CFG_NUM_MUTUAL_ELEMENTS != 0)
 ctsu_sms_transfer_t    g_ctsu_sms_transfer[CTSU_SMS_PAGE_NUM_MUTUAL];
@@ -915,6 +830,12 @@ ctsu_sms_transfer_t    g_ctsu_sms_transfer[CTSU_SMS_PAGE_NUM_SELF];
 #pragma address g_ctsu_sms_ctsuwr = CTSU_CFG_SMS_CTSUWR_ADDRESS
 ctsu_sms_ctsuwr_t      g_ctsu_sms_ctsuwr[CTSU_NUM_ELEMENTS][CTSU_CFG_NUM_SUMULTI];
  #elif defined(__ICCRL78__)
+ #if BSP_MCU_GROUP_RL78G22
+#pragma location=CTSU_CFG_SMS_TRIGGER_BIT_CLR
+uint8_t __near g_ctsu_sms_trigger_bit_clr;
+#pragma location=CTSU_CFG_SMS_TRIGGER_BIT_SET
+uint8_t __near g_ctsu_sms_trigger_bit_set;
+ #endif
 #pragma location=CTSU_CFG_SMS_TRANSFER_ADDRESS
   #if (CTSU_CFG_NUM_MUTUAL_ELEMENTS != 0)
 ctsu_sms_transfer_t    g_ctsu_sms_transfer[CTSU_SMS_PAGE_NUM_MUTUAL];
@@ -925,11 +846,11 @@ ctsu_sms_transfer_t    g_ctsu_sms_transfer[CTSU_SMS_PAGE_NUM_SELF];
 ctsu_sms_ctsuwr_t      g_ctsu_sms_ctsuwr[CTSU_NUM_ELEMENTS][CTSU_CFG_NUM_SUMULTI];
  #elif defined(__llvm__)
   #if (CTSU_CFG_NUM_MUTUAL_ELEMENTS != 0)
-ctsu_sms_transfer_t    g_ctsu_sms_transfer[CTSU_SMS_PAGE_NUM_MUTUAL];
+ctsu_sms_transfer_t    g_ctsu_sms_transfer[CTSU_SMS_PAGE_NUM_MUTUAL] __attribute__ ((section (".g_ctsu_sms_transfer")));
   #elif (CTSU_CFG_NUM_SELF_ELEMENTS != 0)
-ctsu_sms_transfer_t    g_ctsu_sms_transfer[CTSU_SMS_PAGE_NUM_SELF];
+ctsu_sms_transfer_t    g_ctsu_sms_transfer[CTSU_SMS_PAGE_NUM_SELF] __attribute__ ((section (".g_ctsu_sms_transfer")));
   #endif
-ctsu_sms_ctsuwr_t      g_ctsu_sms_ctsuwr[CTSU_NUM_ELEMENTS][CTSU_CFG_NUM_SUMULTI];
+ctsu_sms_ctsuwr_t      g_ctsu_sms_ctsuwr[CTSU_NUM_ELEMENTS][CTSU_CFG_NUM_SUMULTI] __attribute__ ((section (".g_ctsu_sms_ctsuwr")));
  #endif
 
 ctsu_sms_correction_t  g_ctsu_sms_correction[CTSU_CORRECTION_POINT_NUM+1];
@@ -970,8 +891,7 @@ const uint16_t g_ctsu_sms_mutual_greg[CTSU_SMS_PAGE_NUM_MUTUAL][CTSU_SMS_GREG_SI
 
 #if (BSP_FEATURE_CTSU_VERSION == 1)
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
-static ctsu_diag_info_t     g_ctsu_diag_info;
-static ctsu_diag_save_reg_t g_ctsu_diag_reg;
+static ctsu_diag_info_t g_ctsu_diag_info;
  #endif
 #endif
 
@@ -1036,22 +956,22 @@ uint8_t g_ctsu_selected_freq_mutual[CTSU_CFG_NUM_MUTUAL_ELEMENTS];
  #endif
 #endif
 
-
 #if (BSP_FEATURE_CTSU_VERSION == 1)
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
-  #if BSP_MCU_GROUP_RL78G16
-uint16_t dac_wots_table[8];
-  #else
-static const uint16_t dac_oscil_table[6][2] =
+
+/* Threshold of woTS DAC test. Index is test_count. Test 0 and 2 are not judged. */
+static const uint16_t g_ctsu_dac_wots_threshold_table[CTSU_DIAG_DAC_TEST_NUM] =
 {
-    {CTSU_CFG_DIAG_DAC1_MAX, CTSU_CFG_DIAG_DAC1_MIN},
-    {CTSU_CFG_DIAG_DAC2_MAX, CTSU_CFG_DIAG_DAC2_MIN},
-    {CTSU_CFG_DIAG_DAC3_MAX, CTSU_CFG_DIAG_DAC3_MIN},
-    {CTSU_CFG_DIAG_DAC4_MAX, CTSU_CFG_DIAG_DAC4_MIN},
-    {CTSU_CFG_DIAG_DAC5_MAX, CTSU_CFG_DIAG_DAC5_MIN},
-    {CTSU_CFG_DIAG_DAC6_MAX, CTSU_CFG_DIAG_DAC6_MIN},
+    0,
+    CTSU_DIAG_DAC_WOTS_THRESHOLD_TEST1,
+    0,
+    CTSU_DIAG_DAC_WOTS_THRESHOLD_TEST3,
+    CTSU_DIAG_DAC_WOTS_THRESHOLD_TEST4,
+    CTSU_DIAG_DAC_WOTS_THRESHOLD_TEST5,
+    CTSU_DIAG_DAC_WOTS_THRESHOLD_TEST6,
+    CTSU_DIAG_DAC_WOTS_THRESHOLD_TEST7,
+    CTSU_DIAG_DAC_WOTS_THRESHOLD_TEST8,
 };
-  #endif
  #endif
 #endif
 
@@ -1101,6 +1021,7 @@ const ctsu_api_t g_ctsu_on_ctsu =
     .specificDataGet      = R_CTSU_SpecificDataGet,
     .dataInsert           = R_CTSU_DataInsert,
     .offsetTuning         = R_CTSU_OffsetTuning,
+    .autoJudgementDataGet = R_CTSU_AutoJudgementDataGet,
 };
 
 ctsu_instance_ctrl_t * gp_ctsu_isr_context;
@@ -1320,6 +1241,18 @@ extern st_dtc_data_t __near dtc_controldata_22;
   #else
 
    #if (CTSU_CFG_AUTO_JUDGE_ENABLE == 1)
+    #if (CTSU_CFG_AUTO_MULTI_CLOCK_CORRECTION_ENABLE == 1)
+extern st_dtc_data_t __near dtc_controldata_10;
+extern st_dtc_data_t __near dtc_controldata_11;
+    #endif
+extern st_dtc_data_t __near dtc_controldata_12;
+extern st_dtc_data_t __near dtc_controldata_13;
+extern st_dtc_data_t __near dtc_controldata_14;
+extern st_dtc_data_t __near dtc_controldata_15;
+extern st_dtc_data_t __near dtc_controldata_16;
+extern st_dtc_data_t __near dtc_controldata_17;
+extern st_dtc_data_t __near dtc_controldata_18;
+extern st_dtc_data_t __near dtc_controldata_19;
 extern st_dtc_data_t __near dtc_controldata_20;
 extern st_dtc_data_t __near dtc_controldata_21;
    #endif
@@ -1345,12 +1278,15 @@ extern st_dtc_data_t __near dtc_controldata_23;
  * Example:
  * @snippet r_ctsu_example.c R_CTSU_Open
  *
- * @retval FSP_SUCCESS              CTSU successfully configured.
- * @retval FSP_ERR_ASSERTION        Null pointer, or one or more configuration options is invalid.
- * @retval FSP_ERR_ALREADY_OPEN     Module is already open.  This module can only be opened once.
- * @retval FSP_ERR_INVALID_ARGUMENT Configuration parameter error.
+ * @retval FSP_SUCCESS                     CTSU successfully configured.
+ * @retval FSP_ERR_ASSERTION               Null pointer, or one or more configuration options is invalid.
+ * @retval FSP_ERR_ALREADY_OPEN            Module is already open.  This module can only be opened once.
+ * @retval FSP_ERR_INVALID_ARGUMENT        Configuration parameter error.
  *
- * @note In the first Open, measurement for correction works, and it takes several tens of milliseconds.
+ * @note
+ * - In the first Open, measurement for correction works, and it takes several tens of milliseconds.
+ * - When the touch interface configuration is in diagnosis mode, execute the R_CTSU_Open() of the other touch interface
+ * configuration first.
  **********************************************************************************************************************/
 fsp_err_t R_CTSU_Open (ctsu_ctrl_t * const p_ctrl, ctsu_cfg_t const * const p_cfg)
 {
@@ -1358,13 +1294,6 @@ fsp_err_t R_CTSU_Open (ctsu_ctrl_t * const p_ctrl, ctsu_cfg_t const * const p_cf
     fsp_err_t                  err             = FSP_SUCCESS;
     uint16_t                   element_id;
     const ctsu_element_cfg_t * element_cfgs;
-#if (BSP_FEATURE_CTSU_VERSION == 1)
- #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
-  #if BSP_MCU_GROUP_RL78G16
-    uint16_t correction_factor;
-  #endif
- #endif
-#endif
 #if (BSP_FEATURE_CTSU_VERSION == 2)
     uint16_t i;
     uint32_t pclkb_mhz;
@@ -1403,16 +1332,15 @@ fsp_err_t R_CTSU_Open (ctsu_ctrl_t * const p_ctrl, ctsu_cfg_t const * const p_cf
 #if (CTSU_CFG_NUM_SELF_ELEMENTS != 0)
     if (CTSU_MODE_SELF_MULTI_SCAN == (CTSU_MODE_MUTUAL_FULL_SCAN & p_cfg->md))
     {
-        p_instance_ctrl->p_self_raw   = &g_ctsu_self_raw[g_ctsu_self_element_index * CTSU_CFG_NUM_SUMULTI];
-        p_instance_ctrl->p_self_corr  = &g_ctsu_self_corr[g_ctsu_self_element_index * CTSU_CFG_NUM_SUMULTI];
-        p_instance_ctrl->p_self_mfc   = &g_ctsu_self_mfc[g_ctsu_self_element_index * CTSU_CFG_NUM_SUMULTI];
-        p_instance_ctrl->p_self_data  = &g_ctsu_self_data[g_ctsu_self_element_index * CTSU_MAJORITY_MODE_ELEMENTS];
-        p_instance_ctrl->num_elements = p_cfg->num_rx;
+        p_instance_ctrl->p_self_raw  = &g_ctsu_self_raw[g_ctsu_self_element_index * CTSU_CFG_NUM_SUMULTI];
+        p_instance_ctrl->p_self_corr = &g_ctsu_self_corr[g_ctsu_self_element_index * CTSU_CFG_NUM_SUMULTI];
+        p_instance_ctrl->p_self_mfc  = &g_ctsu_self_mfc[g_ctsu_self_element_index * CTSU_CFG_NUM_SUMULTI];
+        p_instance_ctrl->p_self_data = &g_ctsu_self_data[g_ctsu_self_element_index * CTSU_MAJORITY_MODE_ELEMENTS];
  #if (BSP_FEATURE_CTSU_VERSION == 2)
         p_instance_ctrl->p_selected_freq_self = &g_ctsu_selected_freq_self[g_ctsu_self_element_index];
  #endif
-        g_ctsu_self_element_index        = (uint8_t) (g_ctsu_self_element_index + p_instance_ctrl->num_elements);
-        p_instance_ctrl->self_elem_index = g_ctsu_self_element_index;
+        p_instance_ctrl->num_elements = p_cfg->num_rx;
+        g_ctsu_self_element_index     = (uint8_t) (g_ctsu_self_element_index + p_instance_ctrl->num_elements);
 
  #if (CTSU_CFG_NUM_MUTUAL_ELEMENTS != 0)
         p_instance_ctrl->p_mutual_raw      = &g_ctsu_mutual_raw[0];
@@ -1422,6 +1350,9 @@ fsp_err_t R_CTSU_Open (ctsu_ctrl_t * const p_ctrl, ctsu_cfg_t const * const p_cf
         p_instance_ctrl->p_mutual_snd_mfc  = &g_ctsu_mutual_snd_mfc[0];
         p_instance_ctrl->p_mutual_pri_data = &g_ctsu_mutual_pri_data[0];
         p_instance_ctrl->p_mutual_snd_data = &g_ctsu_mutual_snd_data[0];
+  #if (BSP_FEATURE_CTSU_VERSION == 2)
+        p_instance_ctrl->p_selected_freq_mutual = &g_ctsu_selected_freq_mutual[0];
+  #endif
  #endif
     }
 #endif
@@ -1441,18 +1372,20 @@ fsp_err_t R_CTSU_Open (ctsu_ctrl_t * const p_ctrl, ctsu_cfg_t const * const p_cf
             &g_ctsu_mutual_pri_data[g_ctsu_mutual_element_index * CTSU_MAJORITY_MODE_ELEMENTS];
         p_instance_ctrl->p_mutual_snd_data =
             &g_ctsu_mutual_snd_data[g_ctsu_mutual_element_index * CTSU_MAJORITY_MODE_ELEMENTS];
-        p_instance_ctrl->num_elements = (uint8_t) (p_cfg->num_rx * p_cfg->num_tx);
  #if (BSP_FEATURE_CTSU_VERSION == 2)
         p_instance_ctrl->p_selected_freq_mutual = &g_ctsu_selected_freq_mutual[g_ctsu_mutual_element_index];
  #endif
-        g_ctsu_mutual_element_index        = (uint8_t) (g_ctsu_mutual_element_index + p_instance_ctrl->num_elements);
-        p_instance_ctrl->mutual_elem_index = g_ctsu_mutual_element_index;
+        p_instance_ctrl->num_elements = (uint8_t) (p_cfg->num_rx * p_cfg->num_tx);
+        g_ctsu_mutual_element_index   = (uint8_t) (g_ctsu_mutual_element_index + p_instance_ctrl->num_elements);
 
  #if (CTSU_CFG_NUM_SELF_ELEMENTS != 0)
         p_instance_ctrl->p_self_raw  = &g_ctsu_self_raw[0];
         p_instance_ctrl->p_self_corr = &g_ctsu_self_corr[0];
         p_instance_ctrl->p_self_mfc  = &g_ctsu_self_mfc[0];
         p_instance_ctrl->p_self_data = &g_ctsu_self_data[0];
+  #if (BSP_FEATURE_CTSU_VERSION == 2)
+        p_instance_ctrl->p_selected_freq_self = &g_ctsu_selected_freq_self[0];
+  #endif
  #endif
     }
 #endif
@@ -1597,8 +1530,7 @@ fsp_err_t R_CTSU_Open (ctsu_ctrl_t * const p_ctrl, ctsu_cfg_t const * const p_cf
 #if (BSP_FEATURE_CTSU_VERSION == 1)
         p_instance_ctrl->p_ctsuwr[element_id].ctsussc = (uint16_t) (element_cfgs->ssdiv << 8);
         p_instance_ctrl->p_ctsuwr[element_id].ctsuso0 = (uint16_t) ((uint16_t) (element_cfgs->snum << 10) | element_cfgs->so);
-        p_instance_ctrl->p_ctsuwr[element_id].ctsuso1 =
-            (uint16_t) ((CTSU_ICOG_RECOMMEND << 13) | (element_cfgs->sdpa << 8) | CTSU_RICOA_RECOMMEND);
+        p_instance_ctrl->p_ctsuwr[element_id].ctsuso1 = (uint16_t) ((CTSU_ICOG_RECOMMEND << 13) | (element_cfgs->sdpa << 8) | CTSU_RICOA_RECOMMEND);
 #endif
     }
 
@@ -1723,12 +1655,6 @@ fsp_err_t R_CTSU_Open (ctsu_ctrl_t * const p_ctrl, ctsu_cfg_t const * const p_cf
 
     if (CTSU_MODE_MUTUAL_CFC_SCAN != p_cfg->md)
     {
- #if (CTSU_CFG_TEMP_CORRECTION_SUPPORT == 1)
-        if (CTSU_MODE_CORRECTION_SCAN == p_cfg->md)
-        {
-            g_ctsu_correction_info.scan_index = CTSU_CORRECTION_POINT_NUM;
-        }
- #endif
         if (CTSU_CORRECTION_INIT == g_ctsu_correction_info.status)
         {
             ctsu_correction_process(p_instance_ctrl);
@@ -1789,62 +1715,24 @@ fsp_err_t R_CTSU_Open (ctsu_ctrl_t * const p_ctrl, ctsu_cfg_t const * const p_cf
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
     if (CTSU_MODE_DIAGNOSIS_SCAN == p_instance_ctrl->md)
     {
-        p_instance_ctrl->p_diag_info = &g_ctsu_diag_info;
-        g_ctsu_diag_info.state       = CTSU_DIAG_INIT;
-        g_ctsu_diag_info.dac_init    = 0;
+        /* Initialize diagnosis information */
+        p_instance_ctrl->p_diag_info       = &g_ctsu_diag_info;
+        g_ctsu_diag_info.state             = CTSU_DIAG_INIT;
+        g_ctsu_diag_info.test_result       = FSP_SUCCESS;
+        g_ctsu_diag_info.test_count        = 0;
+        g_ctsu_diag_info.measurement_count = 0;
+        g_ctsu_diag_info.measurement_sum   = 0;
+        g_ctsu_diag_info.average_data_pre  = 0;
+        g_ctsu_diag_info.onetime_exec_flag = 0;
     }
-
-  #if BSP_MCU_GROUP_RL78G16
-    /* Correction Factor */
-    correction_factor = CTSUTRESULT;
-
-    if ((correction_factor & 0x80U) != 0U)
-    {
-        if (((correction_factor & 0x40U) != 0U) && (RTRIM >= 0x90U))
-        {
-            correction_factor = (correction_factor & 0x007FU) | 0x0100U;
-        }
-        else
-        {
-            correction_factor = (correction_factor & 0x007FU) | 0x0200U;
-        }
-    }
-    else
-    {
-        if (((correction_factor & 0x40U) == 0U) && (RTRIM <= 0x50U))
-        {
-            correction_factor = (correction_factor & 0x007FU) | 0x0280U;
-        }
-        else
-        {
-            correction_factor = (correction_factor & 0x007FU) | 0x0180U;
-        }
-    }
-
-    /* Set expected voltage value table */
-    dac_wots_table[0U] = ((uint32_t)CTSU_CFG_DIAG_DAC1_TYP * correction_factor) >> 9U;
-    dac_wots_table[1U] = ((uint32_t)CTSU_CFG_DIAG_DAC2_TYP * correction_factor) >> 9U;
-    dac_wots_table[2U] = ((uint32_t)CTSU_CFG_DIAG_DAC3_TYP * correction_factor) >> 9U;
-    dac_wots_table[3U] = ((uint32_t)CTSU_CFG_DIAG_DAC4_TYP * correction_factor) >> 9U;
-    dac_wots_table[4U] = ((uint32_t)CTSU_CFG_DIAG_DAC5_TYP * correction_factor) >> 9U;
-    dac_wots_table[5U] = ((uint32_t)CTSU_CFG_DIAG_DAC6_TYP * correction_factor) >> 9U;
-    dac_wots_table[6U] = ((uint32_t)CTSU_CFG_DIAG_DAC7_TYP * correction_factor) >> 9U;
-    dac_wots_table[7U] = ((uint32_t)CTSU_CFG_DIAG_DAC8_TYP * correction_factor) >> 9U;
-
-  #endif
  #endif
 #endif
 
 #if (BSP_FEATURE_CTSU_VERSION == 2)
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
-  #if (CTSU_DIAGNOSIS_DEBUG_ENABLE == 1)
-    p_instance_ctrl->p_diag_info = &g_ctsu_diag_info;
-  #endif
     if (CTSU_MODE_DIAGNOSIS_SCAN == p_instance_ctrl->md)
     {
-  #if (CTSU_DIAGNOSIS_DEBUG_ENABLE == 0)
-        p_instance_ctrl->p_diag_info = &g_ctsu_diag_info;
-  #endif
+        p_instance_ctrl->p_diag_info       = &g_ctsu_diag_info;
         g_ctsu_diag_info.state             = CTSU_DIAG_INIT;
         g_ctsu_diag_info.test_result       = FSP_SUCCESS;
         g_ctsu_diag_info.test_count        = 0;
@@ -1853,10 +1741,6 @@ fsp_err_t R_CTSU_Open (ctsu_ctrl_t * const p_ctrl, ctsu_cfg_t const * const p_cf
         g_ctsu_diag_info.load_resistance   = 0;
         g_ctsu_diag_info.average_data_pre  = 0;
         g_ctsu_diag_info.onetime_exec_flag = 0;
-  #if (CTSU_DIAGNOSIS_DEBUG_ENABLE == 1)
-        g_ctsu_diag_info.debug_id     = 0;
-        g_ctsu_diag_info.buffer_index = CTSU_DIAG_DEBUG_DATA_START_INDEX;
-  #endif
     }
  #endif
 #endif
@@ -1902,11 +1786,11 @@ fsp_err_t R_CTSU_Open (ctsu_ctrl_t * const p_ctrl, ctsu_cfg_t const * const p_cf
  * Example:
  * @snippet r_ctsu_example.c R_CTSU_ScanStart
  *
- * @retval FSP_SUCCESS              CTSU successfully configured.
- * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
- * @retval FSP_ERR_NOT_OPEN         Module is not open.
- * @retval FSP_ERR_CTSU_SCANNING    Scanning this instance or other.
- * @retval FSP_ERR_CTSU_NOT_GET_DATA    The previous data has not been retrieved by DataGet.
+ * @retval FSP_SUCCESS                      CTSU successfully configured.
+ * @retval FSP_ERR_ASSERTION                Null pointer passed as a parameter.
+ * @retval FSP_ERR_NOT_OPEN                 Module is not open.
+ * @retval FSP_ERR_CTSU_SCANNING            Scanning this instance or other.
+ * @retval FSP_ERR_CTSU_NOT_GET_DATA        The previous data has not been retrieved by DataGet.
  **********************************************************************************************************************/
 fsp_err_t R_CTSU_ScanStart (ctsu_ctrl_t * const p_ctrl)
 {
@@ -2016,80 +1900,64 @@ fsp_err_t R_CTSU_ScanStart (ctsu_ctrl_t * const p_ctrl)
     }
 
     /* Write CTSU Control Register 1 and save mode */
-
-    if (CTSU_MODE_CORRECTION_SCAN != p_instance_ctrl->md)
+    txvsel =
+        (uint8_t) ((p_instance_ctrl->txvsel2 << 6) | (p_instance_ctrl->txvsel << 7));
+    temp            = (uint8_t) (CTSUCR0 & ~(CTSU_CR0_MODIFY_BIT));
+    CTSUCR0 = (uint8_t) (temp | (txvsel & CTSU_CR0_MODIFY_BIT));                   // TXVSEL
+    temp            = (uint8_t) (CTSUCR1 & ~(CTSU_CR1_MODIFY_BIT));
+    CTSUCR1 = (uint8_t) (temp | (p_instance_ctrl->ctsucr1 & CTSU_CR1_MODIFY_BIT)); // MD1, MD0, ATUNE1
+    temp            = (uint8_t) (CTSUCR2 & ~(CTSU_CR2_MODIFY_BIT));
+    CTSUCR2 = (uint8_t) (temp | (p_instance_ctrl->ctsucr2 & CTSU_CR2_MODIFY_BIT)); // POSEL, ATUNE2, MD2
+    if (CTSU_MODE_CURRENT_SCAN == p_instance_ctrl->md)
     {
-        txvsel =
-            (uint8_t) ((p_instance_ctrl->txvsel2 << 6) | (p_instance_ctrl->txvsel << 7));
-        temp            = (uint8_t) (CTSUCR0 & ~(CTSU_CR0_MODIFY_BIT));
-        CTSUCR0 = (uint8_t) (temp | (txvsel & CTSU_CR0_MODIFY_BIT));                   // TXVSEL
-        temp            = (uint8_t) (CTSUCR1 & ~(CTSU_CR1_MODIFY_BIT));
-        CTSUCR1 = (uint8_t) (temp | (p_instance_ctrl->ctsucr1 & CTSU_CR1_MODIFY_BIT)); // MD1, MD0, ATUNE1
-        temp            = (uint8_t) (CTSUCR2 & ~(CTSU_CR2_MODIFY_BIT));
-        CTSUCR2 = (uint8_t) (temp | (p_instance_ctrl->ctsucr2 & CTSU_CR2_MODIFY_BIT)); // POSEL, ATUNE2, MD2
-        if (CTSU_MODE_CURRENT_SCAN == p_instance_ctrl->md)
-        {
-            CTSUSST  = CTSU_SST_RECOMMEND_CURRENT;
-            CTSUCRAH |= CTSUCRA_DCMODE_Msk;
-            CTSUCRAH |= CTSUCRA_DCBACK_Msk;
-            CTSUMCHH = 0x0001;
-        }
-        else
-        {
-            CTSUSST  = CTSU_SST_RECOMMEND;
-            CTSUCRAH &= ~CTSUCRA_DCMODE_Msk;
-            CTSUCRAH &= ~CTSUCRA_DCBACK_Msk;
-            CTSUMCHH = 0x0001;
+        CTSUSST  = CTSU_SST_RECOMMEND_CURRENT;
+        CTSUCRAH |= CTSUCRA_DCMODE_Msk;
+        CTSUCRAH |= CTSUCRA_DCBACK_Msk;
+        CTSUMCHH = 0x0001;
+    }
+    else
+    {
+        CTSUSST  = CTSU_SST_RECOMMEND;
+        CTSUCRAH &= ~CTSUCRA_DCMODE_Msk;
+        CTSUCRAH &= ~CTSUCRA_DCBACK_Msk;
+        CTSUMCHH = 0x0001;
 #if (CTSU_CFG_NUM_SUMULTI >= 2)
-            CTSUMCHH |= 0x0002;
+        CTSUMCHH |= 0x0002;
 #endif
 #if (CTSU_CFG_NUM_SUMULTI >= 3)
-            CTSUMCHH |= 0x0004;
+        CTSUMCHH |= 0x0004;
 #endif
-        }
-
-        /* Write Channel setting */
-        CTSUCHAC0  = p_instance_ctrl->ctsuchac0;
-        CTSUCHAC1  = p_instance_ctrl->ctsuchac1;
- #if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-        CTSUCHAC2  = p_instance_ctrl->ctsuchac2;
- #endif
- #if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 4)
-        CTSUCHAC3  = p_instance_ctrl->ctsuchac3;
- #endif
- #if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 5)
-        CTSUCHAC4  = p_instance_ctrl->ctsuchac4;
- #endif
-
-        CTSUCHTRC0 = p_instance_ctrl->ctsuchtrc0;
-        CTSUCHTRC1 = p_instance_ctrl->ctsuchtrc1;
- #if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-        CTSUCHTRC2 = p_instance_ctrl->ctsuchtrc2;
- #endif
- #if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 4)
-        CTSUCHTRC3 = p_instance_ctrl->ctsuchtrc3;
- #endif
- #if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 5)
-        CTSUCHTRC4 = p_instance_ctrl->ctsuchtrc4;
- #endif
     }
+
+    /* Write Channel setting */
+    CTSUCHAC0  = p_instance_ctrl->ctsuchac0;
+    CTSUCHAC1  = p_instance_ctrl->ctsuchac1;
+#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
+    CTSUCHAC2  = p_instance_ctrl->ctsuchac2;
+#endif
+#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 4)
+    CTSUCHAC3  = p_instance_ctrl->ctsuchac3;
+#endif
+#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 5)
+    CTSUCHAC4  = p_instance_ctrl->ctsuchac4;
+#endif
+
+    CTSUCHTRC0 = p_instance_ctrl->ctsuchtrc0;
+    CTSUCHTRC1 = p_instance_ctrl->ctsuchtrc1;
+#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
+    CTSUCHTRC2 = p_instance_ctrl->ctsuchtrc2;
+#endif
+#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 4)
+    CTSUCHTRC3 = p_instance_ctrl->ctsuchtrc3;
+#endif
+#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 5)
+    CTSUCHTRC4 = p_instance_ctrl->ctsuchtrc4;
+#endif
 
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
     if (CTSU_MODE_DIAGNOSIS_SCAN == p_instance_ctrl->md)
     {
         ctsu_diag_scan_start2(p_instance_ctrl);
-    }
- #endif
- #if (CTSU_CFG_TEMP_CORRECTION_SUPPORT == 1)
-    if (CTSU_MODE_CORRECTION_SCAN == p_instance_ctrl->md)
-    {
-        CTSUSST = CTSU_SST_RECOMMEND;
-        ctsu_correction_scan_start();
-  #if (CTSU_CFG_AUTO_CORRECTION_ENABLE == 1)
-
-        /* Disable automatic correction during temperature correction */
-        CTSUOPTL &= 0xFFFEU;        /* CCOCFEN = 0 */
-  #endif
     }
  #endif
 
@@ -2162,8 +2030,6 @@ fsp_err_t R_CTSU_ScanStart (ctsu_ctrl_t * const p_ctrl)
     }
 
 
-    if (CTSU_MODE_DIAGNOSIS_SCAN != p_instance_ctrl->md)
-    {
         temp            = (uint8_t) (CTSUCR1 & ~(CTSU_CR1_MODIFY_BIT));
         CTSUCR1 = (uint8_t) (temp | (p_instance_ctrl->ctsucr1 & CTSU_CR1_MODIFY_BIT)); // MD1, MD0, ATUNE1
 
@@ -2198,7 +2064,6 @@ fsp_err_t R_CTSU_ScanStart (ctsu_ctrl_t * const p_ctrl)
         CTSUCHTRC4 = p_instance_ctrl->ctsuchtrc4;
   #endif
  #endif
-    }
 
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
     if (CTSU_MODE_DIAGNOSIS_SCAN == p_instance_ctrl->md)
@@ -2235,19 +2100,32 @@ fsp_err_t R_CTSU_ScanStart (ctsu_ctrl_t * const p_ctrl)
 /*******************************************************************************************************************//**
  * @brief This function gets the sensor values as scanned by the CTSU.
  * If initial offset tuning is enabled, The first several calls are used to tuning for the sensors.
+ * This function reads all previously corrected measured values into the specified buffer(p_data).
+ * CTSU1: The value passed through sensor CCO correction and moving average.
+ * CTSU2 JMM: The value passed through sensor CCO correction and moving average.
+ * CTSU2 VMM: Sensor passed through sensor CCO correction, frequency correction and moving average.
+ * The required buffer size varies depending on the measurement mode. Prepare the number of TS for the self-capacitance
+ * measurement and current measurement modes, and twice the number of matrixes for the mutual-capacitance measurement
+ * mode. In the case of CTSU2 JMM, data of 3 frequencies is stored, so prepare 3 times more.
+ * In diagnosis mode, if data collection has not been completed, the function returns FSP_ERR_CTSU_DIAG_NOT_YET.
+ * If data collection is completed, it will return FSP_SUCCESS, so please call R_CTSU_Diagnosis() to check
+ * the diagnosis result. In addition, if an error occurs in ADC measurement during the output-voltage diagnosis,
+ * the function returns FSP_ERR_ABORTED.
  * Implements @ref ctsu_api_t::dataGet.
  *
  * Example:
  * @snippet r_ctsu_example.c R_CTSU_DataGet
  *
- * @retval FSP_SUCCESS              CTSU successfully configured.
- * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
- * @retval FSP_ERR_NOT_OPEN         Module is not open.
- * @retval FSP_ERR_CTSU_SCANNING    Scanning this instance.
- * @retval FSP_ERR_CTSU_INCOMPLETE_TUNING      Incomplete initial offset tuning.
- * @retval FSP_ERR_CTSU_DIAG_NOT_YET      Diagnosis of data collected no yet.
- * @retval FSP_ERR_INVALID_MODE           The mode of automatic judgement on is invalid.
- * @retval FSP_ERR_ABORTED                Operate error of Diagnosis ADC data collection ,since ADC use other
+ * @retval FSP_SUCCESS                           CTSU successfully configured.
+ * @retval FSP_ERR_ASSERTION                     Null pointer passed as a parameter.
+ * @retval FSP_ERR_NOT_OPEN                      Module is not open.
+ * @retval FSP_ERR_CTSU_SCANNING                 Scanning this instance.
+ * @retval FSP_ERR_CTSU_INCOMPLETE_TUNING        Incomplete initial offset tuning.
+ * @retval FSP_ERR_CTSU_DIAG_NOT_YET             Diagnosis of data collected no yet.
+ * @retval FSP_ERR_INVALID_MODE                  The mode of automatic judgement on is invalid.
+ * @retval FSP_ERR_ABORTED                       Operate error of Diagnosis ADC data collection, since ADC use other
+ * @note In diagnosis mode, calling R_CTSU_DataGet() executes internal diagnostic processing,
+ * and a dummy value is returned in p_data.
  **********************************************************************************************************************/
 fsp_err_t R_CTSU_DataGet (ctsu_ctrl_t * const p_ctrl, uint16_t * p_data)
 {
@@ -2265,25 +2143,18 @@ fsp_err_t R_CTSU_DataGet (ctsu_ctrl_t * const p_ctrl, uint16_t * p_data)
     FSP_ERROR_RETURN(0 == p_instance_ctrl->p_ctsu_cfg->ajfen, FSP_ERR_INVALID_MODE);
 
 #if (BSP_FEATURE_CTSU_VERSION == 2)
- #if (CTSU_CFG_TEMP_CORRECTION_SUPPORT == 1)
-    if (CTSU_MODE_CORRECTION_SCAN == p_instance_ctrl->md)
-    {
-        ctsu_correction_data_get(p_instance_ctrl, p_data);
-  #if (CTSU_CFG_AUTO_CORRECTION_ENABLE == 1)
-
-        /* Enable automatic correction after temperature correction is completed */
-        CTSUOPTL |= 0x0001U;    /* CCOCFEN = 1 */
-  #endif
-        p_instance_ctrl->state = CTSU_STATE_IDLE;
-
-        return err;
-    }
- #endif
-
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
     if (CTSU_MODE_DIAGNOSIS_SCAN == p_instance_ctrl->md)
     {
-        err = ctsu_diag_data_get2(p_instance_ctrl);
+        if (CTSU_STATE_IDLE != p_instance_ctrl->state)
+        {
+            err = ctsu_diag_data_get2(p_instance_ctrl);
+        }
+        else
+        {
+            err = FSP_ERR_CTSU_DIAG_NOT_YET;
+        }
+
         p_instance_ctrl->state = CTSU_STATE_IDLE;
         *p_data                = CTSU_COUNT_MAX;
 
@@ -2296,16 +2167,17 @@ fsp_err_t R_CTSU_DataGet (ctsu_ctrl_t * const p_ctrl, uint16_t * p_data)
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
     if (CTSU_MODE_DIAGNOSIS_SCAN == p_instance_ctrl->md)
     {
-        err = ctsu_diag_data_get1();
-        p_instance_ctrl->state = CTSU_STATE_IDLE;
-        if (FSP_ERR_CTSU_DIAG_NOT_YET == err)
+        if (CTSU_STATE_IDLE != p_instance_ctrl->state)
         {
-            err = FSP_ERR_CTSU_DIAG_NOT_YET;
+            err = ctsu_diag_data_get1(p_instance_ctrl);
         }
         else
         {
-            err = FSP_SUCCESS;
+            err = FSP_ERR_CTSU_DIAG_NOT_YET;
         }
+
+        p_instance_ctrl->state = CTSU_STATE_IDLE;
+        *p_data                = CTSU_COUNT_MAX;
 
         return err;
     }
@@ -2405,11 +2277,12 @@ fsp_err_t R_CTSU_DataGet (ctsu_ctrl_t * const p_ctrl, uint16_t * p_data)
  * Example:
  * @snippet r_ctsu_example.c R_CTSU_AutoJudgementDataGet
  *
- * @retval FSP_SUCCESS              CTSU successfully configured.
- * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
- * @retval FSP_ERR_NOT_OPEN         Module is not open.
- * @retval FSP_ERR_CTSU_SCANNING    Scanning this instance.
- * @retval FSP_ERR_INVALID_MODE     The mode of automatic judgement off is invalid.
+ * @retval FSP_SUCCESS                  CTSU successfully configured.
+ * @retval FSP_ERR_ASSERTION            Null pointer passed as a parameter.
+ * @retval FSP_ERR_NOT_OPEN             Module is not open.
+ * @retval FSP_ERR_CTSU_SCANNING        Scanning this instance.
+ * @retval FSP_ERR_INVALID_MODE         The mode excepts automatic judgement is invalid.
+ * @note This function is only supported by CTSU2SLa.
  **********************************************************************************************************************/
 fsp_err_t R_CTSU_AutoJudgementDataGet (ctsu_ctrl_t * const p_ctrl, uint64_t * p_button_status)
 {
@@ -2501,11 +2374,11 @@ fsp_err_t R_CTSU_AutoJudgementDataGet (ctsu_ctrl_t * const p_ctrl, uint64_t * p_
  * Example:
  * @snippet r_ctsu_example.c R_CTSU_OffsetTuning
  *
- * @retval FSP_SUCCESS              CTSU successfully configured.
- * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
- * @retval FSP_ERR_NOT_OPEN         Module is not open.
- * @retval FSP_ERR_CTSU_SCANNING    Scanning this instance.
- * @retval FSP_ERR_CTSU_INCOMPLETE_TUNING      Incomplete initial offset tuning.
+ * @retval FSP_SUCCESS                           Complete offset tuning.
+ * @retval FSP_ERR_ASSERTION                     Null pointer passed as a parameter.
+ * @retval FSP_ERR_NOT_OPEN                      Module is not open.
+ * @retval FSP_ERR_CTSU_SCANNING                 Scanning this instance.
+ * @retval FSP_ERR_CTSU_INCOMPLETE_TUNING        Incomplete offset tuning.
  **********************************************************************************************************************/
 fsp_err_t R_CTSU_OffsetTuning (ctsu_ctrl_t * const p_ctrl)
 {
@@ -2632,6 +2505,8 @@ fsp_err_t R_CTSU_OffsetTuning (ctsu_ctrl_t * const p_ctrl)
  * @retval FSP_SUCCESS              CTSU successfully scan stop.
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @note When using this API together with the diagnosis mode, please note the following:
+ * Do not call this API between executing R_CTSU_ScanStart() and calling R_CTSU_DataGet().
  **********************************************************************************************************************/
 fsp_err_t R_CTSU_ScanStop (ctsu_ctrl_t * const p_ctrl)
 {
@@ -2654,6 +2529,17 @@ fsp_err_t R_CTSU_ScanStop (ctsu_ctrl_t * const p_ctrl)
         p_instance_ctrl->rd_index = 0;
     }
 
+#if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
+    if (CTSU_MODE_DIAGNOSIS_SCAN == p_instance_ctrl->md)
+    {
+ #if (BSP_FEATURE_CTSU_VERSION == 2)
+        ctsu_diag_regi_restore2();
+ #else
+        ctsu_diag_regi_clear();
+ #endif
+    }
+#endif
+
     return err;
 }
 
@@ -2661,10 +2547,10 @@ fsp_err_t R_CTSU_ScanStop (ctsu_ctrl_t * const p_ctrl)
  * Updates the user callback and has option of providing memory for callback structure.
  * Implements ctsu_api_t::callbackSet
  *
- * @retval  FSP_SUCCESS                  Callback updated successfully.
- * @retval  FSP_ERR_ASSERTION            A required pointer is NULL.
- * @retval  FSP_ERR_NOT_OPEN             The control block has not been opened.
- * @retval  FSP_ERR_NO_CALLBACK_MEMORY   p_callback is non-secure and p_callback_memory is either secure or NULL.
+ * @retval FSP_SUCCESS                       Callback updated successfully.
+ * @retval FSP_ERR_ASSERTION                 A required pointer is NULL.
+ * @retval FSP_ERR_NOT_OPEN                  The control block has not been opened.
+ * @retval FSP_ERR_NO_CALLBACK_MEMORY        p_callback is non-secure and p_callback_memory is either secure or NULL.
  **********************************************************************************************************************/
 fsp_err_t R_CTSU_CallbackSet (ctsu_ctrl_t * const          p_api_ctrl,
                               void (                     * p_callback)(ctsu_callback_args_t *),
@@ -2748,6 +2634,8 @@ fsp_err_t R_CTSU_SmsSet (ctsu_ctrl_t * const p_ctrl,
  * @retval FSP_SUCCESS              CTSU successfully configured.
  * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
  * @retval FSP_ERR_NOT_OPEN         Module is not open.
+ * @note When using this API together with the diagnosis mode, please note the following:
+ * Do not call this API between executing R_CTSU_ScanStart() and calling R_CTSU_DataGet().
  **********************************************************************************************************************/
 fsp_err_t R_CTSU_Close (ctsu_ctrl_t * const p_ctrl)
 {
@@ -2800,10 +2688,10 @@ fsp_err_t R_CTSU_Close (ctsu_ctrl_t * const p_ctrl)
  * the cco corrected data can be output from the second argument.
  *
  * By setting the third argument to CTSU_SPECIFIC_CORRECTION_DATA,
- * the frequency corrected data can be output from the second argument.
+ * the frequency corrected data can be output from the second argument. (CTSU2 VMM)
  *
  * By setting the third argument to CTSU_SPECIFIC_SELECTED_FREQ,
- * Get bitmap of the frequency values used in majority decision from the second argument.(CTSU2 Only)
+ * Get bitmap of the frequency values used in majority decision from the second argument. (CTSU2 VMM)
  * The bitmap is shown as follows.
  *
  * | 2bit                | 1bit                | 0bit                |
@@ -2816,12 +2704,14 @@ fsp_err_t R_CTSU_Close (ctsu_ctrl_t * const p_ctrl)
  * @snippet r_ctsu_example.c R_CTSU_SpecificDataGet
  *
  *
- * @retval FSP_SUCCESS              CTSU successfully configured.
- * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
- * @retval FSP_ERR_NOT_OPEN         Module is not open.
- * @retval FSP_ERR_CTSU_SCANNING    Scanning this instance.
- * @retval FSP_ERR_CTSU_INCOMPLETE_TUNING      Incomplete initial offset tuning.
- * @retval FSP_ERR_NOT_ENABLED      CTSU_SPECIFIC_SELECTED_FREQ is not enabled in CTSU1.(CTSU2 Only)
+ * @retval FSP_SUCCESS                           CTSU successfully configured.
+ * @retval FSP_ERR_ASSERTION                     Null pointer passed as a parameter.
+ * @retval FSP_ERR_NOT_OPEN                      Module is not open.
+ * @retval FSP_ERR_CTSU_SCANNING                 Scanning this instance.
+ * @retval FSP_ERR_CTSU_INCOMPLETE_TUNING        Incomplete initial offset tuning.
+ * @retval FSP_ERR_NOT_ENABLED                   Specify unsupported types.
+ * @note When the specific_data_type is set to something other than CTSU_SPECIFIC_RAW_DATA, execute this API after
+ * calling R_CTSU_DataGet().
  **********************************************************************************************************************/
 fsp_err_t R_CTSU_SpecificDataGet (ctsu_ctrl_t * const       p_ctrl,
                                   uint16_t                * p_specific_data,
@@ -3076,11 +2966,11 @@ fsp_err_t R_CTSU_SpecificDataGet (ctsu_ctrl_t * const       p_ctrl,
  * Example:
  * @snippet r_ctsu_example.c R_CTSU_DataInsert
  *
- * @retval FSP_SUCCESS              CTSU successfully configured.
- * @retval FSP_ERR_ASSERTION        Null pointer passed as a parameter.
- * @retval FSP_ERR_NOT_OPEN         Module is not open.
- * @retval FSP_ERR_CTSU_SCANNING    Scanning this instance.
- * @retval FSP_ERR_CTSU_INCOMPLETE_TUNING      Incomplete initial offset tuning.
+ * @retval FSP_SUCCESS                           CTSU successfully configured.
+ * @retval FSP_ERR_ASSERTION                     Null pointer passed as a parameter.
+ * @retval FSP_ERR_NOT_OPEN                      Module is not open.
+ * @retval FSP_ERR_CTSU_SCANNING                 Scanning this instance.
+ * @retval FSP_ERR_CTSU_INCOMPLETE_TUNING        Incomplete initial offset tuning.
  **********************************************************************************************************************/
 fsp_err_t R_CTSU_DataInsert (ctsu_ctrl_t * const p_ctrl, uint16_t * p_insert_data)
 {
@@ -3289,10 +3179,6 @@ void ctsu_transfer_normal_ctsuwr (ctsu_instance_ctrl_t * const p_instance_ctrl)
         {
             dtc_controldata_21.dtcct = p_instance_ctrl->num_elements;
         }
-        else if (CTSU_MODE_CORRECTION_SCAN == p_instance_ctrl->md)
-        {
-            dtc_controldata_21.dtcct = p_instance_ctrl->num_elements;
-        }
         else
         {
             dtc_controldata_21.dtcct = (uint16_t) (p_instance_ctrl->num_elements * CTSU_CFG_NUM_SUMULTI);
@@ -3328,10 +3214,6 @@ void ctsu_transfer_normal_ctsuwr (ctsu_instance_ctrl_t * const p_instance_ctrl)
     else
     {
         if (CTSU_MODE_CURRENT_SCAN == p_instance_ctrl->md)
-        {
-            dtc_controldata_22.dtcct = p_instance_ctrl->num_elements;
-        }
-        else if (CTSU_MODE_CORRECTION_SCAN == p_instance_ctrl->md)
         {
             dtc_controldata_22.dtcct = p_instance_ctrl->num_elements;
         }
@@ -3424,10 +3306,6 @@ void ctsu_transfer_normal_ctsurd (ctsu_instance_ctrl_t * const p_instance_ctrl)
         {
             dtc_controldata_22.dtcct = p_instance_ctrl->num_elements;
         }
-        else if (CTSU_MODE_CORRECTION_SCAN == p_instance_ctrl->md)
-        {
-            dtc_controldata_22.dtcct = p_instance_ctrl->num_elements;
-        }
         else
         {
             dtc_controldata_22.dtcct = (uint16_t) (p_instance_ctrl->num_elements * CTSU_CFG_NUM_SUMULTI);
@@ -3480,10 +3358,6 @@ void ctsu_transfer_normal_ctsurd (ctsu_instance_ctrl_t * const p_instance_ctrl)
     else
     {
         if (CTSU_MODE_CURRENT_SCAN == p_instance_ctrl->md)
-        {
-            dtc_controldata_23.dtcct = p_instance_ctrl->num_elements;
-        }
-        else if (CTSU_MODE_CORRECTION_SCAN == p_instance_ctrl->md)
         {
             dtc_controldata_23.dtcct = p_instance_ctrl->num_elements;
         }
@@ -4124,16 +3998,6 @@ void ctsu_moving_average (ctsu_data_t * p_average, uint16_t new_data, uint16_t a
         CTSUSO1 = g_ctsu_correction_info.ctsuwr.ctsuso1;
  #endif
     }
- #if (BSP_FEATURE_CTSU_VERSION == 1)
-    else if (CTSU_MODE_DIAGNOSIS_SCAN == p_instance_ctrl->md)
-    {
-  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
-        CTSUSSC = g_ctsu_diag_info.ctsuwr.ctsussc;
-        CTSUSO0 = g_ctsu_diag_info.ctsuwr.ctsuso0;
-        CTSUSO1 = g_ctsu_diag_info.ctsuwr.ctsuso1;
-  #endif
-    }
- #endif
     else
     {
  #if (BSP_FEATURE_CTSU_VERSION == 2)
@@ -4183,8 +4047,9 @@ void ctsu_moving_average (ctsu_data_t * p_average, uint16_t new_data, uint16_t a
    #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
     else if (CTSU_MODE_DIAGNOSIS_SCAN == p_instance_ctrl->md)
     {
-        g_ctsu_diag_info.scanbuf.sen = CTSUSC;
-        g_ctsu_diag_info.scanbuf.ref = CTSURC;
+        (p_instance_ctrl->p_self_raw + p_instance_ctrl->rd_index)->sen = CTSUSC;
+        (p_instance_ctrl->p_self_raw + p_instance_ctrl->rd_index)->ref = CTSURC;
+        p_instance_ctrl->rd_index++;
     }
    #endif
   #endif
@@ -4346,6 +4211,15 @@ void ctsu_moving_average (ctsu_data_t * p_average, uint16_t new_data, uint16_t a
     ctsu_end_interrupt(p_instance_ctrl);
 }
 
+/*******************************************************************************************************************//**
+ * Completes the scan and handles post-processing. Called within ctsu_end_isr().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ *
+ * @note This function performs the actual verification of the following diagnostic flags under normal and abnormal conditions:
+ * - For CTSU1: CTSUERRS.CTSUICOMP (TSCAP Voltage Error Monitor)
+ * - For CTSU2: CTSUSR.ICOMP0 (Over-Voltage Detection Flag) and CTSUSR.ICOMP1 (CTSU Sense Current Error Monitor)
+ **********************************************************************************************************************/
 void ctsu_end_interrupt (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
     ctsu_callback_args_t args;
@@ -4366,11 +4240,43 @@ void ctsu_end_interrupt (ctsu_instance_ctrl_t * const p_instance_ctrl)
 
 #if (BSP_FEATURE_CTSU_VERSION == 1)
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
-    if (CTSU_DIAG_OVER_VOLTAGE == g_ctsu_diag_info.state)
+    if (CTSU_MODE_DIAGNOSIS_SCAN == p_instance_ctrl->md)
     {
-        if (((CTSUERRS & 0x8000) >> 15) == 1)
+        if (CTSU_DIAG_OVER_VOLTAGE == g_ctsu_diag_info.state)
         {
-            g_ctsu_diag_info.icomp = 1;
+            if (0 == g_ctsu_diag_info.test_count)
+            {
+                /* TEST1: Check CTSUICOMP in normal voltage condition */
+                if (1 == (CTSUERRS & CTSUERRS_ICOMP_Msk) >> 15)
+                {
+                    /* FAIL: Set diagnostic error */
+                    g_ctsu_diag_info.test_result = FSP_ERR_CTSU_DIAG_LDO_OVER_VOLTAGE;
+                    CTSUCR1 &= (uint8_t) (~0x01);
+                    BSP_NOP();
+                    BSP_NOP();
+                    CTSUCR1 |= 0x01;
+                }
+
+                /* PASS: Check is skipped because CTSUICOMP value is expected.
+                 * Condition: 0 == R_CTSU->CTSUERRS_b.CTSUICOMP */
+            }
+            else
+            {
+                /* TEST2: Check CTSUICOMP in over voltage condition */
+                if (0 == (CTSUERRS & CTSUERRS_ICOMP_Msk))
+                {
+                    /* FAIL: Set diagnostic error */
+                    g_ctsu_diag_info.test_result = FSP_ERR_CTSU_DIAG_LDO_OVER_VOLTAGE;
+                }
+                else
+                {
+                    /* CTSUICOMP Reset by CTSUPON Reset */
+                    CTSUCR1 &= (uint8_t) (~0x01);
+                    BSP_NOP();
+                    BSP_NOP();
+                    CTSUCR1 |= 0x01;
+                }
+            }
         }
     }
  #endif
@@ -4494,25 +4400,6 @@ void ctsu_end_interrupt (ctsu_instance_ctrl_t * const p_instance_ctrl)
         CTSUCR1 |= 0x01;
         p_args->event   |= CTSU_EVENT_ICOMP;
     }
-#endif
-#if (BSP_FEATURE_CTSU_VERSION == 2)
- #if (CTSU_CFG_TEMP_CORRECTION_SUPPORT == 1)
-    if (CTSU_CORRECTION_RUN != g_ctsu_correction_info.status)
-    {
-        if (CTSU_MODE_CORRECTION_SCAN == p_instance_ctrl->md)
-        {
-            CTSUCRAH   &= ~CTSUCRA_SDPSEL_Msk;
-            CTSUSUCLK0 = (uint16_t) ((CTSU_CFG_SUMULTI0 << 8) | g_ctsu_correction_info.suadj0);
-            CTSUCRBH   &= ~CTSUCRB_SSCNT_Msk;
-            CTSUCRBH   |= 1 << CTSUCRB_SSCNT_Pos;
-            CTSUDBGR1  &= ~CTSUCALIB_SUCARRY_Msk;
-            CTSUDBGR1  &= ~CTSUCALIB_CCOCALIB_Msk;
-            CTSUDBGR1  |= CTSUCALIB_CCOCLK_Msk;
-            CTSUDBGR0  &= ~CTSUCALIB_TSOC_Msk;
-            CTSUCRAH   |= CTSUCRA_SDPSEL_Msk;
-        }
-    }
- #endif
 #endif
 
 #if (CTSU_CFG_MULTIPLE_ELECTRODE_CONNECTION_ENABLE == 1)
@@ -4680,7 +4567,7 @@ void ctsu_correction_process (ctsu_instance_ctrl_t * const p_instance_ctrl)
     /* 2.5uA * (j + 1), SUCARRY and SSCNT = 3 are required for greater than 20uA */
     for (j = 0; j < CTSU_CORRECTION_POINT_NUM; j++)
     {
-        CTSUCRAH  &= ~CTSUCRA_PCSEL_Msk;
+        CTSUCRAH  &= ~CTSUCRA_SDPSEL_Msk;
         if (8 > j)
         {
             CTSUSUCLK0 = (uint16_t) (((j + 1) * CTSU_CORRECTION_SUMULTI) - 1);
@@ -4692,9 +4579,9 @@ void ctsu_correction_process (ctsu_instance_ctrl_t * const p_instance_ctrl)
             CTSUSUCLK0          = (uint16_t) (((j - 3) * CTSU_CORRECTION_SUMULTI) - 1);
         }
 
-        CTSUCRAH  |= CTSUCRA_PCSEL_Msk;
+        CTSUCRAH  |= CTSUCRA_SDPSEL_Msk;
 
-        // store CCODAC path value to tha last array of dac_value
+        /* store CCODAC path value to tha last array of dac_value */
         ctsu_correction_measurement(p_instance_ctrl, &(g_ctsu_correction_info.dac_value[CTSU_RANGE_NUM - 1][j]));
     }
 
@@ -4733,7 +4620,7 @@ void ctsu_correction_process (ctsu_instance_ctrl_t * const p_instance_ctrl)
                 }
                 else
                 {
-                    x1 = (CTSU_CORRECTION_BIT7 | CTSU_CORRECTION_BIT9); /* 0.25 and 1.00 */
+                    x1 = (CTSU_CORRECTION_BIT7 | CTSU_CORRECTION_BIT9); // 0.25 and 1.00
                 }
 
                 break;
@@ -4741,23 +4628,23 @@ void ctsu_correction_process (ctsu_instance_ctrl_t * const p_instance_ctrl)
 
             case CTSU_CORRECTION_TRIMB_SIGN_BIT:
             {
-                x1 = CTSU_CORRECTION_BIT9;                          /* 1.00 */
+                x1 = CTSU_CORRECTION_BIT9;                          // 1.00
                 break;
             }
 
-            default:                                                /* 0x40 */
+            default:                                                // 0x40
             {
-                x1 = (CTSU_CORRECTION_BIT7 | CTSU_CORRECTION_BIT8); /* 0.25 and 0.50 */
+                x1 = (CTSU_CORRECTION_BIT7 | CTSU_CORRECTION_BIT8); // 0.25 and 0.50
                 break;
             }
         }
 
         g_ctsu_correction_info.error_rate[i] = x1 + (trimb_byte & CTSU_CORRECTION_BIT6_0);
 
-        // searching for upper index of CCODAC path value containing VDC path value
-        // Possibility of base_value > g_ctsu_correction_info.dac_value[][CTSU_CORRECTION_POINT_NUM - 1]
+        /* searching for upper index of CCODAC path value containing VDC path value */
+        /* Possibility of base_value > g_ctsu_correction_info.dac_value[][CTSU_CORRECTION_POINT_NUM - 1] */
 
-        // Theoretical value at VDC path measurement
+        /* Theoretical value at VDC path measurement */
         x1 = (uint16_t) (((uint32_t) CTSU_CORRECTION_STD_VAL << 9) / g_ctsu_correction_info.error_rate[i]);
 
         j = x1 / CTSU_CORRECTION_STD_UNIT;              // upper index of theoretical value
@@ -4766,14 +4653,14 @@ void ctsu_correction_process (ctsu_instance_ctrl_t * const p_instance_ctrl)
         y0 = g_ctsu_correction_info.dac_value[CTSU_RANGE_NUM - 1][j - 1];
         y1 = g_ctsu_correction_info.dac_value[CTSU_RANGE_NUM - 1][j];
 
-        // Calculate CCODAC path value on VDC path current by linear interpolation
+        /* Calculate CCODAC path value on VDC path current by linear interpolation */
         dac2vdc = (uint16_t) (y0 + ((uint32_t) (y1 - y0) * (x1 - x0)) / CTSU_CORRECTION_STD_UNIT);
 
-        // calculate VDC path conversion ratio
+        /* calculate VDC path conversion ratio */
         dac2vdc =
             (uint16_t) (((int32_t) g_ctsu_correction_info.base_value[i] << CTSU_CORRECTION_DIV_PRECISION) / dac2vdc);
 
-        // Correct CCODAC path value using conversion ratio, and make correction coefficients
+        /* Correct CCODAC path value using conversion ratio, and make correction coefficients */
         for (j = 0; j < CTSU_CORRECTION_POINT_NUM; j++)
         {
             dac_value =
@@ -4792,7 +4679,7 @@ void ctsu_correction_process (ctsu_instance_ctrl_t * const p_instance_ctrl)
         g_ctsu_correction_info.dac_value_edge[i][1] = g_ctsu_correction_info.dac_value[i][11];
  #endif
 
-        // expand correction range
+        /* expand correction range */
         c0 = g_ctsu_correction_info.coef[i][0];
         c1 = g_ctsu_correction_info.coef[i][1];
         x0 = g_ctsu_correction_info.dac_value[i][0];
@@ -4811,15 +4698,6 @@ void ctsu_correction_process (ctsu_instance_ctrl_t * const p_instance_ctrl)
             (uint16_t) (c1 + (((int32_t) c1 - (int32_t) c0) * (CTSU_COUNT_MAX - x1)) / (x1 - x0));
         g_ctsu_correction_info.dac_value[i][11] = CTSU_COUNT_MAX;
     }
-
- #if (CTSU_CFG_TEMP_CORRECTION_SUPPORT == 1)
-    for (i = 0; i < (CTSU_RANGE_NUM - 1); i++)
-    {
-        g_ctsu_correction_info.range_ratio[i] =
-            (uint16_t) (((uint32_t) g_ctsu_correction_info.error_rate[i] << CTSU_SHIFT_AMOUNT) /
-                        g_ctsu_correction_info.error_rate[CTSU_RANGE_160UA]);
-    }
- #endif
 
  #if (CTSU_CFG_AUTO_CORRECTION_ENABLE == 1)
     ctsu_auto_correction_register_set (p_instance_ctrl);
@@ -4887,7 +4765,9 @@ void ctsu_correction_process (ctsu_instance_ctrl_t * const p_instance_ctrl)
     /*    second_std_val  =  ------------------- * 40960 =  ------------------------------------ + 64 */
     /*                               528                                   33 * 128                   */
 
-    work           = (uint32_t) (((uint32_t) ctsutrimr_def + 273) * 9930 + 64);
+    work =
+        (uint32_t) (((uint32_t) ctsutrimr_def + CTSU_CORRECTION_TRIMMING_OFFSET) * CTSU_CORRECTION_CALCULATION_FACTOR +
+                    CTSU_CORRECTION_ROUNDING_OFFSET);
     second_std_val = (uint16_t) (work >> 7UL);
 
     /* 0xFF set in the current trimming register */
@@ -4971,378 +4851,6 @@ void ctsu_correction_measurement (ctsu_instance_ctrl_t * const p_instance_ctrl, 
 
     *data = (uint16_t) (sum / CTSU_CORRECTION_AVERAGE);
 }
-
-#if (BSP_FEATURE_CTSU_VERSION == 2)
- #if (CTSU_CFG_TEMP_CORRECTION_SUPPORT == 1)
-
-/***********************************************************************************************************************
- * ctsu_correction_scan_start
- ***********************************************************************************************************************/
-void ctsu_correction_scan_start (void)
-{
-    CTSUCRAL |= CTSUCRA_MD0_Msk;
-    CTSUCRAL &= ~CTSUCRA_MD1_Msk;
-    CTSUCRAH &= ~CTSUCRA_MD2_Msk;
-    CTSUMCHH = 0x0001;
-
-    /* Setting time of measurement */
-    g_ctsu_correction_info.ctsuwr.ctsuso = (CTSU_SNUM_RECOMMEND << 10);
-    g_ctsu_correction_info.suadj0        = (uint8_t) (CTSUSUCLK0 & CTSU_SUADJ_MAX);
-
-    if (g_ctsu_correction_info.scan_index < CTSU_CORRECTION_POINT_NUM)
-    {
-        /* Dummy setting */
-        CTSUCHACAL = 1;
-  #if BSP_MCU_GROUP_RL78F22
-        /* nothing */
-  #elif BSP_MCU_GROUP_RL78F25
-        CTSUCHACAH = 0;
-  #else
-        CTSUCHACAH = 0;
-        CTSUCHACBL = 0;
-  #endif
-
-        /* Step3 : Measure by inputting each constant current from internal DAC to ICO. */
-        CTSUCRBH  &= ~CTSUCRB_SSCNT_Msk;
-        CTSUDBGR1 &= ~CTSUCALIB_CCOCLK_Msk;
-        CTSUDBGR1 |= CTSUCALIB_CCOCALIB_Msk;
-        CTSUDBGR0 |= CTSUCALIB_TSOC_Msk;
-
-        CTSUCRAH  &= ~CTSUCRA_SDPSEL_Msk;
-        if (8 > g_ctsu_correction_info.scan_index)
-        {
-            CTSUSUCLK0 = (uint16_t) (((g_ctsu_correction_info.scan_index + 1) * CTSU_CORRECTION_SUMULTI) - 1);
-        }
-        else
-        {
-            /* SUCARRY is required for greater than 10uA */
-            CTSUCRBH |= CTSUCRB_SSCNT_Msk;
-            CTSUDBGR1 |= CTSUCALIB_SUCARRY_Msk;
-            CTSUSUCLK0          =
-                (uint16_t) (((g_ctsu_correction_info.scan_index - 3) * CTSU_CORRECTION_SUMULTI) - 1);
-        }
-
-        CTSUCRAH  |= CTSUCRA_SDPSEL_Msk;
-    }
-    else
-    {
-        /* Step2-b : Measure the current input to the ICO by passing current through the external resistance. */
-        /*           The theoretical value of the current is 9.375uA. */
-        CTSUCRAL |= CTSUCRA_ATUNE1_Msk;
-        CTSUCRAH |= CTSUCRA_ATUNE2_Msk;
- #if (CTSU_CFG_TEMP_CORRECTION_TS < 16)
-        CTSUCHACAL = (uint16_t) (1 << CTSU_CFG_TEMP_CORRECTION_TS);
-  #if BSP_MCU_GROUP_RL78F22
-        /* nothing */
-  #elif BSP_MCU_GROUP_RL78F25
-        CTSUCHACAH = 0;
-  #else
-        CTSUCHACAH = 0;
-        CTSUCHACBL = 0;
-  #endif
- #elif (CTSU_CFG_TEMP_CORRECTION_TS >= 16) && (CTSU_CFG_TEMP_CORRECTION_TS < 32)
-        CTSUCHACAL = 0;
-  #if BSP_MCU_GROUP_RL78F22
-        /* nothing */
-  #elif BSP_MCU_GROUP_RL78F25
-        CTSUCHACAH = (uint16_t) (1 << (CTSU_CFG_TEMP_CORRECTION_TS - 16));
-  #else
-        CTSUCHACAH = (uint16_t) (1 << (CTSU_CFG_TEMP_CORRECTION_TS - 16));
-        CTSUCHACBL = 0;
-  #endif
- #else
-        CTSUCHACAL = 0;
-        CTSUCHACAH = 0;
-        CTSUCHACBL = (uint16_t) (1 << (CTSU_CFG_TEMP_CORRECTION_TS - 32));
- #endif
-        CTSUCRAH |= CTSUCRA_DCMODE_Msk;
-        CTSUCRAH |= CTSUCRA_DCBACK_Msk;
-        CTSUSO0      = 0;
-    }
-}
-
-/***********************************************************************************************************************
- * ctsu_correction_data_get
- ***********************************************************************************************************************/
-void ctsu_correction_data_get (ctsu_instance_ctrl_t * const p_instance_ctrl, uint16_t * p_data)
-{
-    uint32_t    i;
-    uint32_t    j;
-    uint16_t    x0;
-    uint16_t    x1;
-    uint16_t    y0;
-    uint16_t    y1;
-    uint16_t    dac2vdc;
-    uint16_t    dac_value;
-    uint32_t    ref_value;
-    uint16_t    c0;
-    uint16_t    c1;
-    ctsu_data_t temp_avg_data = {0, 0};
-
-    if (g_ctsu_correction_info.scan_index < CTSU_CORRECTION_POINT_NUM)
-    {
-        temp_avg_data.int_data = g_ctsu_correction_info.dac_value[CTSU_RANGE_160UA][g_ctsu_correction_info.scan_index];
-        ctsu_moving_average(&temp_avg_data, *p_instance_ctrl->p_self_raw, 4);
-        g_ctsu_correction_info.dac_value[CTSU_RANGE_160UA][g_ctsu_correction_info.scan_index] = temp_avg_data.int_data;
-        g_ctsu_correction_info.scan_index++;
-    }
-    else
-    {
-        if (0 == g_ctsu_correction_info.ex_base_value)
-        {
-            g_ctsu_correction_info.ex_base_value  = *p_instance_ctrl->p_self_raw;
-            g_ctsu_correction_info.update_counter = CTSU_CFG_TEMP_CORRECTION_TIME;
-        }
-        else
-        {
-            temp_avg_data.int_data = g_ctsu_correction_info.ex_base_value;
-            ctsu_moving_average(&temp_avg_data, *p_instance_ctrl->p_self_raw, 4);
-            g_ctsu_correction_info.ex_base_value = temp_avg_data.int_data;
-        }
-
-        g_ctsu_correction_info.scan_index = 0;
-        g_ctsu_correction_info.update_counter++;
-    }
-
-    /* Step4 : Calculate the coefficient between step2 and step3. */
-    if (g_ctsu_correction_info.update_counter > CTSU_CFG_TEMP_CORRECTION_TIME)
-    {
-        // Theoretical value at VDC path measurement
-        x1 =
-            (uint16_t) (((uint32_t) CTSU_CORRECTION_STD_VAL << 9) /
-                        g_ctsu_correction_info.error_rate[CTSU_RANGE_160UA]);
-
-        j = x1 / CTSU_CORRECTION_STD_UNIT;              // upper index of theoretical value
-
-        x0 = (uint16_t) (CTSU_CORRECTION_STD_UNIT * j); // lower side Theoretical value
-        y0 = g_ctsu_correction_info.dac_value[CTSU_RANGE_160UA][j - 1];
-        y1 = g_ctsu_correction_info.dac_value[CTSU_RANGE_160UA][j];
-
-        // Calculate CCODAC path value on VDC path current by linear interpolation
-        dac2vdc = (uint16_t) (y0 + ((uint32_t) (y1 - y0) * (x1 - x0)) / CTSU_CORRECTION_STD_UNIT);
-
-        // calculate VDC path conversion ratio
-        dac2vdc =
-            (uint16_t) (((int32_t) g_ctsu_correction_info.base_value[CTSU_RANGE_160UA] <<
-                         CTSU_CORRECTION_DIV_PRECISION) /
-                        dac2vdc);
-
-        // Correct CCODAC path value using conversion ratio, and make correction coefficients
-        for (j = 0; j < CTSU_CORRECTION_POINT_NUM; j++)
-        {
-            dac_value =
-                (uint16_t) (((uint32_t) g_ctsu_correction_info.dac_value[CTSU_RANGE_160UA][j] * dac2vdc) >>
-                            CTSU_CORRECTION_DIV_PRECISION);
-            ref_value = (CTSU_CORRECTION_STD_UNIT * (j + 1));
-
-            g_ctsu_correction_info.dac_value[CTSU_RANGE_160UA][j] = dac_value;
-            g_ctsu_correction_info.coef[CTSU_RANGE_160UA][j]      =
-                (uint16_t) ((ref_value << CTSU_CORRECTION_DIV_PRECISION) / dac_value);
-        }
-
-        // expand correction range
-        c0 = g_ctsu_correction_info.coef[CTSU_RANGE_160UA][0];
-        c1 = g_ctsu_correction_info.coef[CTSU_RANGE_160UA][1];
-        x0 = g_ctsu_correction_info.dac_value[CTSU_RANGE_160UA][0];
-        x1 = g_ctsu_correction_info.dac_value[CTSU_RANGE_160UA][1];
-
-        g_ctsu_correction_info.coef[CTSU_RANGE_160UA][0] =
-            (uint16_t) ((int32_t) c1 - (((int32_t) c1 - (int32_t) c0) * x1) / (x1 - x0));
-        g_ctsu_correction_info.dac_value[CTSU_RANGE_160UA][0] = 0;
-
-        c0 = g_ctsu_correction_info.coef[CTSU_RANGE_160UA][10];
-        c1 = g_ctsu_correction_info.coef[CTSU_RANGE_160UA][11];
-        x0 = g_ctsu_correction_info.dac_value[CTSU_RANGE_160UA][10];
-        x1 = g_ctsu_correction_info.dac_value[CTSU_RANGE_160UA][11];
-
-        g_ctsu_correction_info.coef[CTSU_RANGE_160UA][11] =
-            (uint16_t) (c1 + (((int32_t) c1 - (int32_t) c0) * (CTSU_COUNT_MAX - x1)) / (x1 - x0));
-        g_ctsu_correction_info.dac_value[CTSU_RANGE_160UA][11] = CTSU_COUNT_MAX;
-
-        for (j = 1; j < (CTSU_CORRECTION_POINT_NUM - 1); j++)
-        {
-            for (i = 0; i < (CTSU_RANGE_NUM - 1); i++)
-            {
-                g_ctsu_correction_info.dac_value[i][j] =
-                    (uint16_t) (((uint32_t) g_ctsu_correction_info.dac_value[CTSU_RANGE_160UA][j] *
-                                 (uint32_t) g_ctsu_correction_info.range_ratio[i]) >> CTSU_SHIFT_AMOUNT);
-                g_ctsu_correction_info.coef[i][j] =
-                    (uint16_t) (((uint32_t) g_ctsu_correction_info.coef[CTSU_RANGE_160UA][j] *
-                                 (uint32_t) g_ctsu_correction_info.range_ratio[i]) >> CTSU_SHIFT_AMOUNT);
-            }
-        }
-
-  #if (CTSU_CFG_AUTO_CORRECTION_ENABLE == 1)
-        ctsu_auto_correction_register_set(p_instance_ctrl);
-  #endif
-
-        g_ctsu_correction_info.update_counter = 0;
-  #if (CTSU_CFG_CALIB_RTRIM_SUPPORT == 1)
-        ctsu_correction_calib_rtrim(p_instance_ctrl, p_data);
-  #endif
-    }
-    else
-    {
-        /* Indicates that ADC measurement was not performed. */
-        *p_data = CTSU_COUNT_MAX;
-    }
-}
-
-  #if (CTSU_CFG_CALIB_RTRIM_SUPPORT == 1)
-
-/***********************************************************************************************************************
- * ctsu_correction_calib_rtrim
- ***********************************************************************************************************************/
-void ctsu_correction_calib_rtrim (ctsu_instance_ctrl_t * const p_instance_ctrl, uint16_t * p_data)
-{
-    uint16_t               i;
-    uint16_t               adctdr_ave;
-    uint32_t               adctdr_sum;
-    int16_t                diff;
-    int16_t                dir  = 0;
-    uint16_t               comp = 0;
-
-    ctsu_adc_init();
-
-    /* Self single scan mode */
-    CTSUCRAH |= 1 << CTSUCRA_LOAD_Pos;
-    CTSUCRAL &= ~CTSUCRA_MD0_Msk;
-    CTSUCRAL &= ~CTSUCRA_MD1_Msk;
-    CTSUCRAH &= ~CTSUCRA_MD2_Msk;
-
-    /* Set Channel */
-   #if (CTSU_CFG_TEMP_CORRECTION_TS < 16)
-      CTSUCHACAL = (uint16_t) (1 << CTSU_CFG_TEMP_CORRECTION_TS);
-    #if BSP_MCU_GROUP_RL78F22
-        /* nothing */
-    #elif BSP_MCU_GROUP_RL78F25
-      CTSUCHACAH = 0;
-    #else
-      CTSUCHACAH = 0;
-      CTSUCHACBL = 0;
-    #endif
-   #elif (CTSU_CFG_TEMP_CORRECTION_TS >= 16) && (CTSU_CFG_TEMP_CORRECTION_TS < 32)
-      CTSUCHACAL = 0;
-    #if BSP_MCU_GROUP_RL78F22
-        /* nothing */
-    #elif BSP_MCU_GROUP_RL78F25
-      CTSUCHACAH = (uint16_t) (1 << (CTSU_CFG_TEMP_CORRECTION_TS - 16));
-    #else
-      CTSUCHACAH = (uint16_t) (1 << (CTSU_CFG_TEMP_CORRECTION_TS - 16));
-      CTSUCHACBL = 0;
-    #endif
-   #else
-      CTSUCHACAL = 0;
-    #if BSP_MCU_GROUP_RL78F22
-        /* nothing */
-    #elif BSP_MCU_GROUP_RL78F25
-      CTSUCHACAH = 0;
-    #else
-      CTSUCHACAH = 0;
-      CTSUCHACBL = (uint16_t) (1 << (CTSU_CFG_TEMP_CORRECTION_TS - 32));
-    #endif
-   #endif
-      CTSUMCH0 = CTSU_CFG_TEMP_CORRECTION_TS;
-
-    /* 150uA current measurement */
-    CTSUCRAH |= CTSUCRA_DCMODE_Msk;
-    CTSUCRAH |= CTSUCRA_DCBACK_Msk;
-    CTSUSO0  = CTSU_CALIB_CTSUSO;
-    CTSUCRAL &= ~CTSUCRA_CSW_Msk;
-    CTSUDBGR0 |= CTSUCALIB_DRV_Msk;
-
-    /* ADC scan */
-    while (!comp)
-    {
-        adctdr_sum = 0;
-        for (i = 0; i < CTSU_CALIB_AVERAGE_TIME; i++)
-        {
-   #if BSP_MCU_GROUP_RL78G22
-            ADCE = 1U;
-            ctsu_delay(1);
-            ADIF = 0;
-   #endif
-   #if (defined(BSP_MCU_GROUP_RL78F25) || defined(BSP_MCU_GROUP_RL78F22))
-            ADWINR = 0x00U;
-            ADCSR |= 0x8000U;
-   #else
-            ADCS = 1;
-   #endif
-
-            /* Wait for conversion to complete. */
-   #if BSP_MCU_GROUP_RL78G22
-            while (0 == ADIF)
-            {
-            }
-   #elif (defined(BSP_MCU_GROUP_RL78F25) || defined(BSP_MCU_GROUP_RL78F22))
-            ADWINR = 0x00U;
-
-            while (0 != (ADCSR & 0x8000U))
-            {
-            }
-   #else
-            while (1 == ADCS)
-            {
-            }
-   #endif
-
-   #if BSP_MCU_GROUP_RL78G22
-            adctdr_sum += ((ADCR >> 6) & 0x3FF);
-   #elif (defined(BSP_MCU_GROUP_RL78F25) || defined(BSP_MCU_GROUP_RL78F22))
-            ADWINR      = 0x05U;
-            adctdr_sum += ADDR29;
-   #else
-            adctdr_sum += ADCR;
-   #endif
-        }
-
-        adctdr_ave = (uint16_t) ((adctdr_sum * 10) / CTSU_CALIB_AVERAGE_TIME);
-        diff       = (int16_t) ((adctdr_ave - CTSU_CALIB_REF) / 10);
-
-        /* The change unit of the voltage by the RTRIM register is about 4mV (4096 * 4) = 16.384 */
-        if (diff > CTSU_CALIB_THRESHOLD)
-        {
-            if (0 <= dir)
-            {
-                RTRIM = RTRIM + 1;
-                dir = 1;
-            }
-            else
-            {
-                comp = 1;
-            }
-        }
-        else if (diff < -(CTSU_CALIB_THRESHOLD))
-        {
-            if (0 >= dir)
-            {
-                RTRIM = RTRIM - 1;
-                dir = -1;
-            }
-            else
-            {
-                comp = 1;
-            }
-        }
-        else
-        {
-            comp = 1;
-        }
-    }
-
-    /* Restore register settings */
-    CTSUDBGR0 &= ~CTSUCALIB_DRV_Msk;
-    CTSUCRAL |= CTSUCRA_CSW_Msk;
-    CTSUCRAH &= ~CTSUCRA_DCMODE_Msk;
-    CTSUCRAH &= ~CTSUCRA_DCBACK_Msk;
-    
-    /* Indicates that ADC measurement was performed  */
-    *p_data = RTRIM;
-}
-
-  #endif
- #endif
-#endif
 
 #if ((CTSU_CFG_AUTO_CORRECTION_ENABLE == 0) || (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1))
 
@@ -6600,23 +6108,76 @@ void ctsu_sms_elc_init(void)
 
  #if (CTSU_CFG_AUTO_CORRECTION_ENABLE == 1)
 
-/***********************************************************************************************************************
- * ctsu_auto_correction_register_set
- ***********************************************************************************************************************/
+/*******************************************************************************************************************//**
+ * Sets the automatic correction register value based on the correction table.
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the CTSU control structure.
+ **********************************************************************************************************************/
 void ctsu_auto_correction_register_set (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
     uint16_t j;
     int16_t  range;
+    uint16_t snum;
+    uint32_t scaled_dac_value;
+    uint8_t  is_count_overflow = false;
+    int32_t  c0;
+    int32_t  c1;
+    int32_t  x0;
+    int32_t  x1;
 
     /* Initialization of sensor counter auto correction table register number */
-    CTSUOPTH &= 0xFFF0U;        /* SCACTB = 0 */
+    CTSUOPTH &= 0xFFF0U;        // SCACTB = 0
 
     /* Enter the correction factor and dac_value in CTSUSCNTACT for 12 correction tables */
     range = (int16_t) p_instance_ctrl->range;
-    for (j = 0; j < CTSU_CORRECTION_POINT_NUM; j++)
+    snum  = ((p_instance_ctrl->p_ctsuwr[0].ctsuso >> 10) & CTSU_SNUM_MAX) + 1;
+
+    if ((CTSU_SNUM_RECOMMEND + 1) == snum)
     {
-        CTSUSCTACTL = g_ctsu_correction_info.coef[range][j];
-        CTSUSCTACTH = g_ctsu_correction_info.dac_value[range][j];
+        for (j = 0; j < CTSU_CORRECTION_POINT_NUM; j++)
+        {
+            CTSUSCTACTL = g_ctsu_correction_info.coef[range][j];
+            CTSUSCTACTH = g_ctsu_correction_info.dac_value[range][j];
+        }
+    }
+    else
+    {
+        CTSUSCTACTL = g_ctsu_correction_info.coef[range][0];
+        CTSUSCTACTH = 0;
+
+        for (j = 1; j < CTSU_CORRECTION_POINT_NUM; j++)
+        {
+            if (false == is_count_overflow)
+            {
+                scaled_dac_value = ((uint32_t) g_ctsu_correction_info.dac_value[range][j] * snum) /
+                                   (CTSU_SNUM_RECOMMEND + 1);
+                if ((CTSU_COUNT_MAX > scaled_dac_value) && ((CTSU_CORRECTION_POINT_NUM - 1) != j))
+                {
+                    CTSUSCTACTL = g_ctsu_correction_info.coef[range][j];
+                    CTSUSCTACTH = scaled_dac_value;
+                }
+                else
+                {
+                    c0 = g_ctsu_correction_info.coef[range][j - 1];
+                    c1 = g_ctsu_correction_info.coef[range][j];
+                    x0 = g_ctsu_correction_info.dac_value[range][j - 1];
+                    x1 = g_ctsu_correction_info.dac_value[range][j];
+
+                    CTSUSCTACTL = (uint16_t) (c0 + (((c1 - c0) *
+                                                     ((((int32_t) CTSU_COUNT_MAX * (CTSU_SNUM_RECOMMEND + 1)) / snum) -
+                                                      x0)) / (x1 - x0)));
+
+                    CTSUSCTACTH = CTSU_COUNT_MAX;
+
+                    is_count_overflow = true;
+                }
+            }
+            else
+            {
+                CTSUSCTACTL = g_ctsu_correction_info.coef[range][j];
+                CTSUSCTACTH = CTSU_COUNT_MAX;
+            }
+        }
     }
 }
 
@@ -6849,70 +6410,14 @@ void ctsu_auto_judge_threshold_calc (ctsu_instance_ctrl_t * const p_instance_ctr
 }
  #endif
 
- #if (CTSU_CFG_TEMP_CORRECTION_SUPPORT == 1) && (CTSU_CFG_CALIB_RTRIM_SUPPORT == 1)
-/***********************************************************************************************************************
- * ctsu_adc_init
- ***********************************************************************************************************************/
-static void ctsu_adc_init(void)
-{
-    ADCEN = 1U;  /* supply AD clock */
-
-  #if (defined(BSP_MCU_GROUP_RL78F25) || defined(BSP_MCU_GROUP_RL78F22))
-    ADCKS  = 0x00U;         /* A/D conversion clock no devide setting */
-    ADWINR = 0x00U;         /* Access window setting for the ADCSR register (0) */
-    ADCSR &= (~0x8000U);    /* Stop A/D conversion */
-    ADMK   = 1U;            /* disable INTAD interrupt */
-    ADIF   = 0U;            /* clear INTAD interrupt flag */
-
-    /* Set INTAD low priority (level 3) */
-    ADPR1  = 1U;
-    ADPR0  = 1U;
-
-    /* Set transition analog block to operation mode */
-    ADWINR = 0x08U;
-    ADSLP  = 0U;    /* Normal operation mode */
-
-    ctsu_delay(1U); /* wait for 1uS */
-
-    /* AD configuration */
-    ADWINR      = 0x00U;    /* Access window setting for the ADCSR register (0) */
-    ADCSR       = 0x0000U;  /* Single scan mode, started by trigger disable and scan end interrupt enable */
-    ADWINR      = 0x00U;    /* Access window setting for the ADANSA1 register (0) */
-    ADANSA1     = 0x2000U;  /* ANI29 (TSCAP) used */
-    ADWINR      = 0x08U;    /* Access window setting for the ADHVREFCNT register (8) */
-    ADHVREFCNT |= 0x11U;    /* AVREFM and AVREFP are selected */
-    ADWINR      = 0x00U;    /* Access window setting for the ADCER register (0) */
-    ADCER       = 0x0000U;  /* Right aligned is selected, self-diag disable and auto clearing disable */
-    ADWINR      = 0x07U;    /* Access window setting for the ADDISCR register (7) */
-    ADDISCR     = 0x00U;    /* Disables the disconnection detection assist function */
-    ADWINR      = 0x00U;    /* Access window setting for the ADADC register (0) */
-    ADADC       = 0x00U;    /* Addition mode is selected and 1-time conversion */
-    ADWINR      = 0x00U;    /* Access window setting for the ADSSTRL register (0) */
-    ADSSTRL     = 0x20U;    /* Sampling time for ANI16-ANI29 setting */
-  #else
-    ADM0 = 0x00U;   /* disable AD conversion and clear ADM0 register */
-    ADMK = 1U;      /* disable INTAD interrupt */
-    ADIF = 0U;      /* clear INTAD interrupt flag */
-    ///* The reset status of ADPC is analog input, so it's unnecessary to set. */
-    ADM0 = 0x00U;   /* AD_CONVERSION_CLOCK_64 | AD_TIME_MODE_NORMAL_1 | AD_OPERMODE_SELECT */
-    ADM1 = 0x20U;   /* AD_TRIGGER_SOFTWARE | AD_CONVMODE_ONESELECT */
-   #if BSP_MCU_GROUP_RL78G22
-    ADM2 = 0x00U;   /* AD_POSITIVE_VDD | AD_NEGATIVE_VSS | AD_AREA_MODE_1 | AD_RESOLUTION_10BIT */
-   #else
-    ADM2 = 0x02U;   /* AD_POSITIVE_VDD | AD_NEGATIVE_VSS | AD_AREA_MODE_1 | AD_RESOLUTION_12BIT */
-   #endif
-    ADUL = 0xFFU;   /* AD_ADUL_VALUE */
-    ADLL = 0x00U;   /* AD_ADLL_VALUE */
-    ADS  = 0x1EU;   /* CH30 */
-  #endif
-}
- #endif
 #endif /* BSP_FEATURE_CTSU_VERSION == 2 */
 
 /*******************************************************************************************************************//**
  * @brief Diagnosis the CTSU peripheral.
+ * Please call the function when the return value of R_CTSU_DataGet is FSP_SUCCESS.
+ * If an abnormality is detected in any of the diagnosis items, the corresponding diagnosis error is returned.
+ * If all diagnosis is complete normally, FSP_SUCCESS is returned.
  * Implements @ref ctsu_api_t::diagnosis.
- *
  *
  * Example:
  * @snippet r_ctsu_example.c R_CTSU_Diagnosis
@@ -6922,20 +6427,20 @@ static void ctsu_adc_init(void)
  * @retval FSP_ERR_NOT_OPEN                        Module is not open.
  * @retval FSP_ERR_CTSU_NOT_GET_DATA               The previous data has not been retrieved by DataGet.
  * @retval FSP_ERR_CTSU_DIAG_OUTPUT_VOLTAGE        Diagnosis of LDO output voltage failed.
- * @retval FSP_ERR_CTSU_DIAG_LDO_OVER_VOLTAGE      Diagnosis of LDO over voltage failed.
- * @retval FSP_ERR_CTSU_DIAG_CCO_HIGH              Diagnosis of CCO into 19.2uA failed.
- * @retval FSP_ERR_CTSU_DIAG_CCO_LOW               Diagnosis of CCO into 2.4uA failed.
- * @retval FSP_ERR_CTSU_DIAG_SSCG                  Diagnosis of SSCG frequency failed.
- * @retval FSP_ERR_CTSU_DIAG_DAC                   Diagnosis of non-touch count value failed.
- * @retval FSP_ERR_CTSU_DIAG_OUTPUT_VOLTAGE        Diagnosis of LDO output voltage failed.
- * @retval FSP_ERR_CTSU_DIAG_OVER_VOLTAGE          Diagnosis of over voltage detection circuit failed.
- * @retval FSP_ERR_CTSU_DIAG_OVER_CURRENT          Diagnosis of over current detection circuit failed.
- * @retval FSP_ERR_CTSU_DIAG_LOAD_RESISTANCE       Diagnosis of LDO internal resistance value failed.
- * @retval FSP_ERR_CTSU_DIAG_CURRENT_SOURCE        Diagnosis of LDO internal resistance value failed.
- * @retval FSP_ERR_CTSU_DIAG_SENSCLK_GAIN          Diagnosis of SENSCLK frequency gain failed.
- * @retval FSP_ERR_CTSU_DIAG_SUCLK_GAIN            Diagnosis of SUCLK frequency gain failed.
- * @retval FSP_ERR_CTSU_DIAG_CLOCK_RECOVERY        Diagnosis of SUCLK clock recovery function failed.
- * @retval FSP_ERR_CTSU_DIAG_CFC_GAIN              Diagnosis of CFC oscillator gain failed.
+ * @retval FSP_ERR_CTSU_DIAG_LDO_OVER_VOLTAGE      Diagnosis of Over Voltage Detection failed.
+ * @retval FSP_ERR_CTSU_DIAG_CCO_HIGH              Diagnosis of CCO High failed.
+ * @retval FSP_ERR_CTSU_DIAG_CCO_LOW               Diagnosis of CCO Low failed.
+ * @retval FSP_ERR_CTSU_DIAG_SSCG                  Diagnosis of SSCG Oscillator failed.
+ * @retval FSP_ERR_CTSU_DIAG_DAC                   Diagnosis of Sensor Offset failed.
+ * @retval FSP_ERR_CTSU_DIAG_OUTPUT_VOLTAGE        Diagnosis of Output Voltage failed.
+ * @retval FSP_ERR_CTSU_DIAG_OVER_VOLTAGE          Diagnosis of Over Voltage Detection failed.
+ * @retval FSP_ERR_CTSU_DIAG_OVER_CURRENT          Diagnosis of Over Current Detection failed.
+ * @retval FSP_ERR_CTSU_DIAG_LOAD_RESISTANCE       Diagnosis of Load Resistance failed.
+ * @retval FSP_ERR_CTSU_DIAG_CURRENT_SOURCE        Diagnosis of Current Offset failed.
+ * @retval FSP_ERR_CTSU_DIAG_SENSCLK_GAIN          Diagnosis of SENSCLK Frequency failed.
+ * @retval FSP_ERR_CTSU_DIAG_SUCLK_GAIN            Diagnosis of SUCLK Frequency failed.
+ * @retval FSP_ERR_CTSU_DIAG_CLOCK_RECOVERY        Diagnosis of SUCLK Clock Recovery failed.
+ * @retval FSP_ERR_CTSU_DIAG_CFC_GAIN              Diagnosis of CFC Oscillator Gain failed.
  **********************************************************************************************************************/
 
 fsp_err_t R_CTSU_Diagnosis (ctsu_ctrl_t * const p_ctrl)
@@ -6951,103 +6456,16 @@ fsp_err_t R_CTSU_Diagnosis (ctsu_ctrl_t * const p_ctrl)
 #endif
     FSP_ERROR_RETURN(CTSU_STATE_SCANNED != p_instance_ctrl->state, FSP_ERR_CTSU_NOT_GET_DATA);
 
-#if (BSP_FEATURE_CTSU_VERSION == 1)
- #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
-    if (CTSU_DIAG_COMPLETE == g_ctsu_diag_info.state)
-    {
-  #if BSP_MCU_GROUP_RL78G16
-        diag_err = ctsu_diag_output_voltage_result();
-
-        if (FSP_SUCCESS != diag_err)
-        {
-            g_ctsu_diag_info.state = CTSU_DIAG_INIT;
-
-            return FSP_ERR_CTSU_DIAG_OUTPUT_VOLTAGE;
-        }
-  #endif
-        diag_err = ctsu_diag_ldo_over_voltage_result();
-        if (FSP_SUCCESS != diag_err)
-        {
-            g_ctsu_diag_info.state = CTSU_DIAG_INIT;
-
-            return FSP_ERR_CTSU_DIAG_LDO_OVER_VOLTAGE;
-        }
-
-        diag_err = ctsu_diag_oscillator_high_result();
-        if (FSP_SUCCESS != diag_err)
-        {
-            g_ctsu_diag_info.state = CTSU_DIAG_INIT;
-
-            return FSP_ERR_CTSU_DIAG_CCO_HIGH;
-        }
-
-        diag_err = ctsu_diag_oscillator_low_result();
-        if (FSP_SUCCESS != diag_err)
-        {
-            g_ctsu_diag_info.state = CTSU_DIAG_INIT;
-
-            return FSP_ERR_CTSU_DIAG_CCO_LOW;
-        }
-
-        diag_err = ctsu_diag_sscg_result();
-        if (FSP_SUCCESS != diag_err)
-        {
-            g_ctsu_diag_info.state = CTSU_DIAG_INIT;
-
-            return FSP_ERR_CTSU_DIAG_SSCG;
-        }
-
-  #if BSP_MCU_GROUP_RL78G16
-        diag_err = ctsu_diag_dac_woTS_result();
-  #else
-        diag_err = ctsu_diag_dac_result();
-  #endif
-        if (FSP_SUCCESS != diag_err)
-        {
-            g_ctsu_diag_info.state = CTSU_DIAG_INIT;
-
-            return FSP_ERR_CTSU_DIAG_DAC;
-        }
-
-        g_ctsu_diag_info.state = CTSU_DIAG_INIT;
-    }
- #endif
-#endif
-
-#if (BSP_FEATURE_CTSU_VERSION == 2)
- #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
+#if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
     if (CTSU_DIAG_COMPLETE == g_ctsu_diag_info.state)
     {
         diag_err = g_ctsu_diag_info.test_result;
         g_ctsu_diag_info.test_result = FSP_SUCCESS;
         g_ctsu_diag_info.test_count  = 0;
         g_ctsu_diag_info.state       = CTSU_DIAG_INIT;
-  #if (CTSU_DIAGNOSIS_DEBUG_ENABLE == 1)
-        g_ctsu_diag_info.buffer_index = CTSU_DIAG_DEBUG_DATA_START_INDEX;
-        if (CTSU_DIAG_DEBUG_PROGRESS == g_ctsu_diag_info.debug_state)
-        {
-            g_ctsu_diag_info.debug_state = CTSU_DIAG_DEBUG_COMPLETE;
-            g_ctsu_diag_info.debug_buffer[CTSU_DIAG_DEBUG_HEADER_INDEX]  = CTSU_DIAG_DEBUG_HEADER_VALUE;
-            g_ctsu_diag_info.debug_buffer[CTSU_DIAG_DEBUG_COMMAND_INDEX] = CTSU_DIAG_DEBUG_COMMAND_DATA_SEND;
-
-            if (FSP_SUCCESS == diag_err)
-            {
-                g_ctsu_diag_info.debug_buffer[CTSU_DIAG_DEBUG_RESULT_INDEX] = FSP_SUCCESS;
-            }
-            else
-            {
-                g_ctsu_diag_info.debug_buffer[CTSU_DIAG_DEBUG_RESULT_INDEX] = CTSU_DIAG_DEBUG_ERROR_VALUE;
-            }
-
-            g_ctsu_diag_info.debug_buffer[CTSU_DIAG_DEBUG_FIRST_ID_INDEX]    = g_ctsu_diag_info.debug_id;
-            g_ctsu_diag_info.debug_buffer[CTSU_DIAG_DEBUG_LAST_ID_INDEX]     = g_ctsu_diag_info.debug_id;
-            g_ctsu_diag_info.debug_buffer[CTSU_DIAG_DEBUG_DATA_FOOTER_INDEX] = CTSU_DIAG_DEBUG_FOOTER_VALUE;
-        }
-  #endif
 
         return diag_err;
     }
- #endif
 #endif
 
     /* if all checks passed to this point, return success */
@@ -7057,48 +6475,100 @@ fsp_err_t R_CTSU_Diagnosis (ctsu_ctrl_t * const p_ctrl)
 #if (BSP_FEATURE_CTSU_VERSION == 1)
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
 
-/***********************************************************************************************************************
- * ctsu_diag_scan_start1
- ***********************************************************************************************************************/
-static void ctsu_diag_scan_start1 (ctsu_instance_ctrl_t * const p_instance_ctrl)
+/*******************************************************************************************************************//**
+ * Configures common register settings for diagnosis.
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ *
+ * @note This function is only supported by CTSU1.
+ **********************************************************************************************************************/
+static void ctsu_diag_regi_set (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
-    if (CTSU_DIAG_INIT == g_ctsu_diag_info.state)
+    uint8_t ctsu_clk_mhz = (uint8_t) g_ctsu_correction_info.ctsu_clock;
+    ctsu_ssdiv_t ssdiv   = CTSU_SSDIV_0000;
+    uint16_t icog        = CTSU_ICOG_RECOMMEND;
+    uint16_t sdpa;
+
+    /* Set TSOC according to the diagnosis state */
+    CTSUERRS = CTSUERRS_TSOC_Msk;
+
+    /* Set the division ratio (SDPA) according to the diagnosis state */
+    if (CTSU_DIAG_CCO_HIGH == g_ctsu_diag_info.state)
     {
-  #if BSP_MCU_GROUP_RL78G16
-        g_ctsu_diag_info.state = CTSU_DIAG_OUTPUT_VOLTAGE;
-  #else
-        g_ctsu_diag_info.state = CTSU_DIAG_OVER_VOLTAGE;
-  #endif
+        /* Set the SDPA so that the base clock is 1 MHz */
+        sdpa = (uint16_t) ((ctsu_clk_mhz - 1) / 2);
+    }
+    else
+    {
+        /* Set the SDPA so that the base clock is 0.5 MHz */
+        sdpa = (uint16_t) (ctsu_clk_mhz - 1);
     }
 
-    /* ctsu normal scan register save */
-    g_ctsu_diag_reg.ctsucr0    = CTSUCR0;
-    g_ctsu_diag_reg.ctsucr1    = CTSUCR1;
-    g_ctsu_diag_reg.ctsusdprs  = CTSUSDPRS;
-    g_ctsu_diag_reg.ctsusst    = CTSUSST;
-    g_ctsu_diag_reg.ctsuchac0  = CTSUCHAC0;
-    g_ctsu_diag_reg.ctsuchac1  = CTSUCHAC1;
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-    g_ctsu_diag_reg.ctsuchac2  = CTSUCHAC2;
-#endif
-    g_ctsu_diag_reg.ctsuchtrc0 = CTSUCHTRC0;
-    g_ctsu_diag_reg.ctsuchtrc1 = CTSUCHTRC1;
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-    g_ctsu_diag_reg.ctsuchtrc2 = CTSUCHTRC2;
-#endif
-    g_ctsu_diag_reg.ctsudclkc  = CTSUDCLKC;
-    g_ctsu_diag_reg.ctsuerrs   = CTSUERRS;
+    /* Set variables for register setting in CTSUWR */
+    p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsussc = (uint16_t) (ssdiv << 8);
+    p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso1 = (uint16_t) ((icog << 13) | (sdpa << 8));
+    p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso0 = 0x0000;
+}
 
-    /* scan register setting */
-  #if BSP_MCU_GROUP_RL78G16
+/*******************************************************************************************************************//**
+ * Clear the CTSUERRS register changed by diagnosis to its initial value.
+ *
+ * @note This function is only supported by CTSU1.
+ **********************************************************************************************************************/
+static void ctsu_diag_regi_clear (void)
+{
+    /* Clear the bits changed by diagnosis with one 16-bit read-modify-write (ALMES is kept) */
+    CTSUERRS &= (uint16_t) ~(CTSUERRS_SPMD0_Msk | CTSUERRS_SPMD1_Msk | CTSUERRS_TSOD_Msk | CTSUERRS_DRV_Msk |
+                             CTSUERRS_CLKSEL1_Msk | CTSUERRS_TSOC_Msk |
+                             CTSUERRS_R01EN_Msk | CTSUERRS_R02EN_Msk | CTSUERRS_R03EN_Msk);
+}
+
+/*******************************************************************************************************************//**
+ * Starts the diagnostic measurement process. Called within R_CTSU_ScanStart().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ *
+ * @note This function is only supported by CTSU1.
+ **********************************************************************************************************************/
+static void ctsu_diag_scan_start1 (ctsu_instance_ctrl_t * const p_instance_ctrl)
+{
+    fsp_err_t adc_err = FSP_SUCCESS;
+
+    if ((CTSU_DIAG_INIT == g_ctsu_diag_info.state) || (CTSU_DIAG_ADC_ERROR == g_ctsu_diag_info.state))
+    {
+        adc_err = ctsu_diag_adc_open_check();
+        if (FSP_SUCCESS == adc_err)
+        {
+            g_ctsu_diag_info.state = CTSU_DIAG_OUTPUT_VOLTAGE;
+        }
+        else
+        {
+            g_ctsu_diag_info.state = CTSU_DIAG_ADC_ERROR;
+        }
+    }
+
+    /* Configure common register settings for diagnosis */
+    ctsu_diag_regi_set(p_instance_ctrl);
+
+    /* Scan register setting */
     if (CTSU_DIAG_OUTPUT_VOLTAGE == g_ctsu_diag_info.state)
     {
         ctsu_diag_output_voltage_scan_start();
+
+        if (0 == g_ctsu_diag_info.onetime_exec_flag)
+        {
+            g_ctsu_diag_info.state = CTSU_DIAG_OVER_VOLTAGE;
+        }
+        else
+        {
+            /* Over voltage detection diagnosis is executed only once after R_CTSU_Open() */
+            g_ctsu_diag_info.state = CTSU_DIAG_CCO_HIGH;
+        }
     }
-  #endif
+
     if (CTSU_DIAG_OVER_VOLTAGE == g_ctsu_diag_info.state)
     {
-        ctsu_diag_ldo_over_voltage_scan_start();
+        ctsu_diag_ldo_over_voltage_scan_start(p_instance_ctrl);
     }
 
     if (CTSU_DIAG_CCO_HIGH == g_ctsu_diag_info.state)
@@ -7118,102 +6588,93 @@ static void ctsu_diag_scan_start1 (ctsu_instance_ctrl_t * const p_instance_ctrl)
 
     if (CTSU_DIAG_DAC == g_ctsu_diag_info.state)
     {
-  #if BSP_MCU_GROUP_RL78G16
-        ctsu_diag_dac_woTS_scan_start();
-  #else
-        ctsu_diag_dac_scan_start(p_instance_ctrl);
-  #endif
+        ctsu_diag_dac_woTS_scan_start(p_instance_ctrl);
     }
 }
 
-/***********************************************************************************************************************
- * ctsu_diag_data_get1
- ***********************************************************************************************************************/
-static fsp_err_t ctsu_diag_data_get1 (void)
+/*******************************************************************************************************************//**
+ * Retrieves diagnostic measurement data. Called within R_CTSU_DataGet().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ *
+ * @retval FSP_SUCCESS                     Diagnostic data successfully retrieved.
+ * @retval FSP_ERR_CTSU_DIAG_NOT_YET       Diagnostic data collection is not yet completed.
+ *
+ * @note This function is only supported by CTSU1.
+ **********************************************************************************************************************/
+static fsp_err_t ctsu_diag_data_get1 (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
     fsp_err_t err;
 
-    /* data get */
-  #if BSP_MCU_GROUP_RL78G16
-    if (CTSU_DIAG_OUTPUT_VOLTAGE == g_ctsu_diag_info.state)
-    {
-        ctsu_diag_output_voltage_data_get();
-
-        g_ctsu_diag_info.state = CTSU_DIAG_OVER_VOLTAGE;
-    }
-    else
-  #endif
+    /* Data get */
     if (CTSU_DIAG_OVER_VOLTAGE == g_ctsu_diag_info.state)
     {
         ctsu_diag_ldo_over_voltage_data_get();
 
-        g_ctsu_diag_info.state = CTSU_DIAG_CCO_HIGH;
+        if (CTSU_DIAG_OVER_VOLTAGE_TEST_NUM <= g_ctsu_diag_info.test_count)
+        {
+            g_ctsu_diag_info.test_count        = 0;
+            g_ctsu_diag_info.state             = CTSU_DIAG_CCO_HIGH;
+            g_ctsu_diag_info.onetime_exec_flag = 1;
+        }
     }
     else if (CTSU_DIAG_CCO_HIGH == g_ctsu_diag_info.state)
     {
-        ctsu_diag_oscillator_high_data_get();
-
-        g_ctsu_diag_info.state = CTSU_DIAG_CCO_LOW;
+        ctsu_diag_oscillator_high_data_get(p_instance_ctrl);
+        if (CTSU_DIAG_CCO_HIGH_TEST_NUM <= g_ctsu_diag_info.test_count)
+        {
+            g_ctsu_diag_info.test_count = 0;
+            g_ctsu_diag_info.state      = CTSU_DIAG_CCO_LOW;
+        }
     }
     else if (CTSU_DIAG_CCO_LOW == g_ctsu_diag_info.state)
     {
-        ctsu_diag_oscillator_low_data_get();
-
-        g_ctsu_diag_info.state = CTSU_DIAG_SSCG;
+        ctsu_diag_oscillator_low_data_get(p_instance_ctrl);
+        if (CTSU_DIAG_CCO_LOW_TEST_NUM <= g_ctsu_diag_info.test_count)
+        {
+            g_ctsu_diag_info.test_count = 0;
+            g_ctsu_diag_info.state      = CTSU_DIAG_SSCG;
+        }
     }
     else if (CTSU_DIAG_SSCG == g_ctsu_diag_info.state)
     {
-        ctsu_diag_sscg_data_get();
-
-        g_ctsu_diag_info.state = CTSU_DIAG_DAC;
+        ctsu_diag_sscg_data_get(p_instance_ctrl);
+        if (CTSU_DIAG_SSCG_TEST_NUM <= g_ctsu_diag_info.test_count)
+        {
+            g_ctsu_diag_info.test_count = 0;
+            g_ctsu_diag_info.state      = CTSU_DIAG_DAC;
+        }
     }
     else if (CTSU_DIAG_DAC == g_ctsu_diag_info.state)
     {
-  #if BSP_MCU_GROUP_RL78G16
-        ctsu_diag_dac_woTS_data_get();
-        g_ctsu_diag_info.state = CTSU_DIAG_COMPLETE;
-  #else
-        ctsu_diag_dac_data_get();
-        if (CTSU_TUNING_INCOMPLETE == g_ctsu_diag_info.tuning)
+        ctsu_diag_dac_woTS_data_get(p_instance_ctrl);
+        if (CTSU_DIAG_DAC_TEST_NUM <= g_ctsu_diag_info.test_count)
         {
-            g_ctsu_diag_info.state = CTSU_DIAG_DAC;
+            g_ctsu_diag_info.test_count = 0;
+            g_ctsu_diag_info.state      = CTSU_DIAG_COMPLETE;
         }
-        else
-        {
-            g_ctsu_diag_info.loop_count++;
-            if (6 <= g_ctsu_diag_info.loop_count)
-            {
-                g_ctsu_diag_info.state      = CTSU_DIAG_COMPLETE;
-                g_ctsu_diag_info.loop_count = 0;
-            }
-        }
-  #endif
     }
     else
     {
     }
 
-    /* register restore */
-    CTSUCR0      = g_ctsu_diag_reg.ctsucr0;
-    CTSUCR1      = g_ctsu_diag_reg.ctsucr1;
-    CTSUSDPRS    = g_ctsu_diag_reg.ctsusdprs;
-    CTSUSST      = g_ctsu_diag_reg.ctsusst;
-    CTSUCHAC0    = g_ctsu_diag_reg.ctsuchac0;
-    CTSUCHAC1    = g_ctsu_diag_reg.ctsuchac1;
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-    CTSUCHAC2    = g_ctsu_diag_reg.ctsuchac2;
-#endif
-    CTSUCHTRC0   = g_ctsu_diag_reg.ctsuchtrc0;
-    CTSUCHTRC1   = g_ctsu_diag_reg.ctsuchtrc1;
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-    CTSUCHTRC2   = g_ctsu_diag_reg.ctsuchtrc2;
-#endif
-    CTSUDCLKC    = g_ctsu_diag_reg.ctsudclkc;
-    CTSUERRS     = 0;
+    /* Clear register */
+    ctsu_diag_regi_clear();
+
+    /* Terminate the diagnosis when an error is detected */
+    if (FSP_SUCCESS != g_ctsu_diag_info.test_result)
+    {
+        g_ctsu_diag_info.state = CTSU_DIAG_COMPLETE;
+    }
 
     if (CTSU_DIAG_COMPLETE == g_ctsu_diag_info.state)
     {
         err = FSP_SUCCESS;
+    }
+    else if (CTSU_DIAG_ADC_ERROR == g_ctsu_diag_info.state)
+    {
+        /* ADC is used by another function; diagnosis is not started */
+        err = FSP_ERR_ABORTED;
     }
     else
     {
@@ -7223,914 +6684,544 @@ static fsp_err_t ctsu_diag_data_get1 (void)
     return err;
 }
 
-  #if BSP_MCU_GROUP_RL78G16
+static fsp_err_t ctsu_diag_adc_open_check (void)
+{
+    /* Check the register if hardware trigger is set or if conversion is in progress. */
+    if ((1U == ADCE) || (1U == ADCS))
+    {
+        return FSP_ERR_ALREADY_OPEN;
+    }
+
+    return FSP_SUCCESS;
+}
+
 static void ctsu_diag_output_voltage_scan_start (void)
 {
-    uint8_t k;
-    uint8_t j;
-    uint16_t adc_value;
+    uint8_t test_num;
+    uint16_t internal_ref_value    = 0;
+    uint16_t adc_measured_value    = 0;
+    uint16_t upper_threshold_value = 0;
+    uint16_t lower_threshold_value = 0;
 
-    ADMK  = 1U;     /* Disable INTAD interrupt */
-    ADMK  = 1U;     /* Disable INTAD interrupt */
-    ADCEN = 1U;     /* Supply AD clock */
-    ADM0  = 0x00U;  /* Disable AD conversion and clear ADM0 register */
-    ADIF  = 0U;     /* Clear INTAD interrupt flag */
-
-    ///* The reset status of ADPC is analog input, so it's unnecessary to set. */
-
-    /* ADM0 = | ADCS | ADMD | FR2 | FR1 | FR0 | LV1 | LV0 | ADCE | G22 */
-    /*        | ADCS |  0   |  0  | FR1 | FR0 |  0  | LV0 | ADCE | G16 */
-    /* ADSC 0:disable conversion, 1:enable conversion
-       ADMD 0:select mode 1:scan mode
-       FR2/1/0,LV1/0 sampling clock division ratio setting
-       ADCE 0:disable comparator, 1: enable comparator
-       */
-    ADM0 = 0U;
-
-    /* RL78/G16 does not have AMD1 register */
-    /* ADM1 = | ADTMD1 | ADTMD0 | ADSCM |  0  |  0  |  0  | ADTRS1 | ADTRS0 | G22 */
-    /* ADTMD1/0 Software trigger mode
-       ADSCM    continuously conversion mode
-       ADTRS1/0 [no effect in software trigger mode](timer01 interrupt) */
-
-    /* ADM2 = | ADREFP1 | ADREFP0 | ADREFM |  0  | ADRCK | AWC |  0  | ADTYP | G22 */
-    /*        |    0    |    0    |    0   |  0  |   0   |  0  |  0  | ADTYP | G16 */
-    ADM2 = 0U;      /* AD resolution 10 bit */
+    /* SO must be set to 0 */
+    CTSUSO0 = (CTSUSO0 & ~CTSUSO_SO_Msk);
 
     /* RL78/G16 does not have ADUL ADLL register */
+    ctsu_diag_adc_measure_average(ADC_CHANNEL_VOLT, &internal_ref_value);
 
-    ADS = 0x0BU;    /* Select CTSU TSCAP voltage */
+    upper_threshold_value = ctsu_diag_calc_threshold_output_voltage(true, internal_ref_value);
+    lower_threshold_value = ctsu_diag_calc_threshold_output_voltage(false, internal_ref_value);
 
-    /* CTSU setting */
-    CTSUCR1 |= (CTSUCR1_CSW_Msk | CTSUCR1_PON_Msk);     /* CTSU power on */
-
-    for (k = 0U; k < 4U; k++)
+    for (test_num = 0; test_num < 5; test_num++)
     {
-        switch (k)
+        switch (test_num)
         {
-            case 0U:
-                {
-                    /* R02 (30kohm) */
-                    CTSUERRS = (CTSUERRS & ~CTSU_LDO_RESISTOR_MASK) | CTSU_LDO_RESISTOR_2;
-
-                    /* 40uA */
-                    CTSUCR1 &= ~CTSUCR1_ATUNE1_Msk;
-                }
-                break;
-            case 1U:
-                {
-                    /* R01 (15kohm) */
-                    CTSUERRS = (CTSUERRS & ~CTSU_LDO_RESISTOR_MASK) | CTSU_LDO_RESISTOR_1;
-
-                    /* 40uA */
-                    CTSUCR1 &= ~CTSUCR1_ATUNE1_Msk;
-                }
-                break;
-            case 2U:
-                {
-                    /* R02 (30kohm) */
-                    CTSUERRS = (CTSUERRS & ~CTSU_LDO_RESISTOR_MASK) | CTSU_LDO_RESISTOR_2;
-
-                    /* 80uA */
-                    CTSUCR1 |= CTSUCR1_ATUNE1_Msk;
-                }
-                break;
-            case 3U:
-                {
-                    /* R01 (15kohm) */
-                    CTSUERRS = (CTSUERRS & ~CTSU_LDO_RESISTOR_MASK) | CTSU_LDO_RESISTOR_1;
-
-                    /* 80uA */
-                    CTSUCR1 |= CTSUCR1_ATUNE1_Msk;
-                }
-                break;
-            default:
-                break;
-        }
-
-        ADCE = 1U;
-        ctsu_delay(1U);
-
-        adc_value = 0U;
-
-        for (j = 0U; j < 16U; j++)
-        {
-            /* Software trigger start scan */
-            ADCS = 1U;
-
-            /* Wait for conversion to complete */
-            while (1U == ADCS)
+            case 0:                    /* 30kohm, 40uA */
             {
+                CTSUERRS = (CTSUERRS & ~(CTSUERRS_R01EN_Msk | CTSUERRS_R03EN_Msk)) | CTSUERRS_R02EN_Msk;
+                CTSUCR1 &= ~CTSUCR1_ATUNE1_Msk;
+                break;
             }
 
-            adc_value += (ADCR >> 6U);
+            case 1:                    /* 15kohm, 40uA */
+            {
+                CTSUERRS = (CTSUERRS & ~(CTSUERRS_R02EN_Msk | CTSUERRS_R03EN_Msk)) | CTSUERRS_R01EN_Msk;
+                CTSUCR1 &= ~CTSUCR1_ATUNE1_Msk;
+                break;
+            }
+
+            case 2:                    /* 30kohm, 80uA */
+            {
+                CTSUERRS = (CTSUERRS & ~(CTSUERRS_R01EN_Msk | CTSUERRS_R03EN_Msk)) | CTSUERRS_R02EN_Msk;
+                CTSUCR1 |= CTSUCR1_ATUNE1_Msk;
+                break;
+            }
+
+            case 3:                    /* 15kohm, 80uA */
+            {
+                CTSUERRS = (CTSUERRS & ~(CTSUERRS_R02EN_Msk | CTSUERRS_R03EN_Msk)) | CTSUERRS_R01EN_Msk;
+                CTSUCR1 |= CTSUCR1_ATUNE1_Msk;
+                break;
+            }
+
+            case 4:                    /* Idoling, 40uA */
+            {
+                CTSUERRS = CTSUERRS & ~(CTSUERRS_R01EN_Msk | CTSUERRS_R02EN_Msk | CTSUERRS_R03EN_Msk);
+                CTSUCR1 &= ~CTSUCR1_ATUNE1_Msk;
+                break;
+            }
+
+            default:
+            {
+                break;
+            }
         }
 
-        adc_value >>= 2U;
+        /* Select power supply calibration mode */
+        CTSUERRS |= CTSUERRS_DRV_Msk;
 
-        /* Read A/D data then scan normal end */
-        g_ctsu_diag_info.output_voltage_cnt[k] = (uint16_t)((uint32_t)adc_value * CTSU_CFG_VCC_MV / CTSU_DIAG_TSCAP_MES_VOLTAGE );
+        /* Measuring TSCAP Voltage */
+        ctsu_diag_adc_measure_average(ADC_CHANNEL_TSCAP_VOLT, &adc_measured_value);
+
+        if ((adc_measured_value <= lower_threshold_value) ||
+            (adc_measured_value >= upper_threshold_value))
+        {
+            /* FAIL: Set diagnostic error */
+            g_ctsu_diag_info.test_result = FSP_ERR_CTSU_DIAG_OUTPUT_VOLTAGE;
+        }
+
+        /* Reset for the next measurement */
+        g_ctsu_diag_info.measurement_count = 0;
+        g_ctsu_diag_info.measurement_sum   = 0;
     }
+
+    /* Return CTSUERRS */
+    CTSUERRS = CTSUERRS_TSOC_Msk;
 
     /* ADC Close */
-    ADCEN = 0U; /* stop supply of AD clock */
-    ADIF  = 0U; /* clear INTAD interrupt flag */
+    ADCEN = 0U;                        /* stop supply of AD clock */
+    ADIF  = 0U;                        /* clear INTAD interrupt flag */
 }
 
-static void ctsu_diag_output_voltage_data_get(void)
+static void ctsu_diag_adc_measure_average (uint16_t channel, uint16_t * adc_measured_value)
 {
-    /* Do nothing */
-}
+    /* Set Internal VREF measurement */
+    R_Config_ADC_Create();
 
-static fsp_err_t ctsu_diag_output_voltage_result(void)
-{
-    uint8_t k;
-
-    for (k = 0U; k < 4U; k++)
+    /* Change AD channel if measure TSCAP */
+    if (ADC_CHANNEL_TSCAP_VOLT == channel)
     {
-        if ((g_ctsu_diag_info.output_voltage_cnt[k] <= CTSU_DIAG_TSCAP_RANGE_LOW) ||
-            (g_ctsu_diag_info.output_voltage_cnt[k] >= CTSU_DIAG_TSCAP_RANGE_HIGH))
+        R_Config_ADC_Set_ADChannel((e_ad_channel_t) channel);
+    }
+
+    /* Discharge process */
+    R_Config_ADC_Set_TestChannel((e_test_channel_t) VSSINPUT);
+
+    /* Start (Software trigger no-wait mode) */
+    R_Config_ADC_Set_OperationOn();
+    R_Config_ADC_Start();
+
+    /* Wait for completion */
+    while (1U == ADCS)
+    {
+    }
+
+    R_Config_ADC_Set_TestChannel((e_test_channel_t) ADNORMALINPUT);
+
+    g_ctsu_diag_info.measurement_sum = 0;
+
+    /* Measure 4times and average the measured data */
+    for (g_ctsu_diag_info.measurement_count = 0;
+         g_ctsu_diag_info.measurement_count < (CTSU_DIAG_AVERAGE_NUM);
+         g_ctsu_diag_info.measurement_count++)
+    {
+        *adc_measured_value = 0;
+
+        R_Config_ADC_Start();
+
+        /* Wait for completion */
+        while (1U == ADCS)
         {
-            return FSP_ERR_CTSU_DIAG_OUTPUT_VOLTAGE;
         }
+
+        /* Read measured value */
+        R_Config_ADC_Get_Result_10bit(adc_measured_value);
+
+        /* Accumulate measurement value */
+        g_ctsu_diag_info.measurement_sum += *adc_measured_value;
     }
 
-    return FSP_SUCCESS;
+    /* Calculate the average value */
+    *adc_measured_value = (uint16_t) (g_ctsu_diag_info.measurement_sum >> CTSU_DIAG_AVERAGE_SHIFT_NUM);
+
+    /* ADC Close for System */
+    ADCEN = 0;
 }
-  #endif
 
-static void ctsu_diag_ldo_over_voltage_scan_start (void)
+static uint16_t ctsu_diag_calc_threshold_output_voltage (bool threshold_type, uint16_t internal_vref_value)
 {
-    uint32_t pclkb_mhz;
-    uint32_t ctsu_sdpa;
+    /* Initialize local variable */
+    uint32_t threshold;
 
-    /* Set power on */
-    CTSUCR1 = ((CTSU_CFG_LOW_VOLTAGE_MODE << 2) | (CTSU_CSW_ON << 1) | CTSU_PON_ON);
-
-    /* Synchronous Noise Reduction Setting */
-    CTSUSDPRS = ((CTSU_SOFF_ON << 6) | (CTSU_PRMODE_62_PULSES << 4) | CTSU_PRRATIO_RECOMMEND);
-
-    /* High Pass Noise Reduction- ALWAYS 0x30 as per HW Manual */
-    CTSUDCLKC = ((CTSU_SSCNT << 4) | CTSU_SSMOD);
-
-    /* Sensor Stabilization- ALWAYS 0x10 as per HW Manual */
-    CTSUSST = (CTSU_SST_RECOMMEND);
-
-    /* Since CLK is rewritten by correction, set here. */
-    CTSUCR1 |= (uint8_t) (CTSU_CFG_PCLK_DIVISION << 4);
-
-    pclkb_mhz = R_BSP_GetFclkFreqHz() / CTSU_PCLKB_FREQ_MHZ;
-    if (CTSU_PCLKB_FREQ_RANGE1 >= pclkb_mhz)
+    /* Threshold calculation */
+    if (threshold_type)
     {
-        CTSUCR1 |= (0 << 4);
-        ctsu_sdpa        = pclkb_mhz - 1;
-    }
-    else if ((CTSU_PCLKB_FREQ_RANGE1 < pclkb_mhz) && (CTSU_PCLKB_FREQ_RANGE2 >= pclkb_mhz))
-    {
-        CTSUCR1 |= (1 << 4);
-        ctsu_sdpa        = (pclkb_mhz / 2) - 1;
+        /* Upper threshold value = (((V_tscaptyp * (1 + Err_tscap) * (AD_measured + Err_adc)) /
+         * (V_base * (1 - Err_base))) + Err_adc) * (1 + margin) */
+        threshold = (uint32_t)
+                    (((CTSU_DIAG_TSCAP_VREF_TYP_MV *
+                       (CTSU_DIAG_PERCENT_BASE + CTSU_DIAG_TSCAP_VOLT_TOL_MAX_PCT) *
+                       (internal_vref_value + CTSU_DIAG_ADC_MEASUREMENT_ERROR))
+                      /
+                      (CTSU_DIAG_INTERNAL_VREF_TYP_MV *
+                       (CTSU_DIAG_PERCENT_BASE - CTSU_DIAG_INTERNAL_VOLT_TOL_PCT)) +
+                      CTSU_DIAG_ADC_MEASUREMENT_ERROR) *
+                     (CTSU_DIAG_PERCENT_BASE + CTSU_DIAG_OUTPUT_VOLTAGE_SELF_TEST_MARGIN_PCT)) /
+                    CTSU_DIAG_PERCENT_BASE;
     }
     else
     {
-        CTSUCR1 |= (2 << 4);
-        ctsu_sdpa        = (pclkb_mhz / 4) - 1;
+        /* Lower threshold value = (((V_tscaptyp * (1 - Err_tscap) * (AD_measured - Err_adc)) /
+         * (V_base * (1 + Err_base))) - Err_adc) * (1 - margin) */
+        threshold = (uint32_t)
+                    (((CTSU_DIAG_TSCAP_VREF_TYP_MV *
+                       (CTSU_DIAG_PERCENT_BASE - CTSU_DIAG_TSCAP_VOLT_TOL_MIN_PCT) *
+                       (internal_vref_value - CTSU_DIAG_ADC_MEASUREMENT_ERROR))
+                      /
+                      (CTSU_DIAG_INTERNAL_VREF_TYP_MV *
+                       (CTSU_DIAG_PERCENT_BASE + CTSU_DIAG_INTERNAL_VOLT_TOL_PCT)) -
+                      CTSU_DIAG_ADC_MEASUREMENT_ERROR) *
+                     (CTSU_DIAG_PERCENT_BASE - CTSU_DIAG_OUTPUT_VOLTAGE_SELF_TEST_MARGIN_PCT)) /
+                    CTSU_DIAG_PERCENT_BASE;
     }
 
-    CTSUCR1   |= (CTSU_MODE_SELF_MULTI_SCAN << 6);
-    CTSUCHAC0  = 0x01;
-    CTSUCHAC1  = 0x00;
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-    CTSUCHAC2  = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 4)
-    CTSUCHAC3  = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 5)
-    CTSUCHAC4  = 0x00;
-#endif
-    CTSUCHTRC0 = 0x00;
-    CTSUCHTRC1 = 0x00;
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-    CTSUCHTRC2 = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 4)
-    CTSUCHTRC3 = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 5)
-    CTSUCHTRC4 = 0x00;
-#endif
-
-    /* Correction measurement setting */
-    CTSUERRS = 0x0080;
-    g_ctsu_diag_info.icomp = 0;
-
-    g_ctsu_diag_info.ctsuwr.ctsussc = (CTSU_SSDIV_0500 << 8);
-    g_ctsu_diag_info.ctsuwr.ctsuso0 = CTSU_DIAG_DAC_SO_MAX;
-    g_ctsu_diag_info.ctsuwr.ctsuso1 = (uint16_t) ((CTSU_ICOG_66 << 13) | (ctsu_sdpa << 8) | CTSU_RICOA_RECOMMEND);
+    return (uint16_t) (threshold);
 }
 
+/*******************************************************************************************************************//**
+ * Initiates the measurement start process for Over Voltage Detection Diagnosis. Called within ctsu_diag_scan_start1().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
+static void ctsu_diag_ldo_over_voltage_scan_start (ctsu_instance_ctrl_t * const p_instance_ctrl)
+{
+    /* Initialize local variable */
+    uint16_t offset_current_value = 0;
+
+    /* Test case configuration */
+    if (0 == g_ctsu_diag_info.test_count)
+    {
+        /* TEST1: Normal voltage setting */
+        offset_current_value = CTSU_DIAG_LDO_OVER_VOLTAGE_SO_MIN;
+    }
+    else
+    {
+        /* TEST2: Over voltage setting */
+        offset_current_value = CTSU_DIAG_LDO_OVER_VOLTAGE_SO_MAX;
+    }
+
+    p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso0 = offset_current_value;
+}
+
+/*******************************************************************************************************************//**
+ * Increments the test count for Over Voltage Detection Diagnosis. Called within ctsu_diag_data_get1().
+ *
+ * This function follows the standardized diagnostic format. It manages the diagnostic sequence by updating
+ * the test count, while the actual verification of CTSUERRS.CTSUICOMP (TSCAP Voltage Error Monitor) under normal
+ * and abnormal TSCAP voltage conditions is performed within the measurement end interrupt handler.
+ **********************************************************************************************************************/
 static void ctsu_diag_ldo_over_voltage_data_get (void)
 {
-    /* Nothing */
+    g_ctsu_diag_info.test_count++;
 }
 
-static fsp_err_t ctsu_diag_ldo_over_voltage_result (void)
-{
-    if (1 != g_ctsu_diag_info.icomp)
-    {
-        return FSP_ERR_CTSU_DIAG_LDO_OVER_VOLTAGE;
-    }
-
-    /* if all checks passed to this point, return success */
-    return FSP_SUCCESS;
-}
-
+/*******************************************************************************************************************//**
+ * Initiates the measurement start process for CCO High Diagnosis. Called within ctsu_diag_scan_start1().
+ **********************************************************************************************************************/
 static void ctsu_diag_oscillator_high_scan_start (void)
 {
-    uint32_t ctsu_sdpa;
-    uint32_t pclkb_mhz;
-
-    /* Set power on */
-    CTSUCR1 = ((CTSU_CFG_LOW_VOLTAGE_MODE << 2) | (CTSU_CSW_ON << 1) | CTSU_PON_ON);
-
-    /* Synchronous Noise Reduction Setting */
-    CTSUSDPRS = ((CTSU_SOFF_ON << 6) | (CTSU_PRMODE_62_PULSES << 4) | CTSU_PRRATIO_RECOMMEND);
-
-    /* High Pass Noise Reduction- ALWAYS 0x30 as per HW Manual */
-    CTSUDCLKC = ((CTSU_SSCNT << 4) | CTSU_SSMOD);
-
-    /* Sensor Stabilization- ALWAYS 0x10 as per HW Manual */
-    CTSUSST = (CTSU_SST_RECOMMEND);
-
-    /* Since CLK is rewritten by correction, set here. */
-    CTSUCR1 |= (uint8_t) (CTSU_CFG_PCLK_DIVISION << 4);
-
-    pclkb_mhz = R_BSP_GetFclkFreqHz() / CTSU_PCLKB_FREQ_MHZ;
-    if (CTSU_PCLKB_FREQ_RANGE1 >= pclkb_mhz)
-    {
-        CTSUCR1  |= (0 << 4);
-        ctsu_sdpa        = pclkb_mhz - 1;
-    }
-    else if ((CTSU_PCLKB_FREQ_RANGE1 < pclkb_mhz) && (CTSU_PCLKB_FREQ_RANGE2 >= pclkb_mhz))
-    {
-        CTSUCR1  |= (1 << 4);
-        ctsu_sdpa        = (pclkb_mhz / 2) - 1;
-    }
-    else
-    {
-        CTSUCR1  |= (2 << 4);
-        ctsu_sdpa        = (pclkb_mhz / 4) - 1;
-    }
-
-    CTSUCR1   |= (CTSU_MODE_SELF_MULTI_SCAN << 6);
-    CTSUCHAC0  = 0x01;
-    CTSUCHAC1  = 0x00;
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-    CTSUCHAC2  = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 4)
-    CTSUCHAC3  = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 5)
-    CTSUCHAC4  = 0x00;
-#endif
-    CTSUCHTRC0 = 0x00;
-    CTSUCHTRC1 = 0x00;
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-    CTSUCHTRC2 = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 4)
-    CTSUCHTRC3 = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 5)
-    CTSUCHTRC4 = 0x00;
-#endif
-
-    CTSUSO0 = 0;
-
-    g_ctsu_diag_info.ctsuwr.ctsussc = (CTSU_SSDIV_0500 << 8);
-    g_ctsu_diag_info.ctsuwr.ctsuso0 = 0x0000;
-    g_ctsu_diag_info.ctsuwr.ctsuso1 = (uint16_t) ((CTSU_ICOG_66 << 13) | (ctsu_sdpa << 8) | CTSU_RICOA_RECOMMEND);
-
     /* Correction measurement setting */
-    CTSUERRS = 0x0082;
-    ctsu_delay(10000);
+    CTSUERRS = (uint16_t) (CTSUERRS_SPMD1_Msk | CTSUERRS_TSOC_Msk);
 }
 
-static void ctsu_diag_oscillator_high_data_get (void)
+/*******************************************************************************************************************//**
+ * Retrieves measurement data for CCO High Diagnosis. Called within ctsu_diag_data_get1().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
+static void ctsu_diag_oscillator_high_data_get (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
-    g_ctsu_diag_info.cco_high = g_ctsu_diag_info.scanbuf.sen;
+    uint16_t average_data;
+    uint16_t meas_time_us;
+    uint16_t upper_threshold_value;
+    uint16_t lower_threshold_value;
+    uint16_t sdpa        = (uint16_t) ((CTSUSO1 & CTSUSO1_SDPA_Msk) >> CTSUSO1_SDPA_Pos);
+    uint8_t ctsu_clk_mhz = (uint8_t) g_ctsu_correction_info.ctsu_clock;
+
+    /* Accumulate data */
+    g_ctsu_diag_info.measurement_sum += p_instance_ctrl->p_self_raw->sen;
+    g_ctsu_diag_info.measurement_count++;
+
+    /* Process when enough samples collected */
+    if (g_ctsu_diag_info.measurement_count >= CTSU_DIAG_AVERAGE_NUM)
+    {
+        /* Calculate average */
+        average_data = (uint16_t) (g_ctsu_diag_info.measurement_sum >> CTSU_DIAG_AVERAGE_SHIFT_NUM);
+
+        /* Tmeas = Tcycle * 2^CTSUCLK * 2(SDPA + 1) / CLKmodule */
+        meas_time_us = (uint16_t) ((CTSU_DIAG_MEAS_CYCLE * (2 * (sdpa + 1))) / ctsu_clk_mhz);
+
+        /* Upper threshold = (Frequency * Tmeas) * (1 + margin) * (1 + Self-test margin) */
+        upper_threshold_value = (uint16_t) ((((CTSU_DIAG_CCO_MAX_FREQ_HIGH_X100 * meas_time_us) *
+                                              (CTSU_DIAG_PERCENT_BASE + CTSU_DIAG_CCO_HIGH_MARGIN_PCT) /
+                                              CTSU_DIAG_PERCENT_BASE) *
+                                             (CTSU_DIAG_PERCENT_BASE + CTSU_DIAG_CCO_HIGH_SELF_TEST_MARGIN_PCT) /
+                                             CTSU_DIAG_PERCENT_BASE) /
+                                            CTSU_DIAG_FREQ_SCALE);
+
+        /* Lower threshold = (Frequency * Tmeas) * (1 - margin) * (1 - Self-test margin) */
+        lower_threshold_value = (uint16_t) ((((CTSU_DIAG_CCO_MAX_FREQ_LOW_X100 * meas_time_us) *
+                                              (CTSU_DIAG_PERCENT_BASE - CTSU_DIAG_CCO_HIGH_MARGIN_PCT) /
+                                              CTSU_DIAG_PERCENT_BASE) *
+                                             (CTSU_DIAG_PERCENT_BASE - CTSU_DIAG_CCO_HIGH_SELF_TEST_MARGIN_PCT) /
+                                             CTSU_DIAG_PERCENT_BASE) /
+                                            CTSU_DIAG_FREQ_SCALE);
+
+        /* Range check */
+        if ((average_data <= lower_threshold_value) ||
+            (average_data >= upper_threshold_value))
+        {
+            /* FAIL: Set diagnostic error */
+            g_ctsu_diag_info.test_result = FSP_ERR_CTSU_DIAG_CCO_HIGH;
+        }
+
+        /* Reset for next cycle */
+        g_ctsu_diag_info.measurement_sum   = 0;
+        g_ctsu_diag_info.measurement_count = 0;
+        g_ctsu_diag_info.test_count++;
+    }
 }
 
-static fsp_err_t ctsu_diag_oscillator_high_result (void)
-{
-    if ((g_ctsu_diag_info.cco_high < CTSU_CFG_DIAG_CCO_HIGH_MAX) &&
-        (g_ctsu_diag_info.cco_high > CTSU_CFG_DIAG_CCO_HIGH_MIN))
-    {
-    }
-    else
-    {
-        return FSP_ERR_CTSU_DIAG_CCO_HIGH;
-    }
-
-    /* if all checks passed to this point, return success */
-    return FSP_SUCCESS;
-}
-
+/*******************************************************************************************************************//**
+ * Initiates the measurement start process for CCO Low Diagnosis. Called within ctsu_diag_scan_start1().
+ **********************************************************************************************************************/
 static void ctsu_diag_oscillator_low_scan_start (void)
 {
-    uint32_t ctsu_sdpa;
-    uint32_t pclkb_mhz;
-
-    /* Set power on */
-    CTSUCR1 = ((CTSU_CFG_LOW_VOLTAGE_MODE << 2) | (CTSU_CSW_ON << 1) | CTSU_PON_ON);
-
-    /* Synchronous Noise Reduction Setting */
-    CTSUSDPRS = ((CTSU_SOFF_ON << 6) | (CTSU_PRMODE_62_PULSES << 4) | CTSU_PRRATIO_RECOMMEND);
-
-    /* High Pass Noise Reduction- ALWAYS 0x30 as per HW Manual */
-    CTSUDCLKC = ((CTSU_SSCNT << 4) | CTSU_SSMOD);
-
-    /* Sensor Stabilization- ALWAYS 0x10 as per HW Manual */
-    CTSUSST = (CTSU_SST_RECOMMEND);
-
-    /* Since CLK is rewritten by correction, set here. */
-    CTSUCR1 |= (uint8_t) (CTSU_CFG_PCLK_DIVISION << 4);
-
-    pclkb_mhz = R_BSP_GetFclkFreqHz() / CTSU_PCLKB_FREQ_MHZ;
-    if (CTSU_PCLKB_FREQ_RANGE1 >= pclkb_mhz)
-    {
-        CTSUCR1  |= (0 << 4);
-        ctsu_sdpa        = pclkb_mhz - 1;
-    }
-    else if ((CTSU_PCLKB_FREQ_RANGE1 < pclkb_mhz) && (CTSU_PCLKB_FREQ_RANGE2 >= pclkb_mhz))
-    {
-        CTSUCR1  |= (1 << 4);
-        ctsu_sdpa        = (pclkb_mhz / 2) - 1;
-    }
-    else
-    {
-        CTSUCR1  |= (2 << 4);
-        ctsu_sdpa        = (pclkb_mhz / 4) - 1;
-    }
-
-    CTSUCR1   |= (CTSU_MODE_SELF_MULTI_SCAN << 6);
-    CTSUCHAC0  = 0x01;
-    CTSUCHAC1  = 0x00;
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-    CTSUCHAC2  = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 4)
-    CTSUCHAC3  = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 5)
-    CTSUCHAC4  = 0x00;
-#endif
-    CTSUCHTRC0 = 0x00;
-    CTSUCHTRC1 = 0x00;
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-    CTSUCHTRC2 = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 4)
-    CTSUCHTRC3 = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 5)
-    CTSUCHTRC4 = 0x00;
-#endif
-
-    CTSUSO0 = 0;
-
-    g_ctsu_diag_info.ctsuwr.ctsussc = (CTSU_SSDIV_0500 << 8);
-    g_ctsu_diag_info.ctsuwr.ctsuso0 = 0x0000;
-    g_ctsu_diag_info.ctsuwr.ctsuso1 = (uint16_t) ((CTSU_ICOG_66 << 13) | (ctsu_sdpa << 8) | CTSU_RICOA_RECOMMEND);
-
-    /* Correction measurement setting */
-    CTSUERRS = 0x0080;
-    ctsu_delay(10000);
+    /* No additional test settings are required here because all register settings in this test are configured in ctsu_diag_regi_set().*/
 }
 
-static void ctsu_diag_oscillator_low_data_get (void)
+/*******************************************************************************************************************//**
+ * Retrieves measurement data for CCO Low Diagnosis. Called within ctsu_diag_data_get1().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
+static void ctsu_diag_oscillator_low_data_get (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
-    g_ctsu_diag_info.cco_low = g_ctsu_diag_info.scanbuf.sen;
+    uint16_t average_data;
+    uint16_t upper_threshold_value;
+    uint16_t lower_threshold_value;
+
+    /* Accumulate data */
+    g_ctsu_diag_info.measurement_sum += p_instance_ctrl->p_self_raw->sen;
+    g_ctsu_diag_info.measurement_count++;
+
+    /* Process when enough samples collected */
+    if (g_ctsu_diag_info.measurement_count >= CTSU_DIAG_AVERAGE_NUM)
+    {
+        /* Calculate average */
+        average_data = (uint16_t) (g_ctsu_diag_info.measurement_sum >> CTSU_DIAG_AVERAGE_SHIFT_NUM);
+
+        /* Calculate threshold */
+        upper_threshold_value = (uint16_t) ((CTSU_DIAG_CCO_MIN_UPPER_VALUE *
+                                             (CTSU_DIAG_PERCENT_BASE +
+                                              CTSU_DIAG_CCO_LOW_SELF_TEST_MARGIN_PCT)) /
+                                            CTSU_DIAG_PERCENT_BASE);
+        lower_threshold_value = (uint16_t) ((CTSU_DIAG_CCO_MIN_LOWER_VALUE *
+                                             (CTSU_DIAG_PERCENT_BASE -
+                                              CTSU_DIAG_CCO_LOW_SELF_TEST_MARGIN_PCT)) /
+                                            CTSU_DIAG_PERCENT_BASE);
+
+        /* Range check */
+        if ((average_data <= lower_threshold_value) ||
+            (average_data >= upper_threshold_value))
+        {
+            /* FAIL: Set diagnostic error */
+            g_ctsu_diag_info.test_result = FSP_ERR_CTSU_DIAG_CCO_LOW;
+        }
+
+        /* Reset for next cycle */
+        g_ctsu_diag_info.measurement_sum   = 0;
+        g_ctsu_diag_info.measurement_count = 0;
+        g_ctsu_diag_info.test_count++;
+    }
 }
 
-static fsp_err_t ctsu_diag_oscillator_low_result (void)
-{
-    if ((g_ctsu_diag_info.cco_low < CTSU_CFG_DIAG_CCO_LOW_MAX) &&
-        (g_ctsu_diag_info.cco_low > CTSU_CFG_DIAG_CCO_LOW_MIN))
-    {
-    }
-    else
-    {
-        return FSP_ERR_CTSU_DIAG_CCO_LOW;
-    }
-
-    /* if all checks passed to this point, return success */
-    return FSP_SUCCESS;
-}
-
+/*******************************************************************************************************************//**
+ * Initiates the measurement start process for SSCG Oscillator Diagnosis. Called within ctsu_diag_scan_start1().
+ **********************************************************************************************************************/
 static void ctsu_diag_sscg_scan_start (void)
 {
-    uint32_t ctsu_sdpa;
-    uint32_t pclkb_mhz;
-
-    /* Set power on */
-    CTSUCR1 = ((CTSU_CFG_LOW_VOLTAGE_MODE << 2) | (CTSU_CSW_ON << 1) | CTSU_PON_ON);
-
-    /* Synchronous Noise Reduction Setting */
-    CTSUSDPRS = ((CTSU_SOFF_ON << 6) | (CTSU_PRMODE_62_PULSES << 4) | CTSU_PRRATIO_RECOMMEND);
-
-    /* High Pass Noise Reduction- ALWAYS 0x30 as per HW Manual */
-    CTSUDCLKC = ((CTSU_SSCNT << 4) | CTSU_SSMOD);
-
-    /* Sensor Stabilization- ALWAYS 0x10 as per HW Manual */
-    CTSUSST = (CTSU_SST_RECOMMEND);
-
-    /* Since CLK is rewritten by correction, set here. */
-    CTSUCR1 |= (uint8_t) (CTSU_CFG_PCLK_DIVISION << 4);
-
-    pclkb_mhz = R_BSP_GetFclkFreqHz() / CTSU_PCLKB_FREQ_MHZ;
-    if (CTSU_PCLKB_FREQ_RANGE1 >= pclkb_mhz)
-    {
-        CTSUCR1 |= (0 << 4);
-        ctsu_sdpa        = pclkb_mhz - 1;
-    }
-    else if ((CTSU_PCLKB_FREQ_RANGE1 < pclkb_mhz) && (CTSU_PCLKB_FREQ_RANGE2 >= pclkb_mhz))
-    {
-        CTSUCR1 |= (1 << 4);
-        ctsu_sdpa        = (pclkb_mhz / 2) - 1;
-    }
-    else
-    {
-        CTSUCR1 |= (2 << 4);
-        ctsu_sdpa        = (pclkb_mhz / 4) - 1;
-    }
-
-    CTSUCR1 |= (CTSU_MODE_SELF_MULTI_SCAN << 6);
-
-    CTSUCHAC0  = 0x01;
-    CTSUCHAC1  = 0x00;
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-    CTSUCHAC2  = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 4)
-    CTSUCHAC3  = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 5)
-    CTSUCHAC4  = 0x00;
-#endif
-    CTSUCHTRC0 = 0x00;
-    CTSUCHTRC1 = 0x00;
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-    CTSUCHTRC2 = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 4)
-    CTSUCHTRC3 = 0x00;
-#endif
-#if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 5)
-    CTSUCHTRC4 = 0x00;
-#endif
-
-    CTSUSO0 = 0;
-
-    g_ctsu_diag_info.ctsuwr.ctsussc = (CTSU_SSDIV_0500 << 8);
-    g_ctsu_diag_info.ctsuwr.ctsuso0 = 0x0000;
-    g_ctsu_diag_info.ctsuwr.ctsuso1 = (uint16_t) ((CTSU_ICOG_66 << 13) | (ctsu_sdpa << 8) | CTSU_RICOA_RECOMMEND);
-
     /* Correction measurement setting */
-    CTSUERRS = 0x0080;
-
-    CTSUERRS = 0x00C0;
+    CTSUERRS = (uint16_t) (CTSUERRS_CLKSEL1_Msk | CTSUERRS_TSOC_Msk);
 }
 
-static void ctsu_diag_sscg_data_get (void)
+/*******************************************************************************************************************//**
+ * Retrieves measurement data for SSCG Oscillator Diagnosis. Called within ctsu_diag_data_get1().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
+static void ctsu_diag_sscg_data_get (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
-    g_ctsu_diag_info.sscg = g_ctsu_diag_info.scanbuf.ref;
-}
+    uint16_t average_data;
+    uint16_t upper_threshold_value;
+    uint16_t lower_threshold_value;
 
-static fsp_err_t ctsu_diag_sscg_result (void)
-{
-    if ((g_ctsu_diag_info.sscg > CTSU_CFG_DIAG_SSCG_MAX) || (g_ctsu_diag_info.sscg < CTSU_CFG_DIAG_SSCG_MIN))
+    /* Accumulate data */
+    g_ctsu_diag_info.measurement_sum += p_instance_ctrl->p_self_raw->ref;
+    g_ctsu_diag_info.measurement_count++;
+
+    /* Process when enough samples collected */
+    if (g_ctsu_diag_info.measurement_count >= CTSU_DIAG_AVERAGE_NUM)
     {
-        return FSP_ERR_CTSU_DIAG_SSCG;
-    }
+        /* Calculate average */
+        average_data = (uint16_t) (g_ctsu_diag_info.measurement_sum >> CTSU_DIAG_AVERAGE_SHIFT_NUM);
 
-    /* if all checks passed to this point, return success */
-    return FSP_SUCCESS;
-}
+        /* Calculate thresholds */
+        upper_threshold_value = (uint16_t) ((CTSU_DIAG_SSCG_UPPER_VALUE *
+                                             (CTSU_DIAG_PERCENT_BASE +
+                                              CTSU_DIAG_SSCG_SELF_TEST_MARGIN_PCT)) /
+                                            CTSU_DIAG_PERCENT_BASE);
+        lower_threshold_value = (uint16_t) ((CTSU_DIAG_SSCG_LOWER_VALUE *
+                                             (CTSU_DIAG_PERCENT_BASE -
+                                              CTSU_DIAG_SSCG_SELF_TEST_MARGIN_PCT)) /
+                                            CTSU_DIAG_PERCENT_BASE);
 
-  #if BSP_MCU_GROUP_RL78G16
-static void ctsu_diag_dac_woTS_scan_start(void)
-{
-    uint8_t k;
-    uint8_t j;
-    uint16_t adc_value;
-
-    ADMK  = 1U;     /* Disable INTAD interrupt */
-    ADCEN = 1U;     /* Supply AD clock */
-    ADM0  = 0x00U;  /* Disable AD conversion and clear ADM0 register */
-    ADIF  = 0U;     /* Clear INTAD interrupt flag */
-
-    ///* The reset status of ADPC is analog input, so it's unnecessary to set. */
-
-    /* ADM0 = | ADCS | ADMD | FR2 | FR1 | FR0 | LV1 | LV0 | ADCE | G22 */
-    /*        | ADCS |  0   |  0  | FR1 | FR0 |  0  | LV0 | ADCE | G16 */
-    /* ADSC 0:disable conversion, 1:enable conversion
-       ADMD 0:select mode 1:scan mode
-       FR2/1/0,LV1/0 sampling clock division ratio setting
-       ADCE 0:disable comparator, 1: enable comparator
-       */
-    ADM0 = 0U;
-
-    /* RL78/G16 does not have AMD1 register */
-    /* ADM1 = | ADTMD1 | ADTMD0 | ADSCM |  0  |  0  |  0  | ADTRS1 | ADTRS0 | G22 */
-    /* ADTMD1/0 Software trigger mode
-       ADSCM    continuously conversion mode
-       ADTRS1/0 [no effect in software trigger mode](timer01 interrupt) */
-
-    /* ADM2 = | ADREFP1 | ADREFP0 | ADREFM |  0  | ADRCK | AWC |  0  | ADTYP | G22 */
-    /*        |    0    |    0    |    0   |  0  |   0   |  0  |  0  | ADTYP | G16 */
-    ADM2 = 0U;      /* AD resolution 10 bit */
-
-    /* RL78/G16 does not have ADUL ADLL register */
-
-    ADS = 0x0BU;    /* Select CTSU TSCAP voltage */
-
-    CTSUINIT = 1U;  /* Initializing CTSU controller and registers */
-
-    CTSUCR1 |= (CTSUCR1_CSW_Msk | CTSUCR1_PON_Msk);     /* CTSU power on */
-    CTSUCR1 &= ~(CTSUCR1_MD1_Msk | CTSUCR1_MD0_Msk);    /* Self single scan mode */
-
-    CTSUERRS |= CTSUERRS_DRV_Msk;                       /* Calibration setting 1 */
-    CTSUERRS  = (CTSUERRS & ~CTSUERRS_SPMD1_Msk) | CTSUERRS_SPMD0_Msk;  /* LDO off */
-
-    for (k = 0U; k < 8U; k++)
-    {
-        switch (k)
+        /* Range check */
+        if ((average_data <= lower_threshold_value) ||
+            (average_data >= upper_threshold_value))
         {
-            case 0U:
-                {
-                    /* SO[9:0] = 0b1000000000 */
-                    CTSUSO0 = (CTSUSO0 & 0xFC00U) | 0x0200U;
-
-                    /* R01 (15kohm) */
-                    CTSUERRS = (CTSUERRS & ~CTSU_LDO_RESISTOR_MASK) | CTSU_LDO_RESISTOR_1;
-                }
-                break;
-            case 1U:
-                {
-                    /* SO[9:0] = 0b0100000000 */
-                    CTSUSO0 = (CTSUSO0 & 0xFC00U) | 0x0100U;
-
-                    /* R02 (30kohm) */
-                    CTSUERRS = (CTSUERRS & ~CTSU_LDO_RESISTOR_MASK) | CTSU_LDO_RESISTOR_2;
-                }
-                break;
-            case 2U:
-                {
-                    /* SO[9:0] = 0b0010000000 */
-                    CTSUSO0 = (CTSUSO0 & 0xFC00U) | 0x0080U;
-
-                    /* R03 (60kohm) */
-                    CTSUERRS = (CTSUERRS & ~CTSU_LDO_RESISTOR_MASK) | CTSU_LDO_RESISTOR_3;
-                }
-                break;
-            case 3U:
-                {
-                    /* SO[9:0] = 0b0001110000 */
-                    CTSUSO0 = (CTSUSO0 & 0xFC00U) | 0x0070U;
-
-                    /* R03 (60kohm) */
-                    CTSUERRS = (CTSUERRS & ~CTSU_LDO_RESISTOR_MASK) | CTSU_LDO_RESISTOR_3;
-                }
-                break;
-            case 4U:
-                {
-                    /* SO[9:0] = 0b0001100000 */
-                    CTSUSO0 = (CTSUSO0 & 0xFC00U) | 0x0060U;
-
-                    /* R03 (60kohm) */
-                    CTSUERRS = (CTSUERRS & ~CTSU_LDO_RESISTOR_MASK) | CTSU_LDO_RESISTOR_3;
-                }
-                break;
-            case 5U:
-                {
-                    /* SO[9:0] = 0b0001010000 */
-                    CTSUSO0 = (CTSUSO0 & 0xFC00U) | 0x0050U;
-
-                    /* R03 (60kohm) */
-                    CTSUERRS = (CTSUERRS & ~CTSU_LDO_RESISTOR_MASK) | CTSU_LDO_RESISTOR_3;
-                }
-                break;
-            case 6U:
-                {
-                    /* SO[9:0] = 0b0000110000 */
-                    CTSUSO0 = (CTSUSO0 & 0xFC00U) | 0x0030U;
-
-                    /* R03 (60kohm) */
-                    CTSUERRS = (CTSUERRS & ~CTSU_LDO_RESISTOR_MASK) | CTSU_LDO_RESISTOR_3;
-                }
-                break;
-            case 7U:
-                {
-                    /* SO[9:0] = 0b0010001000 */
-                    CTSUSO0 = (CTSUSO0 & 0xFC00U) | 0x0088U;
-
-                    /* R03 (60kohm) */
-                    CTSUERRS = (CTSUERRS & ~CTSU_LDO_RESISTOR_MASK) | CTSU_LDO_RESISTOR_3;
-                }
-                break;
-            default:
-                break;
+            /* FAIL: Set diagnostic error */
+            g_ctsu_diag_info.test_result = FSP_ERR_CTSU_DIAG_SSCG;
         }
 
-        ADCE = 1U;
-        ctsu_delay(3500U);
-
-        adc_value = 0U;
-
-        for (j = 0U; j < 16U; j++)
-        {
-            /* Software trigger start scan */
-            ADCS = 1U;
-
-            /* Wait for conversion to complete */
-            while (1U == ADCS)
-            {
-            }
-
-            adc_value += (ADCR >> 6U);
-        }
-
-        adc_value >>= 2U;
-
-        /* Read A/D data then scan normal end */
-        g_ctsu_diag_info.dac_voltage_value[k] = (uint16_t)(((uint32_t)adc_value * CTSU_CFG_VCC_MV) / 4095UL);
-    }
-
-    /* ADC Close */
-    ADCEN = 0U; /* stop supply of AD clock */
-    ADIF  = 0U; /* clear INTAD interrupt flag */
-}
-
-static void ctsu_diag_dac_woTS_data_get(void)
-{
-    /* Do nothing */
-}
-
-static fsp_err_t ctsu_diag_dac_woTS_result(void)
-{
-    uint8_t  k;
-    uint16_t vdiff;
-
-    for (k = 0U; k < 8U; k++)
-    {
-        /* Voltage error between value of logical and measurement */
-        vdiff = (uint16_t)((uint32_t)(g_ctsu_diag_info.dac_voltage_value[k] * 100UL) / (uint32_t)dac_wots_table[k]);
-
-        if ((vdiff < CTSU_CFG_DIAG_DAC_LDIFF) ||
-            (vdiff > CTSU_CFG_DIAG_DAC_HDIFF))
-        {
-            return FSP_ERR_CTSU_DIAG_OUTPUT_VOLTAGE;
-        }
-    }
-
-    return FSP_SUCCESS;
-}
-
-  #else
-static void ctsu_diag_dac_initial_tuning (void)
-{
-    int32_t  diff          = 0;
-    uint32_t complete_flag = 0;
-    uint16_t ctsuso;
-
-    diff = (int32_t) g_ctsu_diag_info.correct_data - (int32_t) CTSU_DIAG_DAC_TARGET_VALUE;
-
-    ctsuso = g_ctsu_diag_info.ctsuwr.ctsuso0 & CTSU_TUNING_MAX;
-    if (0 < diff)
-    {
-        if (g_ctsu_diag_info.tuning_diff < 0)
-        {
-            if ((-diff) > g_ctsu_diag_info.tuning_diff)
-            {
-                ctsuso++;
-            }
-
-            complete_flag = 1;
-        }
-        else
-        {
-            if (CTSU_TUNING_MAX == ctsuso)
-            {
-                complete_flag = 1;
-            }
-            else
-            {
-                ctsuso++;
-                g_ctsu_diag_info.tuning_diff = diff;
-            }
-        }
-    }
-    else if (0 == diff)
-    {
-        complete_flag = 1;
-    }
-    else
-    {
-        if (g_ctsu_diag_info.tuning_diff > 0)
-        {
-            if ((-diff) > g_ctsu_diag_info.tuning_diff)
-            {
-                ctsuso--;
-            }
-
-            complete_flag = 1;
-        }
-        else
-        {
-            complete_flag = 1;
-        }
-    }
-
-    g_ctsu_diag_info.ctsuwr.ctsuso0 &= (uint16_t) (~CTSU_TUNING_MAX);
-    g_ctsu_diag_info.ctsuwr.ctsuso0 |= ctsuso;
-
-    if (CTSU_CFG_NUM_SUMULTI == complete_flag)
-    {
-        g_ctsu_diag_info.tuning_diff = 0;
-        g_ctsu_diag_info.so0_4uc_val = ctsuso;
-        g_ctsu_diag_info.dac_init    = 3;
-        g_ctsu_diag_info.tuning      = CTSU_TUNING_COMPLETE;
-        g_ctsu_diag_info.loop_count  = 0;
-        g_ctsu_diag_info.dac_cnt[0]  = g_ctsu_diag_info.correct_data;
+        /* Reset for next cycle */
+        g_ctsu_diag_info.measurement_sum   = 0;
+        g_ctsu_diag_info.measurement_count = 0;
+        g_ctsu_diag_info.test_count++;
     }
 }
 
-static void ctsu_diag_dac_scan_start (ctsu_instance_ctrl_t * const p_instance_ctrl)
+/*******************************************************************************************************************//**
+ * Initiates the measurement start process for Sensor Offset Diagnosis. Called within ctsu_diag_scan_start1().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
+static void ctsu_diag_dac_woTS_scan_start (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
-    uint8_t temp;
+    /* 80uA */
+    CTSUCR1 |= CTSUCR1_ATUNE1_Msk;
 
-    /* Set power on */
-    CTSUCR1 = ((CTSU_CFG_LOW_VOLTAGE_MODE << 2) | (CTSU_CSW_ON << 1) | CTSU_PON_ON);
-
-    /* Synchronous Noise Reduction Setting */
-    CTSUSDPRS = ((CTSU_SOFF_ON << 6) | (CTSU_PRMODE_62_PULSES << 4) | CTSU_PRRATIO_RECOMMEND);
-
-    /* High Pass Noise Reduction- ALWAYS 0x30 as per HW Manual */
-    CTSUDCLKC = ((CTSU_SSCNT << 4) | CTSU_SSMOD);
-
-    /* Sensor Stabilization- ALWAYS 0x10 as per HW Manual */
-    CTSUSST = (CTSU_SST_RECOMMEND);
-
-    /* Since CLK is rewritten by correction, set here. */
-    CTSUCR1 |= (uint8_t) (CTSU_CFG_PCLK_DIVISION << 4);
-
-    temp            = (uint8_t) (CTSUCR1 & ~(CTSU_CR1_MODIFY_BIT));
-    CTSUCR1 = (uint8_t) (temp | (p_instance_ctrl->ctsucr1 & CTSU_CR1_MODIFY_BIT) | CTSU_DAC_TEST_ATUNE1); // MD1, MD0, ATUNE1=1
-  #if BSP_FEATURE_CTSU_HAS_TXVSEL
-    CTSUCR0 =
-        (uint8_t) ((CTSUCR0 & ~(CTSU_TXVSEL)) | (p_instance_ctrl->p_ctsu_cfg->txvsel & CTSU_TXVSEL));
-  #endif
-
-    /* Write Channel setting */
-  #if (CTSU_CFG_DIAG_DAC_TS >= 0) && (CTSU_CFG_DIAG_DAC_TS < 8)
-    CTSUCHAC0 = 1 << CTSU_CFG_DIAG_DAC_TS;
-  #else
-    CTSUCHAC0 = 0;
-  #endif
-  #if (CTSU_CFG_DIAG_DAC_TS >= 8) && (CTSU_CFG_DIAG_DAC_TS < 16)
-    CTSUCHAC1 = 1 << (CTSU_CFG_DIAG_DAC_TS - 8);
-  #else
-    CTSUCHAC1 = 0;
-  #endif
-  #if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-  #if (CTSU_CFG_DIAG_DAC_TS >= 16) && (CTSU_CFG_DIAG_DAC_TS < 24)
-    CTSUCHAC2 = 1 << (CTSU_CFG_DIAG_DAC_TS - 16);
-  #else
-    CTSUCHAC2 = 0;
-  #endif
-  #endif
-  #if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 4)
-  #if (CTSU_CFG_DIAG_DAC_TS >= 24) && (CTSU_CFG_DIAG_DAC_TS < 32)
-    CTSUCHAC3 = 1 << (CTSU_CFG_DIAG_DAC_TS - 24);
-  #else
-    CTSUCHAC3 = 0;
-   #endif
-  #endif
-  #if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 5)
-  #if (CTSU_CFG_DIAG_DAC_TS >= 32)
-    CTSUCHAC4  = 1 << (CTSU_CFG_DIAG_DAC_TS - 32);
-  #else
-    CTSUCHAC4  = 0;
-   #endif
-  #endif
-    CTSUCHTRC0 = 0;
-    CTSUCHTRC1 = 0;
-   #if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 3)
-    CTSUCHTRC2 = 0;
-   #endif
-   #if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 4)
-    CTSUCHTRC3 = 0;
-   #endif
-   #if (BSP_FEATURE_CTSU_CTSUCHAC_REGISTER_COUNT >= 5)
-    CTSUCHTRC4 = 0;
-   #endif
-
-    g_ctsu_diag_info.ctsuwr.ctsussc = (uint16_t) (CTSU_SSDIV_1330 << 8);
-    g_ctsu_diag_info.ctsuwr.ctsuso1 = (uint16_t) ((CTSU_ICOG_RECOMMEND << 13) | (7 << 8) | CTSU_RICOA_RECOMMEND);
-
-    if (g_ctsu_diag_info.dac_init > 2)
+    if (g_ctsu_diag_info.test_count == 0)
     {
-        /* Apply DAC current */
-        if (0 == g_ctsu_diag_info.loop_count)
-        {
-            g_ctsu_diag_info.ctsuwr.ctsuso0 = (uint16_t) ((3 << 10) | g_ctsu_diag_info.so0_4uc_val);
-        }
-        else if (1 == g_ctsu_diag_info.loop_count)
-        {
-            g_ctsu_diag_info.ctsuwr.ctsuso0 =
-                (uint16_t) ((3 << 10) | (g_ctsu_diag_info.so0_4uc_val - CTSU_DIAG_DAC_1UC));
-        }
-        else if (2 == g_ctsu_diag_info.loop_count)
-        {
-            g_ctsu_diag_info.ctsuwr.ctsuso0 =
-                (uint16_t) ((3 << 10) | (g_ctsu_diag_info.so0_4uc_val - CTSU_DIAG_DAC_2UC));
-        }
-        else if (3 == g_ctsu_diag_info.loop_count)
-        {
-            g_ctsu_diag_info.ctsuwr.ctsuso0 =
-                (uint16_t) ((3 << 10) | (g_ctsu_diag_info.so0_4uc_val - CTSU_DIAG_DAC_4UC));
-        }
-        else if (4 == g_ctsu_diag_info.loop_count)
-        {
-            g_ctsu_diag_info.ctsuwr.ctsuso0 =
-                (uint16_t) ((3 << 10) | (g_ctsu_diag_info.so0_4uc_val - CTSU_DIAG_DAC_8UC));
-        }
-        else if (5 == g_ctsu_diag_info.loop_count)
-        {
-            g_ctsu_diag_info.ctsuwr.ctsuso0 =
-                (uint16_t) ((3 << 10) | (g_ctsu_diag_info.so0_4uc_val - CTSU_DIAG_DAC_16UC));
-        }
-        else
-        {
-        }
+        /* SO[9:0] = 0x200 (76.8uA) */
+        p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso0 = CTSU_DIAG_DAC_INIT_2;
+
+        /* 15kohm */
+        CTSUERRS = (CTSUERRS & ~(CTSUERRS_R02EN_Msk | CTSUERRS_R03EN_Msk)) | CTSUERRS_R01EN_Msk;
+    }
+    else if (g_ctsu_diag_info.test_count == 1)
+    {
+        /* SO[9:0] = 0x100 (38.4uA) */
+        p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso0 = CTSU_DIAG_DAC_INIT_1;
+
+        /* 15kohm */
+        CTSUERRS = (CTSUERRS & ~(CTSUERRS_R02EN_Msk | CTSUERRS_R03EN_Msk)) | CTSUERRS_R01EN_Msk;
+    }
+    else if (g_ctsu_diag_info.test_count <= 6)
+    {
+        /* SO[9:0] = 0x100 (38.4uA) */
+        /* SO[9:0] = 0x080 (19.2uA) */
+        /* SO[9:0] = 0x040 ( 9.6uA) */
+        /* SO[9:0] = 0x020 ( 4.8uA) */
+        /* SO[9:0] = 0x010 ( 2.4uA) */
+        /* Shift only SO[9:0] bits; SNUM field must remain fixed */
+        p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso0 = CTSU_DIAG_DAC_INIT_1 >>
+                                                                       (g_ctsu_diag_info.test_count - 2U);
+
+        /* 30kohm */
+        CTSUERRS = (CTSUERRS & ~(CTSUERRS_R01EN_Msk | CTSUERRS_R03EN_Msk)) | CTSUERRS_R02EN_Msk;
+    }
+    else if (g_ctsu_diag_info.test_count == 7)
+    {
+        /* SO[9:0] = 0x000 ( 0.0uA) */
+        p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso0 = CTSU_DIAG_DAC_INIT_0;
+
+        /* 30kohm */
+        CTSUERRS = (CTSUERRS & ~(CTSUERRS_R01EN_Msk | CTSUERRS_R03EN_Msk)) | CTSUERRS_R02EN_Msk;
+    }
+    else if (g_ctsu_diag_info.test_count == 8)
+    {
+        /* SO[9:0] = 0x00F (2.25uA) */
+        p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso0 = 0x00FU;
+
+        /* 30kohm */
+        CTSUERRS = (CTSUERRS & ~(CTSUERRS_R01EN_Msk | CTSUERRS_R03EN_Msk)) | CTSUERRS_R02EN_Msk;
     }
 
-    if (g_ctsu_diag_info.dac_init == 0)
-    {
-        g_ctsu_diag_info.dac_init       = 1;
-        g_ctsu_diag_info.so0_4uc_val    = 0;
-        g_ctsu_diag_info.tuning_diff    = 0;
-        g_ctsu_diag_info.ctsuwr.ctsuso0 = (3 << 10) + CTSU_DIAG_DAC_START_VALUE;
-    }
+    p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso0 |= (CTSU_DIAG_DAC_WOTS_SNUM << 10);
 }
 
-static void ctsu_diag_dac_data_get (void)
+/*******************************************************************************************************************//**
+ * Retrieves measurement data for Sensor Offset Diagnosis. Called within ctsu_diag_data_get1().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
+static void ctsu_diag_dac_woTS_data_get (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
+    uint16_t current_source_value;
+    uint16_t average_data;
+    uint16_t minimum_diff;
+
     ctsu_correction_calc_t calc;
+    calc.snum = CTSU_DIAG_DAC_WOTS_SNUM;
+    calc.sdpa = (uint16_t) ((p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso1 & CTSUSO1_SDPA_Msk) >> CTSUSO1_SDPA_Pos);
+    ctsu_correction_calc(&current_source_value, p_instance_ctrl->p_self_raw->sen, &calc);
 
-    calc.snum = (g_ctsu_diag_info.ctsuwr.ctsuso0 >> 10) & CTSU_SNUM_MAX;
+    g_ctsu_diag_info.measurement_sum   += current_source_value;
+    g_ctsu_diag_info.measurement_count += 1;
 
-    if (CTSU_DIAG_DAC == g_ctsu_diag_info.state)
+    if (CTSU_DIAG_AVERAGE_NUM <= g_ctsu_diag_info.measurement_count)
     {
-        calc.snum = 3;
-    }
+        average_data = (uint16_t) (g_ctsu_diag_info.measurement_sum >> CTSU_DIAG_AVERAGE_SHIFT_NUM);
 
-    calc.sdpa = (g_ctsu_diag_info.ctsuwr.ctsuso1 >> 8) & CTSU_SDPA_MAX;
-
-    /* Correction process */
-    ctsu_correction_calc(&g_ctsu_diag_info.correct_data, g_ctsu_diag_info.scanbuf.sen, &calc);
-
-    if (g_ctsu_diag_info.tuning == CTSU_TUNING_COMPLETE)
-    {
-        g_ctsu_diag_info.dac_cnt[g_ctsu_diag_info.loop_count] = g_ctsu_diag_info.correct_data;
-    }
-    else
-    {
-        ctsu_diag_dac_initial_tuning();
-    }
-}
-
-static fsp_err_t ctsu_diag_dac_result (void)
-{
-    uint8_t k;
-    if (g_ctsu_diag_info.tuning == CTSU_TUNING_COMPLETE)
-    {
-        for (k = 0; k < 6; k++)
+        switch (g_ctsu_diag_info.test_count)
         {
-            if ((g_ctsu_diag_info.dac_cnt[k] > dac_oscil_table[k][0]) ||
-                (g_ctsu_diag_info.dac_cnt[k] < dac_oscil_table[k][1]))
+            /* Save average_data without judgement because this is immediately
+             * after switching the resistance value or the first test of the lower/upper current source. */
+            case 0:
+            case 2:
             {
-                return FSP_ERR_CTSU_DIAG_DAC;
+                g_ctsu_diag_info.average_data_pre = average_data;
+                break;
+            }
+
+            case 8:
+            {
+                minimum_diff = g_ctsu_dac_wots_threshold_table[g_ctsu_diag_info.test_count];
+                if (g_ctsu_diag_info.average_data_pre <= (average_data + minimum_diff))
+                {
+                    g_ctsu_diag_info.test_result = FSP_ERR_CTSU_DIAG_DAC;
+                }
+                else
+                {
+                    g_ctsu_diag_info.average_data_pre = average_data;
+                }
+
+                break;
+            }
+
+            default:
+            {
+                minimum_diff = g_ctsu_dac_wots_threshold_table[g_ctsu_diag_info.test_count];
+                if (average_data <= (g_ctsu_diag_info.average_data_pre + minimum_diff))
+                {
+                    g_ctsu_diag_info.test_result = FSP_ERR_CTSU_DIAG_DAC;
+                }
+                else
+                {
+                    g_ctsu_diag_info.average_data_pre = average_data;
+                }
+
+                break;
             }
         }
-    }
 
-    /* if all checks passed to this point, return success */
-    return FSP_SUCCESS;
+        /* Reset for next cycle */
+        g_ctsu_diag_info.measurement_sum   = 0;
+        g_ctsu_diag_info.measurement_count = 0;
+        g_ctsu_diag_info.test_count++;
+    }
 }
-  #endif
 
  #endif
 #endif
@@ -8138,9 +7229,13 @@ static fsp_err_t ctsu_diag_dac_result (void)
 #if (BSP_FEATURE_CTSU_VERSION == 2)
  #if (CTSU_CFG_DIAG_SUPPORT_ENABLE == 1)
 
-/***********************************************************************************************************************
- * ctsu_diag_scan_start2
- ***********************************************************************************************************************/
+/*******************************************************************************************************************//**
+ * Starts the diagnostic measurement process. Called within R_CTSU_ScanStart().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ *
+ * @note This function is only supported by CTSU2.
+ **********************************************************************************************************************/
 static void ctsu_diag_scan_start2 (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
     fsp_err_t adc_err = FSP_SUCCESS;
@@ -8165,6 +7260,7 @@ static void ctsu_diag_scan_start2 (ctsu_instance_ctrl_t * const p_instance_ctrl)
     if (CTSU_DIAG_OUTPUT_VOLTAGE == g_ctsu_diag_info.state)
     {
         ctsu_diag_output_voltage_scan_start(p_instance_ctrl);
+        ctsu_diag_regi_restore2();
         if (FSP_SUCCESS == g_ctsu_diag_info.test_result)
         {
             if (0 == g_ctsu_diag_info.onetime_exec_flag)
@@ -8175,11 +7271,12 @@ static void ctsu_diag_scan_start2 (ctsu_instance_ctrl_t * const p_instance_ctrl)
             {
                 g_ctsu_diag_info.state = CTSU_DIAG_LOAD_RESISTANCE;
             }
+
+            ctsu_diag_regi_store2(p_instance_ctrl);
         }
         else
         {
             g_ctsu_diag_info.state = CTSU_DIAG_COMPLETE;
-            ctsu_diag_regi_restore2();
         }
     }
 
@@ -8219,9 +7316,17 @@ static void ctsu_diag_scan_start2 (ctsu_instance_ctrl_t * const p_instance_ctrl)
     }
 }
 
-/***********************************************************************************************************************
- * ctsu_diag_data_get2
- ***********************************************************************************************************************/
+/*******************************************************************************************************************//**
+ * Retrieves diagnostic measurement data. Called within R_CTSU_DataGet().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ *
+ * @retval  FSP_SUCCESS                    Diagnostic data successfully retrieved.
+ * @retval  FSP_ERR_CTSU_DIAG_NOT_YET      Diagnostic data collection is not yet completed.
+ * @retval  FSP_ERR_ABORTED                ADC usage is detected in the system.
+ *
+ * @note This function is only supported by CTSU2.
+ **********************************************************************************************************************/
 static fsp_err_t ctsu_diag_data_get2 (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
     fsp_err_t err;
@@ -8274,28 +7379,21 @@ static fsp_err_t ctsu_diag_data_get2 (ctsu_instance_ctrl_t * const p_instance_ct
     else if ((CTSU_DIAG_OVER_CURRENT == g_ctsu_diag_info.state) &&
              (CTSU_DIAG_OVER_CURRENT_TEST_NUM <= g_ctsu_diag_info.test_count))
     {
-        g_ctsu_diag_info.test_count = 0;
-        g_ctsu_diag_info.state      = CTSU_DIAG_LOAD_RESISTANCE;
+        g_ctsu_diag_info.test_count        = 0;
+        g_ctsu_diag_info.state             = CTSU_DIAG_LOAD_RESISTANCE;
+        g_ctsu_diag_info.onetime_exec_flag = 1;
     }
     else if ((CTSU_DIAG_LOAD_RESISTANCE == g_ctsu_diag_info.state) &&
              (CTSU_DIAG_LOAD_RESISTANCE_TEST_NUM <= g_ctsu_diag_info.test_count))
     {
         g_ctsu_diag_info.test_count = 0;
-        if (0 == g_ctsu_diag_info.onetime_exec_flag)
-        {
-            g_ctsu_diag_info.state = CTSU_DIAG_CURRENT_SOURCE;
-        }
-        else
-        {
-            g_ctsu_diag_info.state = CTSU_DIAG_SENSCLK;
-        }
+        g_ctsu_diag_info.state      = CTSU_DIAG_CURRENT_SOURCE;
     }
     else if ((CTSU_DIAG_CURRENT_SOURCE == g_ctsu_diag_info.state) &&
              (CTSU_DIAG_CURRENT_SOURCE_TEST_NUM <= g_ctsu_diag_info.test_count))
     {
-        g_ctsu_diag_info.test_count        = 0;
-        g_ctsu_diag_info.state             = CTSU_DIAG_SENSCLK;
-        g_ctsu_diag_info.onetime_exec_flag = 1;
+        g_ctsu_diag_info.test_count = 0;
+        g_ctsu_diag_info.state      = CTSU_DIAG_SENSCLK;
     }
     else if ((CTSU_DIAG_SENSCLK == g_ctsu_diag_info.state) &&
              (CTSU_DIAG_SENSCLK_TEST_NUM <= g_ctsu_diag_info.test_count))
@@ -8340,6 +7438,13 @@ static fsp_err_t ctsu_diag_data_get2 (ctsu_instance_ctrl_t * const p_instance_ct
     return err;
 }
 
+/*******************************************************************************************************************//**
+ * Saves current register values and configures common register settings for diagnosis.
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ *
+ * @note This function is only supported by CTSU2.
+ **********************************************************************************************************************/
 static void ctsu_diag_regi_store2 (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
     /* Store registers settings */
@@ -8381,7 +7486,6 @@ static void ctsu_diag_regi_store2 (ctsu_instance_ctrl_t * const p_instance_ctrl)
   #if (CTSU_CFG_AUTO_CORRECTION_ENABLE == 1)
     CTSUOPTL &= ~CTSUOPTL_CCOCFEN_Msk;
   #endif
-
     if ((CTSU_DIAG_OVER_VOLTAGE != g_ctsu_diag_info.state) &&
         (CTSU_DIAG_OVER_CURRENT != g_ctsu_diag_info.state) &&
         (CTSU_DIAG_CURRENT_SOURCE != g_ctsu_diag_info.state))
@@ -8390,7 +7494,13 @@ static void ctsu_diag_regi_store2 (ctsu_instance_ctrl_t * const p_instance_ctrl)
     }
 }
 
-/* This function must be called when the state is the same as that of ctsu_diag_regi_store2(). */
+/*******************************************************************************************************************//**
+ * Restores the register values previously saved by ctsu_diag_regi_store2().
+ *
+ * @pre This function must be called when the state is the same as that of ctsu_diag_regi_store2().
+ *
+ * @note This function is only supported by CTSU2.
+ **********************************************************************************************************************/
 static void ctsu_diag_regi_restore2 (void)
 {
     /* register restore */
@@ -8412,6 +7522,12 @@ static void ctsu_diag_regi_restore2 (void)
   #endif
 }
 
+/*******************************************************************************************************************//**
+ * Checks for ADC module usage in the system prior to diagnosis.
+ *
+ * @retval FSP_SUCCESS                     ADC usage is not detected.
+ * @retval FSP_ERR_ALREADY_OPEN            ADC usage is detected.
+ **********************************************************************************************************************/
 static fsp_err_t ctsu_diag_adc_open_check (void)
 {
     /* Check the register if hardware trigger is set or if conversion is in progress. */
@@ -8427,6 +7543,14 @@ static fsp_err_t ctsu_diag_adc_open_check (void)
     return FSP_SUCCESS;
 }
 
+/*******************************************************************************************************************//**
+ * Initiates the Output Voltage Diagnosis process using ADC measurement. Called within ctsu_diag_scan_start2().
+ *
+ * This function performs diagnosis using ADC measurement instead of CTSU measurement. Since the diagnosis
+ * completes within this function, subsequent measurement and data retrieval steps are not executed.
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
 static void ctsu_diag_output_voltage_scan_start (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
     /* Initialize local variable */
@@ -8542,13 +7666,6 @@ static void ctsu_diag_output_voltage_scan_start (ctsu_instance_ctrl_t * const p_
         /* 4. Measure TSCAP Voltage */
         ctsu_diag_adc_measure_average(ADC_CHANNEL_TSCAP_VOLT, &output_voltage_value);
 
-  #if (CTSU_DIAGNOSIS_DEBUG_ENABLE == 1)
-        g_ctsu_diag_info.debug_buffer[g_ctsu_diag_info.buffer_index++] =
-            (uint8_t) (output_voltage_value & CTSU_DIAG_DEBUG_8BIT_MASK);
-        g_ctsu_diag_info.debug_buffer[g_ctsu_diag_info.buffer_index++] =
-            (uint8_t) ((output_voltage_value >> CTSU_DIAG_DEBUG_HIGH_8BIT_SHIFT) & CTSU_DIAG_DEBUG_8BIT_MASK);
-  #endif
-
         /* 5. Compare and process result */
         if ((output_voltage_value <= lower_threshold_value) || (output_voltage_value >= upper_threshold_value))
         {
@@ -8568,8 +7685,26 @@ static void ctsu_diag_output_voltage_scan_start (ctsu_instance_ctrl_t * const p_
     g_ctsu_diag_info.test_count = 0;
 }
 
-/* Performs repeated ADC measurements (for RL78/G23, RL78/G22, RL78/L23) or a single averaged ADC measurement
-   (for RL78/F25, RL78/F22) and calculates the final average value */
+/*******************************************************************************************************************//**
+ * Measures the Internal Reference Voltage (VREF) or TSCAP Voltage.
+ *
+ * The implementation varies depending on the ADC module used (R_ADC or R_ADC_D). This function performs repeated
+ * ADC measurements (for R_ADC_D module) or a single averaged ADC measurement (for R_ADC module) and calculates
+ * the final average value.
+ *
+ * @param[in]  channel                     ADC channel number:
+ *                                         - ADC_CHANNEL_VOLT: Internal Reference Voltage (VREF) measurement.
+ *                                         - CTSU_ADC_VOLTAGE_MEASUREMENT_CHANNEL: TSCAP Voltage measurement.
+ * @param[out] adc_measured_value          Pointer to store the average measured value in ADC counts.
+ *
+ * @retval FSP_SUCCESS                     Successfully completed.
+ * @retval FSP_ERR_ALREADY_OPEN            ADC module is already open. (Only when parameter checking is enabled).
+ * @retval FSP_ERR_INVALID_HW_CONDITION    Hardware condition does not match. (Only when parameter checking is enabled).
+ * @retval FSP_ERR_IRQ_BSP_DISABLED        Callback is provided but interrupts are disabled.
+ *                                         (Only when parameter checking is enabled).
+ * @retval FSP_ERR_IP_CHANNEL_NOT_PRESENT  The specified ADC module does not exist.
+ *                                         (Only when parameter checking is enabled).
+ **********************************************************************************************************************/
 static void ctsu_diag_adc_measure_average (uint16_t channel, uint16_t *adc_measured_value)
 {
 #if defined(BSP_MCU_GROUP_RL78G23) || defined(BSP_MCU_GROUP_RL78G22) || defined(BSP_MCU_GROUP_RL78L23)
@@ -8655,22 +7790,19 @@ static void ctsu_diag_adc_measure_average (uint16_t channel, uint16_t *adc_measu
     ADCEN = 0;
 }
 
-/**
- * Description: Calculates the TSCAP output voltage threshold (upper or lower)
- *              based on the measured ADC value of the Internal VREF.
- *              This function computes either the upper or lower threshold value.
+/*******************************************************************************************************************//**
+ * Calculates the TSCAP output voltage threshold based on the measured Internal Reference Voltage (VREF).
  *
- * Parameter: threshold_type : Specify which threshold to calculate
- *                  - true  : upper threshold
- *                  - false : lower threshold
- * Parameter: internal_vref_value : The measured internal reference voltage in ADC counts
+ * This function computes either the upper or lower threshold value depending on the specified threshold type.
  *
- * Return: The calculated threshold value (upper or lower threshold).
+ * @param[in]  threshold_type              Specifies which threshold to calculate:
+ *                                         - true:  Upper threshold.
+ *                                         - false: Lower threshold.
+ * @param[in]  internal_vref_value         Average measured value of the Internal Reference Voltage (VREF)
+ *                                         in ADC counts.
  *
- * Example usage:
- *   uint16_t upper_threshold_value = ctsu_diag_calc_threshold_output_voltage(true, internal_vref_value);
- *   uint16_t lower_threshold_value = ctsu_diag_calc_threshold_output_voltage(false, internal_vref_value);
- */
+ * @return     The calculated threshold value (upper threshold or lower threshold).
+ **********************************************************************************************************************/
 static uint16_t ctsu_diag_calc_threshold_output_voltage (bool threshold_type, uint16_t internal_vref_value)
 {
     /* Initialize local variable */
@@ -8711,6 +7843,11 @@ static uint16_t ctsu_diag_calc_threshold_output_voltage (bool threshold_type, ui
     return (uint16_t) (threshold);
 }
 
+/*******************************************************************************************************************//**
+ * Initiates the measurement start process for Over Voltage Detection Diagnosis. Called within ctsu_diag_scan_start2().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
 static void ctsu_diag_over_voltage_scan_start (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
     /* Initialize local variable */
@@ -8739,12 +7876,24 @@ static void ctsu_diag_over_voltage_scan_start (ctsu_instance_ctrl_t * const p_in
         offset_current_value | (CTSU_SNUM_RECOMMEND << 10);
 }
 
+/*******************************************************************************************************************//**
+ * Increments the test count for Over Voltage Detection Diagnosis. Called within ctsu_diag_data_get2().
+ *
+ * This function follows the standardized diagnostic format. It manages the diagnostic sequence by updating
+ * the test count, while the actual verification of CTSUSR.ICOMP0 (Over-Voltage Detection Flag) under normal
+ * and over-voltage conditions is performed within the measurement end interrupt handler.
+ **********************************************************************************************************************/
 static void ctsu_diag_over_voltage_data_get (void)
 {
     /* Increment test count */
     g_ctsu_diag_info.test_count++;
 }
 
+/*******************************************************************************************************************//**
+ * Initiates the measurement start process for Over Current Detection Diagnosis. Called within ctsu_diag_scan_start2().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
 static void ctsu_diag_over_current_scan_start (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
     /* Initialize local variable */
@@ -8775,12 +7924,24 @@ static void ctsu_diag_over_current_scan_start (ctsu_instance_ctrl_t * const p_in
         (CTSU_DIAG_OFFSET_CURRENT_0UA | (CTSU_SNUM_RECOMMEND << 10) | ((uint32_t) sdpa_value << 24));
 }
 
+/*******************************************************************************************************************//**
+ * Increments the test count for Over Current Detection Diagnosis. Called within ctsu_diag_data_get2().
+ *
+ * This function follows the standardized diagnostic format. It manages the diagnostic sequence by updating
+ * the test count, while the actual verification of CTSUSR.ICOMP1 (CTSU Sense Current Error Monitor) under normal
+ * and over-current conditions is performed within the measurement end interrupt handler.
+ **********************************************************************************************************************/
 static void ctsu_diag_over_current_data_get (void)
 {
     /* Increment test count */
     g_ctsu_diag_info.test_count++;
 }
 
+/*******************************************************************************************************************//**
+ * Initiates the measurement start process for Load Resistance Diagnosis. Called within ctsu_diag_scan_start2().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
 static void ctsu_diag_load_resistance_scan_start (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
     /* Test case configuration */
@@ -8849,6 +8010,11 @@ static void ctsu_diag_load_resistance_scan_start (ctsu_instance_ctrl_t * const p
     }
 }
 
+/*******************************************************************************************************************//**
+ * Retrieves measurement data for Load Resistance Diagnosis. Called within ctsu_diag_data_get2().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
 static void ctsu_diag_load_resistance_data_get (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
     /* Initialize local variable */
@@ -8874,13 +8040,6 @@ static void ctsu_diag_load_resistance_data_get (ctsu_instance_ctrl_t * const p_i
         /* 1. Calculate the average value */
         load_resistance_value = (uint16_t) (g_ctsu_diag_info.measurement_sum >> CTSU_DIAG_AVERAGE_SHIFT_NUM);
 
-  #if (CTSU_DIAGNOSIS_DEBUG_ENABLE == 1)
-        g_ctsu_diag_info.debug_buffer[g_ctsu_diag_info.buffer_index++] =
-            (uint8_t) (load_resistance_value & CTSU_DIAG_DEBUG_8BIT_MASK);
-        g_ctsu_diag_info.debug_buffer[g_ctsu_diag_info.buffer_index++] =
-            (uint8_t) ((load_resistance_value >> CTSU_DIAG_DEBUG_HIGH_8BIT_SHIFT) & CTSU_DIAG_DEBUG_8BIT_MASK);
-  #endif
-
         /* 2. Store the first measurement value */
         if (0 == g_ctsu_diag_info.test_count)
         {
@@ -8888,7 +8047,7 @@ static void ctsu_diag_load_resistance_data_get (ctsu_instance_ctrl_t * const p_i
         }
 
         /* 3. Calculate thresholds */
-        if (4 == g_ctsu_diag_info.test_count) /* TEST5: For IDLE current test */
+        if (4 == g_ctsu_diag_info.test_count) // TEST5: For IDLE current test
         {
             upper_threshold_value = (uint16_t) ((CTSU_DIAG_IDLE_CURRENT_THEORETICAL_COUNT_VALUE *
                                                  (CTSU_DIAG_PERCENT_BASE +
@@ -8904,7 +8063,7 @@ static void ctsu_diag_load_resistance_data_get (ctsu_instance_ctrl_t * const p_i
                                                   CTSU_DIAG_IDLE_CURRENT_SPEC_MARGIN_PCT)) /
                                                 (CTSU_DIAG_PERCENT_BASE * CTSU_DIAG_PERCENT_BASE));
         }
-        else                           /* TEST1 through TEST4: For load resistance test */
+        else                           // TEST1 through TEST4: For load resistance test
         {
             theoretical_value_variation =
                 (uint32_t) ((CTSU_DIAG_LOAD_RESISTANCE_THEORETICAL_COUNT_VALUE <<
@@ -8945,91 +8104,120 @@ static void ctsu_diag_load_resistance_data_get (ctsu_instance_ctrl_t * const p_i
     /* Wait for enough samples, exit function */
 }
 
+/*******************************************************************************************************************//**
+ * Initiates the measurement start process for Current Offset Diagnosis. Called within ctsu_diag_scan_start2().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
 static void ctsu_diag_current_source_scan_start (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
+    uint16_t offsetdac_value = 0;
+
     /* DAC initial setting */
     CTSUDBGR1 |= CTSUCALIB_DACMSEL_Msk;
     CTSUDBGR1 |= CTSUCALIB_DACCARRY_Msk;
 
-    /* LDO Nch setting (20uAmode) */
+    /* Prepare resistance setting */
     CTSUCRAH  = (CTSUCRAH & ~CTSUCRA_LOAD_Msk) | 1 << CTSUCRA_LOAD_Pos;
     CTSUCRAH |= CTSUCRA_LOAD_Msk;
-    CTSUCRAL &= ~CTSUCRA_ATUNE1_Msk;
-    CTSUCRAH |= CTSUCRA_ATUNE2_Msk;
 
-    /* TEST1 through TEST8 */
-    if (g_ctsu_diag_info.test_count <= 7)
+    /* Initialize offsetDac */
+    CTSUSO0 = CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_SELECT;
+    CTSUSO0 = CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_SELECT;
+    CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_SELECT;
+    CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_SELECT;
+
+    /* Initialize CTSUSO SO bits for WR interrupt */
+    p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso = 0x00 | (CTSU_SNUM_RECOMMEND << 10);
+
+    /* TEST1 through TEST9 : Upper Current Unit High Unit Setting */
+    if (g_ctsu_diag_info.test_count <= 8)
     {
-        /* Upper Current source setting (10uA) */
-        CTSUSO0 = CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_SELECT;
-        CTSUSO0 = CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_SELECT;
-        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_SELECT | (1 << g_ctsu_diag_info.test_count);
-        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_SELECT;
+        /* Resistance setting (7.5k ohm) */
+        CTSUCRAL |= CTSUCRA_ATUNE1_Msk;
+        CTSUCRAH |= CTSUCRA_ATUNE2_Msk;
 
-        /* Setting time of measurement */
-        p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso = (CTSU_SNUM_RECOMMEND << 10) |
-                                                                      CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_SELECT;
+        /* Upper current source setting (160 - 10 * (test_count)) uA */
+        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_SELECT | CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_DATA_MAX;
+        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_SELECT |
+                  (CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_DATA_MAX >> (g_ctsu_diag_info.test_count));
     }
-    /* TEST9 through TEST16 */
-    else if (g_ctsu_diag_info.test_count <= 15)
+    else if (g_ctsu_diag_info.test_count <= 13)
     {
-        /* Upper Current source setting (10uA) */
-        CTSUSO0 = CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_SELECT;
-        CTSUSO0 = CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_SELECT;
-        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_SELECT;
-        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_SELECT | (1 << (g_ctsu_diag_info.test_count - 8));
+        /* TEST10 through TEST14 : Resistance setting (15k ohm) */
+        CTSUCRAL &= ~CTSUCRA_ATUNE1_Msk;
+        CTSUCRAH &= ~CTSUCRA_ATUNE2_Msk;
 
-        p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso = (CTSU_SNUM_RECOMMEND << 10) |
-                                                                      (CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_SELECT |
-                                                                       (1 << (g_ctsu_diag_info.test_count - 8)));
+        /* Upper current source setting (160 - 10 * (test_count - 1)) uA */
+        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_SELECT |
+                  (CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_DATA_MAX >> (g_ctsu_diag_info.test_count - 9));
     }
-    /* TEST17 */
-    else if (16 == g_ctsu_diag_info.test_count)
+    else if (g_ctsu_diag_info.test_count <= 16)
     {
-        /* Lower Current source setting (1.25uA) */
-        CTSUSO0 = CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_SELECT | CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_DATA_MAX;
-        CTSUSO0 = CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_SELECT | CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_DATA_MAX;
-        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_SELECT;
-        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_SELECT;
+        /* TEST15 through TEST17 : Resistance setting (30k ohm) */
+        CTSUCRAL |= CTSUCRA_ATUNE1_Msk;
+        CTSUCRAH &= ~CTSUCRA_ATUNE2_Msk;
 
-        p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso = (CTSU_SNUM_RECOMMEND << 10) |
-                                                                      CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_SELECT;
+        /* Upper current source setting (160 - 10 * (test_count - 2)) uA */
+       CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_SELECT |
+                 (CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_DATA_MAX >> (g_ctsu_diag_info.test_count - 10));
     }
-    /* TEST18 through TEST25 */
-    else if (g_ctsu_diag_info.test_count <= 24)
+    else if (g_ctsu_diag_info.test_count <= 19)
     {
-        /* Lower Current source setting (1.25uA) */
-        CTSUSO0 = CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_SELECT |
-                  (CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_DATA_MAX & ~(1 << (g_ctsu_diag_info.test_count - 17)));
-        CTSUSO0 = CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_SELECT | CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_DATA_MAX;
-        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_SELECT;
-        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_SELECT;
+        /* TEST18 through TEST20 : Resistance setting (60k ohm) */
+        CTSUCRAL &= ~CTSUCRA_ATUNE1_Msk;
+        CTSUCRAH |= CTSUCRA_ATUNE2_Msk;
 
-        p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso = (CTSU_SNUM_RECOMMEND << 10) |
-                                                                      CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_SELECT;
+        /* Upper current source setting (160 - 10 * (test_count - 3)) uA */
+        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_SELECT |
+                  (CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_DATA_MAX >> (g_ctsu_diag_info.test_count - 11));
     }
-    /* TEST26 through TEST27 */
+    /* TEST21 through TEST22 : Lower Current Unit High Unit Setting */
+    else if (g_ctsu_diag_info.test_count <= 21)
+    {
+        /* Resistance setting (60k ohm) */
+        CTSUCRAL &= ~CTSUCRA_ATUNE1_Msk;
+        CTSUCRAH |= CTSUCRA_ATUNE2_Msk;
+
+        /* Upper current source setting (10uA) */
+        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_SELECT | 0x01;
+
+        /* Lower current high unit setting (12.5 - 1.25 * (test_count - 20))uA */
+        CTSUSO0 = CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_SELECT |
+                  (CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_DATA_MAX >> (g_ctsu_diag_info.test_count - 20));
+        offsetdac_value = CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_SELECT | CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_DATA_MAX;
+
+        p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso = offsetdac_value | (CTSU_SNUM_RECOMMEND << 10);
+    }
+    /* TEST23 through TEST30 : Lower Current Unit Low Unit Setting */
     else
     {
-        /* Lower Current source setting (1.25uA) */
-        CTSUSO0 = CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_SELECT | CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_DATA_MAX;
-        CTSUSO0 = CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_SELECT |
-                  (CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_DATA_MAX & ~(1 << (g_ctsu_diag_info.test_count - 25)));
-        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_SELECT;
-        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_SELECT;
+        /* Resistance setting (60k ohm) */
+        CTSUCRAL &= ~CTSUCRA_ATUNE1_Msk;
+        CTSUCRAH |= CTSUCRA_ATUNE2_Msk;
 
-        p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso = (CTSU_SNUM_RECOMMEND << 10) |
-                                                                      CTSU_DIAG_DAC_UPPER_CURRENT_HIGH_UNIT_SELECT;
+        /* Upper current source setting (10uA) */
+        CTSUSO0 = CTSU_DIAG_DAC_UPPER_CURRENT_LOW_UNIT_SELECT | 0x01;
+
+        /* Lower current low unit setting 1.25 * (test_count - 16) */
+        offsetdac_value = CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_SELECT |
+                          (CTSU_DIAG_DAC_LOWER_CURRENT_LOW_UNIT_DATA_MAX >> (g_ctsu_diag_info.test_count - 22));
+        CTSUSO0 = CTSU_DIAG_DAC_LOWER_CURRENT_HIGH_UNIT_SELECT;
+
+        p_instance_ctrl->p_ctsuwr[p_instance_ctrl->wr_index].ctsuso = offsetdac_value | (CTSU_SNUM_RECOMMEND << 10);
     }
 }
 
+/*******************************************************************************************************************//**
+ * Retrieves measurement data for Current Offset Diagnosis. Called within ctsu_diag_data_get2().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
 static void ctsu_diag_current_source_data_get (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
     uint16_t current_source_value;
     uint16_t average_data;
-    uint16_t current_source_diff_value = 0;
-    uint16_t upper_threshold_value;
-    uint16_t lower_threshold_value;
+    uint16_t minimum_diff;
 
     ctsu_correction_calc_t calc;
     calc.snum  = CTSU_SNUM_RECOMMEND;
@@ -9044,75 +8232,76 @@ static void ctsu_diag_current_source_data_get (ctsu_instance_ctrl_t * const p_in
     {
         average_data = (uint16_t) (g_ctsu_diag_info.measurement_sum >> CTSU_DIAG_AVERAGE_SHIFT_NUM);
 
-  #if (CTSU_DIAGNOSIS_DEBUG_ENABLE == 1)
-        g_ctsu_diag_info.debug_buffer[g_ctsu_diag_info.buffer_index++] =
-            (uint8_t) (average_data & CTSU_DIAG_DEBUG_8BIT_MASK);
-        g_ctsu_diag_info.debug_buffer[g_ctsu_diag_info.buffer_index++] =
-            (uint8_t) ((average_data >> CTSU_DIAG_DEBUG_HIGH_8BIT_SHIFT) & CTSU_DIAG_DEBUG_8BIT_MASK);
-  #endif
-
-        /* Upper current source test */
-        if (15 >= g_ctsu_diag_info.test_count)
+        /* Calculate Incremental Expected Value */
+        if (g_ctsu_diag_info.test_count <= 8)
         {
-            if (g_ctsu_diag_info.load_resistance > average_data)
-            {
-                current_source_diff_value = g_ctsu_diag_info.load_resistance - average_data;
-            }
-
-            upper_threshold_value = (uint16_t) ((CTSU_DIAG_UPPER_CURRENT_SOURCE_DIFF_VALUE *
-                                                 (CTSU_DIAG_PERCENT_BASE +
-                                                  CTSU_DIAG_UPPER_CURRENT_SOURCE_SELF_TEST_MARGIN_PCT) *
-                                                 (CTSU_DIAG_PERCENT_BASE +
-                                                  CTSU_DIAG_UPPER_CURRENT_SOURCE_SPEC_MARGIN_PCT)) /
-                                                (CTSU_DIAG_PERCENT_BASE * CTSU_DIAG_PERCENT_BASE));
-            lower_threshold_value = (uint16_t) ((CTSU_DIAG_UPPER_CURRENT_SOURCE_DIFF_VALUE *
-                                                 (CTSU_DIAG_PERCENT_BASE -
-                                                  CTSU_DIAG_UPPER_CURRENT_SOURCE_SELF_TEST_MARGIN_PCT) *
-                                                 (CTSU_DIAG_PERCENT_BASE -
-                                                  CTSU_DIAG_UPPER_CURRENT_SOURCE_SPEC_MARGIN_PCT)) /
-                                                (CTSU_DIAG_PERCENT_BASE * CTSU_DIAG_PERCENT_BASE));
+            minimum_diff =
+                (uint16_t) ((CTSU_DIAG_THEORETICAL_DIFF_VALUE1 * CTSU_DIAG_MEASUREMENT_ERROR_RATE) /
+                            CTSU_DIAG_PERCENT_BASE);
         }
-        else if (16 == g_ctsu_diag_info.test_count)
+        else if (g_ctsu_diag_info.test_count <= 13)
         {
-            g_ctsu_diag_info.average_data_pre = average_data;
+            minimum_diff =
+                (uint16_t) ((CTSU_DIAG_THEORETICAL_DIFF_VALUE2 * CTSU_DIAG_MEASUREMENT_ERROR_RATE) /
+                            CTSU_DIAG_PERCENT_BASE);
         }
-        /* Lower current source test */
+        else if (g_ctsu_diag_info.test_count <= 16)
+        {
+            minimum_diff =
+                (uint16_t) ((CTSU_DIAG_THEORETICAL_DIFF_VALUE3 * CTSU_DIAG_MEASUREMENT_ERROR_RATE) /
+                            CTSU_DIAG_PERCENT_BASE);
+        }
+        else if (g_ctsu_diag_info.test_count <= 19)
+        {
+            minimum_diff =
+                (uint16_t) ((CTSU_DIAG_THEORETICAL_DIFF_VALUE4 * CTSU_DIAG_MEASUREMENT_ERROR_RATE) /
+                            CTSU_DIAG_PERCENT_BASE);
+        }
         else
         {
-            if (average_data > g_ctsu_diag_info.average_data_pre)
-            {
-                current_source_diff_value = average_data - g_ctsu_diag_info.average_data_pre;
-            }
-
-            upper_threshold_value = (uint16_t) ((CTSU_DIAG_LOWER_CURRENT_SOURCE_DIFF_VALUE *
-                                                 (CTSU_DIAG_PERCENT_BASE +
-                                                  CTSU_DIAG_LOWER_CURRENT_SOURCE_SELF_TEST_MARGIN_PCT) *
-                                                 (CTSU_DIAG_PERCENT_BASE +
-                                                  CTSU_DIAG_LOWER_CURRENT_SOURCE_SPEC_MARGIN_PCT)) /
-                                                (CTSU_DIAG_PERCENT_BASE * CTSU_DIAG_PERCENT_BASE));
-            lower_threshold_value = (uint16_t) ((CTSU_DIAG_LOWER_CURRENT_SOURCE_DIFF_VALUE *
-                                                 (CTSU_DIAG_PERCENT_BASE -
-                                                  CTSU_DIAG_LOWER_CURRENT_SOURCE_SELF_TEST_MARGIN_PCT) *
-                                                 (CTSU_DIAG_PERCENT_BASE -
-                                                  CTSU_DIAG_LOWER_CURRENT_SOURCE_SPEC_MARGIN_PCT)) /
-                                                (CTSU_DIAG_PERCENT_BASE * CTSU_DIAG_PERCENT_BASE));
+            minimum_diff =
+                (uint16_t) ((CTSU_DIAG_THEORETICAL_DIFF_VALUE5 * CTSU_DIAG_MEASUREMENT_ERROR_RATE) /
+                            CTSU_DIAG_PERCENT_BASE);
         }
 
-        if (16 != g_ctsu_diag_info.test_count)
+        switch (g_ctsu_diag_info.test_count)
         {
-            if ((current_source_diff_value <= lower_threshold_value) ||
-                (current_source_diff_value >= upper_threshold_value))
+            /* Save average_data without judgement because this is immediately
+             * after switching the resistance value or the first test of the lower/upper current source. */
+            case 0:
+            case 9:
+            case 14:
+            case 17:
+            case 20:
             {
-                g_ctsu_diag_info.test_result = FSP_ERR_CTSU_DIAG_CURRENT_SOURCE;
+                g_ctsu_diag_info.average_data_pre = average_data;
+                break;
+            }
+
+            default:
+            {
+                if (average_data <= (g_ctsu_diag_info.average_data_pre + minimum_diff))
+                {
+                    g_ctsu_diag_info.test_result = FSP_ERR_CTSU_DIAG_CURRENT_SOURCE;
+                }
+                else
+                {
+                    g_ctsu_diag_info.average_data_pre = average_data;
+                }
+
+                break;
             }
         }
 
-        g_ctsu_diag_info.test_count       += 1;
+        g_ctsu_diag_info.test_count++;
         g_ctsu_diag_info.measurement_count = 0;
         g_ctsu_diag_info.measurement_sum   = 0;
     }
 }
 
+/*******************************************************************************************************************//**
+ * Initiates the measurement start process for SENSCLK Frequency Diagnosis. Called within ctsu_diag_scan_start2().
+ **********************************************************************************************************************/
 static void ctsu_diag_sensclk_gain_scan_start (void)
 {
     /* Pre-configuration for diagnosis */
@@ -9122,6 +8311,11 @@ static void ctsu_diag_sensclk_gain_scan_start (void)
     ctsu_diag_cco_gain_config_test();
 }
 
+/*******************************************************************************************************************//**
+ * Retrieves measurement data for SENSCLK Frequency Diagnosis. Called within ctsu_diag_data_get2().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
 static void ctsu_diag_sensclk_gain_data_get (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
     /* Initialize local variable */
@@ -9139,13 +8333,6 @@ static void ctsu_diag_sensclk_gain_data_get (ctsu_instance_ctrl_t * const p_inst
     {
         /* 1. Calculate the average value */
         average_data = (uint16_t) (g_ctsu_diag_info.measurement_sum >> CTSU_DIAG_AVERAGE_SHIFT_NUM);
-
-  #if (CTSU_DIAGNOSIS_DEBUG_ENABLE == 1)
-        g_ctsu_diag_info.debug_buffer[g_ctsu_diag_info.buffer_index++] =
-            (uint8_t) (average_data & CTSU_DIAG_DEBUG_8BIT_MASK);
-        g_ctsu_diag_info.debug_buffer[g_ctsu_diag_info.buffer_index++] =
-            (uint8_t) ((average_data >> CTSU_DIAG_DEBUG_HIGH_8BIT_SHIFT) & CTSU_DIAG_DEBUG_8BIT_MASK);
-  #endif
 
         if (0 != g_ctsu_diag_info.test_count)
         {
@@ -9190,6 +8377,11 @@ static void ctsu_diag_sensclk_gain_data_get (ctsu_instance_ctrl_t * const p_inst
     /* Wait for enough samples, exit function */
 }
 
+/*******************************************************************************************************************//**
+ * Configures CCODAC current sources for SENSCLK Frequency Diagnosis or SUCLK Frequency Diagnosis (with DWA).
+ *
+ * This function cumulatively turns on the CCODAC current source units from 1 to 12 to diagnose oscillation stability.
+ **********************************************************************************************************************/
 static void ctsu_diag_cco_gain_config_test (void)
 {
     /* Test case configuration */
@@ -9251,6 +8443,9 @@ static void ctsu_diag_cco_gain_config_test (void)
     CTSUCRAH |= CTSUCRA_SDPSEL_Msk;
 }
 
+/*******************************************************************************************************************//**
+ * Initiates the measurement start process for SUCLK Frequency Diagnosis. Called within ctsu_diag_scan_start2().
+ **********************************************************************************************************************/
 static void ctsu_diag_suclk_gain_scan_start (void)
 {
     if (11 >= g_ctsu_diag_info.test_count)
@@ -9266,6 +8461,11 @@ static void ctsu_diag_suclk_gain_scan_start (void)
     }
 }
 
+/*******************************************************************************************************************//**
+ * Retrieves measurement data for SUCLK Frequency Diagnosis. Called within ctsu_diag_data_get2().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
 static void ctsu_diag_suclk_gain_data_get (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
     uint16_t average_data;
@@ -9279,13 +8479,6 @@ static void ctsu_diag_suclk_gain_data_get (ctsu_instance_ctrl_t * const p_instan
     if (CTSU_DIAG_AVERAGE_NUM <= g_ctsu_diag_info.measurement_count)
     {
         average_data = (uint16_t) (g_ctsu_diag_info.measurement_sum >> CTSU_DIAG_AVERAGE_SHIFT_NUM);
-
-  #if (CTSU_DIAGNOSIS_DEBUG_ENABLE == 1)
-        g_ctsu_diag_info.debug_buffer[g_ctsu_diag_info.buffer_index++] =
-            (uint8_t) (average_data & CTSU_DIAG_DEBUG_8BIT_MASK);
-        g_ctsu_diag_info.debug_buffer[g_ctsu_diag_info.buffer_index++] =
-            (uint8_t) ((average_data >> CTSU_DIAG_DEBUG_HIGH_8BIT_SHIFT) & CTSU_DIAG_DEBUG_8BIT_MASK);
-  #endif
 
         if (0 == g_ctsu_diag_info.test_count)
         {
@@ -9337,6 +8530,11 @@ static void ctsu_diag_suclk_gain_data_get (ctsu_instance_ctrl_t * const p_instan
     }
 }
 
+/*******************************************************************************************************************//**
+ * Configures CCODAC current sources for SUCLK Frequency Diagnosis (without DWA).
+ *
+ * This function individually turns on each CCODAC current source unit to diagnose stuck-at faults.
+ **********************************************************************************************************************/
 static void ctsu_diag_suclk_gain_config_test (void)
 {
     /* TEST13 through TEST18 */
@@ -9355,6 +8553,9 @@ static void ctsu_diag_suclk_gain_config_test (void)
     }
 }
 
+/*******************************************************************************************************************//**
+ * Initiates the measurement start process for SUCLK Clock Recovery Diagnosis. Called within ctsu_diag_scan_start2().
+ **********************************************************************************************************************/
 static void ctsu_diag_clock_recovery_scan_start (void)
 {
     uint8_t sumulti  = 0;
@@ -9415,6 +8616,11 @@ static void ctsu_diag_clock_recovery_scan_start (void)
     CTSUCRAH |= CTSUCRA_SDPSEL_Msk;
 }
 
+/*******************************************************************************************************************//**
+ * Retrieves measurement data for SUCLK Clock Recovery Diagnosis. Called within ctsu_diag_data_get2().
+ *
+ * @param[in]  p_instance_ctrl             Pointer to the control structure.
+ **********************************************************************************************************************/
 static void ctsu_diag_clock_recovery_data_get (ctsu_instance_ctrl_t * const p_instance_ctrl)
 {
     uint16_t average_data;
@@ -9427,23 +8633,6 @@ static void ctsu_diag_clock_recovery_data_get (ctsu_instance_ctrl_t * const p_in
     if (CTSU_DIAG_AVERAGE_NUM <= g_ctsu_diag_info.measurement_count)
     {
         average_data = (uint16_t) (g_ctsu_diag_info.measurement_sum >> CTSU_DIAG_AVERAGE_SHIFT_NUM);
-
-  #if (CTSU_DIAGNOSIS_DEBUG_ENABLE == 1)
-        g_ctsu_diag_info.debug_buffer[g_ctsu_diag_info.buffer_index++] =
-            (uint8_t) (average_data & CTSU_DIAG_DEBUG_8BIT_MASK);
-        g_ctsu_diag_info.debug_buffer[g_ctsu_diag_info.buffer_index++] =
-            (uint8_t) ((average_data >> CTSU_DIAG_DEBUG_HIGH_8BIT_SHIFT) & CTSU_DIAG_DEBUG_8BIT_MASK);
-
-   #if (CTSU_DIAG_CLOCK_RECOVERY_TEST_NUM == 3)
-
-        /* For MCU with 3 tests, fill the 4th data with zero. */
-        if (2 == g_ctsu_diag_info.test_count)
-        {
-            g_ctsu_diag_info.debug_buffer[g_ctsu_diag_info.buffer_index++] = 0x00;
-            g_ctsu_diag_info.debug_buffer[g_ctsu_diag_info.buffer_index++] = 0x00;
-        }
-   #endif
-  #endif
 
         upper_threshold_value = (uint16_t) (((uint32_t) clock_recovery_threshold_table[g_ctsu_diag_info.test_count][1] *
                                              (CTSU_DIAG_PERCENT_BASE + CTSU_DIAG_CLOCK_RECOVERY_SELF_TEST_MARGIN_PCT)) /

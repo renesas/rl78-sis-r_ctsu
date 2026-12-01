@@ -1,0 +1,36 @@
+{
+  "SPDXID" : "SPDXRef-DOCUMENT",
+  "spdxVersion" : "SPDX-2.3",
+  "creationInfo" : {
+    "created" : "2026-11-25T14:00:00Z",
+    "creators" : [ "Organization: Renesas Electronics Corporation" ],
+    "licenseListVersion" : "3.29"
+  },
+  "name" : "r_ctsu_v2.40_sbom",
+  "dataLicense" : "CC0-1.0",
+  "documentNamespace" : "https://www.renesas.com/spdx/r_ctsu_v2.40",
+  "packages" : [ {
+    "SPDXID" : "SPDXRef-package-r-ctsu",
+    "checksums" : [ {
+      "algorithm" : "SHA256",
+      "checksumValue" : "34145a02c9f08d6cb708c6e3720f3e7e7530e513cccb116e000218e3548f3645"
+    } ],
+    "copyrightText" : "Renesas Electronics Corporation. All rights reserved.",
+    "description" : "See the documentation included in the package.",
+    "downloadLocation" : "https://www.renesas.com/ja/document/scd/rl78-family-ctsu-module-software-integration-system-sample-code?language=ja",
+    "filesAnalyzed" : false,
+    "homepage" : "https://www.renesas.com/ja/software-tool/sis",
+    "licenseConcluded" : "BSD-3-Clause",
+    "licenseDeclared" : "BSD-3-Clause",
+    "name" : "r_ctsu_v2.40",
+    "originator" : "Organization: Renesas Electronics",
+    "packageFileName" : "r_ctsu_v2.40.zip",
+    "supplier" : "Organization: Renesas Electronics",
+    "versionInfo" : "v2.40"
+  } ],
+  "relationships" : [ {
+    "spdxElementId" : "SPDXRef-DOCUMENT",
+    "relationshipType" : "DESCRIBES",
+    "relatedSpdxElement" : "SPDXRef-package-r-ctsu"
+  } ]
+}

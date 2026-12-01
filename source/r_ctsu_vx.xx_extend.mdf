@@ -251,15 +251,29 @@ It is convenient to set 0 if DTC is used only by the CTSU driver. DTC settings a
 			<option id="CTSU_CFG_SMS_SUPPORT_ENABLE.1" display="Enable" value="1"/>
 			<description>Enables the code for the auto-judgment feature in Snooze mode using SMS.</description>
 		</property>
-		<property id="CTSU_CFG_SMS_TRANSFER_ADDRESS" display="Data storage address setting for CTSURD" default="0xFF500" type="textbox">
+        <property id="CTSU_CFG_SMS_TRANSFER_ADDRESS" display="Data storage address setting for CTSURD" conditionalDefault='("${Device.group}" == "RL78G22") ? "0xFEF00" : "0xFF900"' type="textbox">
             <constraint display="When SMS is enabled" actionOnFail="disable">${CTSU_CFG_SMS_SUPPORT_ENABLE} == ${CTSU_CFG_SMS_SUPPORT_ENABLE.1}</constraint>
             <constraint display="Must set the lower 8bits to 00H.">(0x00 == (${CTSU_CFG_SMS_TRANSFER_ADDRESS} &amp; 0xFF))</constraint>
-			<description>Data storage address setting for CTSURD. This data use 544 bytes from this address.</description>
+			<description>Data storage address setting for CTSURD. This data use 488 bytes(Self-Capacitance) or 540 bytes(Mutual-Capacitance) from this address.</description>
 		</property>
-		<property id="CTSU_CFG_SMS_CTSUWR_ADDRESS" display="Data storage address setting for CTSUWR" default="0xFF800" type="textbox">
+		<property id="CTSU_CFG_SMS_CTSUWR_ADDRESS" display="Data storage address setting for CTSUWR" conditionalDefault='("${Device.group}" == "RL78G22") ? "0xFF900" : "0xFFC00"' type="textbox">
             <constraint display="When SMS is enabled" actionOnFail="disable">${CTSU_CFG_SMS_SUPPORT_ENABLE} == ${CTSU_CFG_SMS_SUPPORT_ENABLE.1}</constraint>
             <constraint display="Must set the lower 8bits to 00H.">(0x00 == (${CTSU_CFG_SMS_CTSUWR_ADDRESS} &amp; 0xFF))</constraint>
 			<description>Data storage address setting for CTSUWR. This data use (4 * element_num * multi_freq_num) bytes from this address.</description>
+		</property>
+        <property id="CTSU_CFG_SMS_TRIGGER_BIT_SET" display="Address setting for SMS trigger bit set variable" default="0x0FFA00" type="textbox">
+            <constraint display="This feature is not available on RL78/G23" actionOnFail="disable">("${Device.group}" != "RL78G23")</constraint>
+            <constraint display="This feature is not available on RL78/L23" actionOnFail="disable">("${Device.group}" != "RL78L23")</constraint>
+            <constraint display="When SMS is enabled" actionOnFail="disable">${CTSU_CFG_SMS_SUPPORT_ENABLE} == ${CTSU_CFG_SMS_SUPPORT_ENABLE.1}</constraint>
+            <constraint display="Must set the lower 8bits to 00H.">(0x00 == (${CTSU_CFG_SMS_TRIGGER_BIT_SET} &amp; 0xFF))</constraint>
+			<description>Address setting for the SMS trigger bit set variable. This variable uses 1 byte from this address.</description>
+		</property>
+        <property id="CTSU_CFG_SMS_TRIGGER_BIT_CLR" display="Address setting for SMS trigger bit clear variable" default="0x0FFC00" type="textbox">
+            <constraint display="This feature is not available on RL78/G23" actionOnFail="disable">("${Device.group}" != "RL78G23")</constraint>
+            <constraint display="This feature is not available on RL78/L23" actionOnFail="disable">("${Device.group}" != "RL78L23")</constraint>
+            <constraint display="When SMS is enabled" actionOnFail="disable">${CTSU_CFG_SMS_SUPPORT_ENABLE} == ${CTSU_CFG_SMS_SUPPORT_ENABLE.1}</constraint>
+            <constraint display="Must set the lower 8bits to 00H.">(0x00 == (${CTSU_CFG_SMS_TRIGGER_BIT_CLR} &amp; 0xFF))</constraint>
+			<description>Address setting for the SMS trigger bit clear variable. This variable uses 1 byte from this address.</description>
 		</property>
 		<property id="CTSU_CFG_INTCTSUWR_PRIORITY_LEVEL" display="Interrupt level for INTCTSUWR" default="2" type="combobox">
 			<option id="CTSU_CFG_INTCTSUWR_PRIORITY_LEVEL.0" display="Level 0(highest)" value="0"/>
